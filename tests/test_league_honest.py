@@ -68,8 +68,8 @@ def test_season_line_compares_ranges_not_ranks():
 
 def test_rank_moves_names_big_moves_or_says_none():
     cr = pd.DataFrame({"1st half": [8, 10], "2nd half": [30, 12], "change": [1, 1]}, index=["Defense", "Pace"])
-    assert S.rank_moves(cr) == "Defense: 8th before halftime, 30th after."
-    flat = pd.DataFrame({"1st half": [8], "2nd half": [10], "change": [1]}, index=["Defense"])
+    assert S.rank_moves(cr) == "Defense fell from 8th before halftime to 30th after."
+    flat = pd.DataFrame({"1st half": [8], "2nd half": [9], "change": [1]}, index=["Defense"])
     assert S.rank_moves(flat).startswith("No stat moves")
 
 
