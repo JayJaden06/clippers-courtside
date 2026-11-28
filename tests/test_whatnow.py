@@ -74,14 +74,16 @@ def test_on_the_committed_data():
     assert sf.h2_min + sf.rest_h2_min == pytest.approx(24 * analysis["meta"]["games"], abs=0.5)
 
     bl = W.ball_load(pb, lu, k3, season, "LAC", "Darius Garland", analysis["meta"]["games"])
-    assert bl.should_handle_less == (k3["tov_pct_h2"] >= W.LOAD_RATIO * k3["prior_h2_tov_pct"])
+    assert bl.should_handle_less == (k3["tov_pct_h2"] >= W.LOAD_RATIO * k3["prior_h2_tov_pct"]
+                                     and k3["tov_pct_h2"] - k3["prior_h2_tov_pct"] >= bl.swing)
     assert bl.safest["tov_pct"].is_monotonic_increasing
 
     cands = W.candidates(hist, pb, season, "LAC", sorted(set(hist["player_name"])), 0.526)
     assert cands and all(c.h2_minutes > 0 for c in cands)
 
     lines = W.summary_lines(sf, bl, cands, sd, "Darius Garland")
-    assert lines[0].startswith("<b>Keep the starting five" if sf.not_the_problem else "<b>The starting five is")
+    assert lines[0].startswith({"keep": "<b>Keep the starting five", "rethink": "<b>The starting five is"}.get(
+        sf.call, "<b>Too early to judge the starting five"))
     assert any("Garland" in line for line in lines)
     assert not any(re.search(r"\bnan\b", line, re.IGNORECASE) for line in lines)  # not "Konan"
 
@@ -139,11 +141,12 @@ def test_length_and_size_rules():
 
 
 def test_verdict_cards_on_synthetic_rules():
-    sf = W.StartingFive(["A", "B", "C", "D", "E"], 5, 50, 0, 40, 2.0, 200, -12.0, True, h2_pm=1.0, rest_h2_pm=-45.0)
+    sf = W.StartingFive(["A", "B", "C", "D", "E"], 5, 50, 0, 40, 2.0, 200, -12.0, True, h2_pm=1.0, rest_h2_pm=-45.0,
+                        h2_poss=2000, rest_h2_poss=8000)
     sd = W.ShootingDrop(pd.DataFrame(), 0, 0, 0.55, 0.50, 0.53, 0.33)
     cards = W.verdicts(sf, None, [], sd, "Darius Garland", n_games=9)
     assert [c.title for c in cards] == ["Keep the starting five"]
-    assert cards[0].big == "+0.1 vs -5.0" and cards[0].anchor == "more"
+    assert cards[0].big == "+2 vs -12" and cards[0].anchor == "more"  # per 100, the number the rule uses
 
 
 @pytest.mark.skipif(not (PROCESSED / "matchups.parquet").exists(), reason="run courtside build")
@@ -165,12 +168,15 @@ def test_tracking_rules_on_the_committed_data():
 
     gl = W.glass(gh, season, prior)
     assert 0 < gl.opp_oreb_h1 < 1 and 0 < gl.opp_oreb_h2 < 1
-    assert gl.worse == (gl.opp_oreb_h2 >= gl.prior_opp_oreb_h2 + W.GLASS_WORSE)
+    bigger = gl.opp_oreb_h2 >= gl.prior_opp_oreb_h2 + W.GLASS_WORSE
+    assert gl.worse == (bigger and gl.opp_oreb_h2 - gl.prior_opp_oreb_h2 >= gl.swing)
+    assert gl.too_early == (bigger and not gl.worse)
 
     pid = int(pb.loc[pb["player_name"] == analysis["meta"]["focus_player"], "player_id"].iloc[0])
     p = W.pressure(m, t, bio, season, prior, "LAC", 1610612746, pid)
     assert p.help <= p.steals <= p.tov
-    assert p.length_problem == (p.tov100_long >= W.LENGTH_RATIO * p.tov100_short and p.tov_long >= W.LENGTH_MIN_TOV)
+    if p.length_problem:  # the old bar is still needed; the gap must also beat the normal swing
+        assert p.tov100_long >= W.LENGTH_RATIO * p.tov100_short and p.tov_long >= W.LENGTH_MIN_TOV
 
     c = W.chemistry(pb, lu, season, prior, "LAC")
     assert 0 < c.continuity < 1 and not set(c.new) & set(c.returning)

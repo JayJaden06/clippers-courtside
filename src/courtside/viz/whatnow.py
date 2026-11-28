@@ -10,21 +10,32 @@ processed tables, so it changes with the data:
   and "helps on the glass" at 9+ rebounds per 36 second-half minutes;
 - a sample under 150 second-half minutes is flagged as small;
 - the starting five "isn't the problem" if its second-half net rating is at
-  least 5 points per 100 better than everyone else's second-half minutes;
+  least 5 points per 100 better than everyone else's second-half minutes, and
+  "is part of the problem" if it's that much worse; either way the gap has to
+  beat the normal swing, or it's "too early to tell";
 - the focus player "should handle less, for now" if his second-half turnover
-  rate is at least 1.5x his own rate from last season.
+  rate is at least 1.5x his own rate from last season and the rise beats the
+  normal swing; within a quarter of that bar it's a "close call".
+
+The normal swing is two standard errors everywhere on the site (story.SWING_Z):
+a change smaller than that is what the games bounce around by anyway. Net
+ratings use a points-per-possession spread of POSS_SD; rates use the binomial
+spread on their own attempts.
 
 Minutes, defense, matchups and chemistry (tracking data is full-game only):
 
-- a player has "earned a longer look" with a second-half on/off of +10 per 100
-  or better on 40+ second-half minutes while averaging under 20 minutes; he is
-  "struggling after halftime" at a second-half on-court net of -15 or worse on
-  60+ minutes;
+- one rule for minutes, second-half on/off (team per 100 with him on, minus
+  off): he has "earned a longer look" at +10 or better on 40+ minutes while
+  averaging under 20 a game, and "fewer late minutes" at -10 or worse on 60+
+  minutes; both only when the on/off beats its normal swing;
 - a defender "gets scored on" if opponents shoot 5+ percentage points better
   against him than against the team as a whole (on 30+ shots), and "gives up
   size" if the players he guards average 25+ lb more than he weighs;
 - the second-half glass "got worse" if opponents rebound 3+ points more of
-  their misses after halftime than they did last season;
+  their misses after halftime than they did last season, beyond the normal
+  swing ("too early to tell" when it's 3+ points but inside the swing);
+- a player counts as "returning" only while he has under 200 minutes this
+  season; past that his own numbers this season speak for him;
 - "bigger defenders bother him" if the focus player turns it over at least 1.5x
   as often per possession against defenders 6'6" and taller as against shorter
   ones (on 8+ such turnovers); "teams are trapping him" if a second defender
@@ -55,13 +66,35 @@ SMALL_SAMPLE_MIN = 150
 STARTERS_MARGIN = 5.0
 LOAD_RATIO = 1.5
 EARNED_ON_OFF, EARNED_MIN, EARNED_MPG = 10.0, 40, 20
-STRUGGLE_NET, STRUGGLE_MIN = -15.0, 60
+STRUGGLE_MIN = 60
 ATTACKED_FG, ATTACKED_MIN_FGA = 0.05, 30
 HEAVIER_BY = 25
 GLASS_WORSE = 0.03
 LONG_IN = 78  # 6'6"
 LENGTH_RATIO, LENGTH_MIN_TOV = 1.5, 8
 TRAP_MARGIN = 0.10
+SWING_Z = 2.0  # the site's normal swing: two standard errors (the same as story.SWING_Z)
+POSS_SD = 1.1  # spread of points scored on one possession, for the standard error of a net rating
+RETURN_MAX_MIN = 200  # minutes this season after which a player is back, not "returning"
+
+
+def net_se(poss: float) -> float:
+    """Standard error of a net rating (per 100) over ``poss`` possessions at each end."""
+    return 100 * POSS_SD * (2 / max(poss, 1)) ** 0.5
+
+
+def rate_se(p: float, n: float) -> float:
+    """Standard error of a rate ``p`` measured on ``n`` attempts."""
+    return (p * (1 - p) / n) ** 0.5 if n and 0 < p < 1 else float("nan")
+
+
+def times(r: float, cut: float) -> str:
+    """A ratio in words that never rounds onto its cutoff: 1.47 against 1.5 reads "1.47x (just under 1.5x)"."""
+    if r != r:
+        return "?"
+    if r < cut <= round(r, 1):
+        return f"{int(r * 100) / 100:.2f}x (just under the {cut:g}x bar)"  # rounded down, so never "1.50x"
+    return f"{r:.1f}x"
 
 COUNTS = ["minutes", "fgm", "fga", "fg3m", "fg3a", "fta", "oreb", "dreb", "tov", "pts", "plus_minus", "ast"]
 
@@ -181,6 +214,8 @@ def returning(roster: pd.DataFrame, player_box: pd.DataFrame, games: pd.DataFram
         if since is not None:
             mine = mine[pd.to_datetime(mine["game_date"]) >= since]
         missed = possible - mine["game_id"].nunique()
+        if float(mine["minutes"].sum()) >= RETURN_MAX_MIN:  # he's back: his own numbers this season speak for him
+            continue
         if missed >= max(1.0, MISSED_SHARE * possible) and prior_mpg(history, r.player_id) >= PRIOR_MPG:
             out.append(r.player_name)
     return out + [n for n in extra if n not in out]
@@ -242,6 +277,21 @@ class BallLoad:
     min_without: float
     safest: pd.DataFrame  # other players with real second-half volume, lowest turnover rate first
     should_handle_less: bool
+    plays_h2: float = 0.0  # his second-half plays this season (the sample behind tov_pct_h2)
+
+    @property
+    def ratio(self) -> float:
+        return self.tov_pct_h2 / self.prior_tov_pct_h2 if self.prior_tov_pct_h2 else float("nan")
+
+    @property
+    def swing(self) -> float:
+        """How far his second-half rate can move by chance on this many plays."""
+        return SWING_Z * rate_se(self.tov_pct_h2, self.plays_h2)
+
+    @property
+    def close_call(self) -> bool:
+        """Not flagged, but within a quarter of the bar: worth watching, not acting on."""
+        return not self.should_handle_less and self.ratio >= LOAD_RATIO - 0.25
 
 
 def ball_load(player_box: pd.DataFrame, lineups: pd.DataFrame, h3_key: dict, season: str, team: str,
@@ -255,11 +305,16 @@ def ball_load(player_box: pd.DataFrame, lineups: pd.DataFrame, h3_key: dict, sea
     has = reg["group_name"].str.contains(last, regex=False)
     w, wo = reg[has], reg[~has]
     net = lambda d: 100 * (d["pts"].sum() - d["opp_pts"].sum()) / max(d["poss"].sum(), 1)  # noqa: E731
+    mine = h2[h2["player_name"] == focus]
+    plays = float(mine["plays"].iloc[0]) if len(mine) else 0.0
+    rise = h3_key["tov_pct_h2"] - h3_key["prior_h2_tov_pct"]
     return BallLoad(
         h3_key["tov_pct_h2"], h3_key["prior_h2_tov_pct"], h3_key["play_share_h2"], h3_key["tov_share_h2"],
         h3_key["excess_pts"] / max(n_games, 1), net(w), net(wo), float(w["min"].sum()), float(wo["min"].sum()),
         others.sort_values("tov_pct")[["player_name", "tov_pct", "play_share", "minutes"]].reset_index(drop=True),
-        h3_key["tov_pct_h2"] >= LOAD_RATIO * h3_key["prior_h2_tov_pct"],
+        h3_key["tov_pct_h2"] >= LOAD_RATIO * h3_key["prior_h2_tov_pct"]
+        and rise >= SWING_Z * rate_se(h3_key["tov_pct_h2"], plays),
+        plays,
     )
 
 
@@ -278,6 +333,21 @@ class StartingFive:
     not_the_problem: bool
     h2_pm: float = 0.0  # raw second-half plus-minus, season total
     rest_h2_pm: float = 0.0
+    h2_poss: float = 0.0
+    rest_h2_poss: float = 0.0
+
+    @property
+    def swing(self) -> float:
+        """How far the starters-vs-others gap can move by chance on these possessions."""
+        return SWING_Z * (net_se(self.h2_poss) ** 2 + net_se(self.rest_h2_poss) ** 2) ** 0.5
+
+    @property
+    def call(self) -> str:
+        """'keep', 'rethink' or 'too early': the gap has to clear both the margin and the normal swing."""
+        gap, bar = self.h2_net - self.rest_h2_net, max(STARTERS_MARGIN, self.swing)
+        if self.h2_min <= 0:
+            return "too early"
+        return "keep" if gap >= bar else "rethink" if gap <= -bar else "too early"
 
 
 def starting_five(player_box: pd.DataFrame, lineups: pd.DataFrame, season: str, team: str) -> StartingFive | None:
@@ -297,9 +367,12 @@ def starting_five(player_box: pd.DataFrame, lineups: pd.DataFrame, season: str, 
     h2m, h2n = net(l[is5 & (l["split"] == "H2")])
     rm, rn = net(l[~is5 & (l["split"] == "H2")])
     pm = lambda d: float(d["pts"].sum() - d["opp_pts"].sum())  # noqa: E731
-    return StartingFive(list(five), int((groups == five).sum()), h1m, h1n, h2m, h2n, rm, rn,
-                        h2m > 0 and h2n >= rn + STARTERS_MARGIN,
-                        pm(l[is5 & (l["split"] == "H2")]), pm(l[~is5 & (l["split"] == "H2")]))
+    sf = StartingFive(list(five), int((groups == five).sum()), h1m, h1n, h2m, h2n, rm, rn, False,
+                      pm(l[is5 & (l["split"] == "H2")]), pm(l[~is5 & (l["split"] == "H2")]),
+                      float(l.loc[is5 & (l["split"] == "H2"), "poss"].sum()),
+                      float(l.loc[~is5 & (l["split"] == "H2"), "poss"].sum()))
+    sf.not_the_problem = sf.call == "keep"
+    return sf
 
 
 # ------------------------------------------------------------- minutes
@@ -340,8 +413,12 @@ def rotation(player_box: pd.DataFrame, onoff: pd.DataFrame, bio: pd.DataFrame, s
     r["h2_pm"] = (o["net_rtg_on"] * o["poss_on"] / 100).reindex(r.index)
     r["h2_pm_pg"] = r["h2_pm"] / r["gp"]
     r["rookie"] = _bio_by_id(bio, season)["rookie"].reindex(r.index).fillna(False).astype(bool) if len(bio) else False
-    r["earned"] = ((r["h2_on_off"] >= EARNED_ON_OFF) & (r["h2_min_on"] >= EARNED_MIN) & (r["mpg"] < EARNED_MPG))
-    r["struggling"] = (r["h2_net_on"] <= STRUGGLE_NET) & (r["h2_min_on"] >= STRUGGLE_MIN)
+    # one rule for both flags: second-half on/off, beyond its normal swing
+    poss_on, poss_off = o["poss_on"].reindex(r.index), o["poss_off"].reindex(r.index)
+    r["h2_swing"] = SWING_Z * 100 * POSS_SD * (2 / poss_on.clip(lower=1) + 2 / poss_off.clip(lower=1)) ** 0.5
+    bar = r["h2_swing"].clip(lower=EARNED_ON_OFF)
+    r["earned"] = (r["h2_on_off"] >= bar) & (r["h2_min_on"] >= EARNED_MIN) & (r["mpg"] < EARNED_MPG)
+    r["struggling"] = (r["h2_on_off"] <= -bar) & (r["h2_min_on"] >= STRUGGLE_MIN)
     r["q4_rank"] = r["q4_mpg"].rank(ascending=False, method="first").astype(int)
     r = r[r["minutes"] >= min_minutes]
     return r.sort_values("mpg", ascending=False).reset_index()
@@ -408,18 +485,24 @@ class Glass:
     opp_2nd_h2: float
     prior_opp_2nd_h2: float
     worse: bool
+    too_early: bool = False  # 3+ points worse, but inside the normal swing
+    swing: float = float("nan")
 
 
 def glass(game_halves: pd.DataFrame, season: str, prior: str) -> Glass:
     g = game_halves.assign(split=game_halves["split"].astype(str))
 
-    def half(s: str, split: str) -> tuple[float, float]:
+    def half(s: str, split: str) -> tuple[float, float, float]:
         x = g[(g["season"] == s) & (g["split"] == split)]
-        return (x["opp_oreb"].sum() / (x["opp_oreb"].sum() + x["dreb"].sum()),
-                x["opp_pts_2nd_chance"].sum() / max(x["game_id"].nunique(), 1))
+        chances = float(x["opp_oreb"].sum() + x["dreb"].sum())
+        return (x["opp_oreb"].sum() / max(chances, 1),
+                x["opp_pts_2nd_chance"].sum() / max(x["game_id"].nunique(), 1), chances)
 
-    (o1, p1), (o2, p2), (po2, pp2) = half(season, "H1"), half(season, "H2"), half(prior, "H2")
-    return Glass(o1, o2, po2, p1, p2, pp2, o2 >= po2 + GLASS_WORSE)
+    (o1, p1, _), (o2, p2, n2), (po2, pp2, pn2) = half(season, "H1"), half(season, "H2"), half(prior, "H2")
+    swing = SWING_Z * (rate_se(o2, n2) ** 2 + rate_se(po2, pn2) ** 2) ** 0.5
+    bigger = o2 >= po2 + GLASS_WORSE
+    sure = o2 - po2 >= swing
+    return Glass(o1, o2, po2, p1, p2, pp2, bigger and sure, bigger and not sure, swing)
 
 
 # ------------------------------------------------------------- pressure on the ball-handler
@@ -520,12 +603,14 @@ def pressure(matchups: pd.DataFrame, tov_events: pd.DataFrame, bio: pd.DataFrame
     forcers["height_in"] = forcers["def_player_id"].map(b["height_in"])
     forcers = forcers[forcers["tov"] > 0].sort_values(["tov", "partial_poss"], ascending=[False, True])
     share = int(mine["help"]) / int(mine["tov"]) if int(mine["tov"]) else 0.0
+    # turnovers per 100 possessions are counts: their standard error is 100 x sqrt(count) / possessions
+    gap_swing = SWING_Z * ((100 * tl ** 0.5 / max(pl, 1e-9)) ** 2 + (100 * ts ** 0.5 / max(ps, 1e-9)) ** 2) ** 0.5
     return Pressure(
         int(m.loc[now & me, "game_id"].nunique()), l_now, s_now, tl, ts, pl / max(pl + ps, 1e-9),
         pl_rate, ps_rate, ml, msr, int(mine["tov"]), int(mine["steals"]), int(mine["help"]),
         float(prior_share), float(mates_share), t["category"].value_counts().to_dict(),
         forcers.reset_index(drop=True),
-        l_now >= LENGTH_RATIO * s_now and tl >= LENGTH_MIN_TOV,
+        l_now >= LENGTH_RATIO * s_now and tl >= LENGTH_MIN_TOV and l_now - s_now >= gap_swing,
         share >= mates_share + TRAP_MARGIN,
     )
 
@@ -599,9 +684,14 @@ def summary_lines(sf: StartingFive | None, bl: BallLoad | None, cands: list[Cand
             out.append(f"<b>Keep the starting five.</b> They're {level} in their "
                        f"{sf.h2_min:.0f} second-half minutes together; the other {sf.rest_h2_min:.0f} second-half "
                        f"minutes are {sf.rest_h2_net:+.1f}. The damage happens when the rotation changes.")
-        else:
+        elif sf.call == "rethink":
             out.append(f"<b>The starting five is part of the problem.</b> They're {sf.h2_net:+.1f} per 100 after "
-                       f"halftime, vs {sf.rest_h2_net:+.1f} for everyone else.")
+                       f"halftime in {sf.h2_min:.0f} minutes, vs {sf.rest_h2_net:+.1f} for everyone else, a gap "
+                       f"beyond the normal swing (±{sf.swing:.0f}).")
+        else:
+            out.append(f"<b>Too early to judge the starting five.</b> They're {sf.h2_net:+.1f} per 100 after "
+                       f"halftime in only {sf.h2_min:.0f} minutes together, vs {sf.rest_h2_net:+.1f} for everyone "
+                       f"else; on that few minutes the gap is inside the normal swing (±{sf.swing:.0f}).")
     if bl is not None:
         if bl.should_handle_less:
             alt = bl.safest[bl.safest["play_share"] >= 0.10].head(2)
@@ -612,6 +702,10 @@ def summary_lines(sf: StartingFive | None, bl: BallLoad | None, cands: list[Cand
             out.append(f"<b>Take some of the ball out of {last}'s hands after halftime, for now.</b> "
                        f"{bl.tov_pct_h2:.0%} of his second-half plays end in a turnover, against {bl.prior_tov_pct_h2:.0%} "
                        f"last season, so this looks like a slump rather than who he is.{alt_txt}")
+        elif bl.close_call:
+            out.append(f"<b>{last}'s workload is a close call.</b> {bl.tov_pct_h2:.0%} of his second-half plays end "
+                       f"in a turnover against {bl.prior_tov_pct_h2:.0%} last season, {times(bl.ratio, LOAD_RATIO)}: "
+                       "worth watching, not yet a reason to move the ball.")
         else:
             out.append(f"<b>{last}'s workload looks fine.</b> His second-half turnover rate ({bl.tov_pct_h2:.0%}) is "
                        f"close to last season's ({bl.prior_tov_pct_h2:.0%}).")
@@ -628,15 +722,13 @@ def summary_lines(sf: StartingFive | None, bl: BallLoad | None, cands: list[Cand
         else:
             how.append(f"only {pr.help_share:.0%} are steals by a second defender (teammates "
                        f"{pr.mates_help_share:.0%}), so it's mostly the man guarding him, not traps")
-        lever = ("Getting him the ball on the move or off a screen, away from a bigger defender, is the lever."
-                 if pr.length_problem else "Moving the ball before the second defender arrives is the lever.")
-        out.append(f"<b>What's causing {last}'s turnovers:</b> {'; '.join(how)}. {lever}")
+        out.append(f"<b>What's causing {last}'s turnovers:</b> {'; '.join(how)}.")
     if rot is not None and len(rot):
         bad = rot[rot["struggling"]]
         good = rot[rot["earned"]]
         if len(bad):
-            out.append(f"<b>Second-half minutes to rethink:</b> {_names([f'{r.player_name} ({r.h2_net_on:+.0f} per 100 in {r.h2_min_on:.0f} min)' for r in bad.itertuples()])}"
-                       " on the floor after halftime.")
+            out.append(f"<b>Second-half minutes to rethink:</b> {_names([f'{r.player_name} (the team is {r.h2_on_off:+.0f} per 100 with him on vs off, in {r.h2_min_on:.0f} min)' for r in bad.itertuples()])}"
+                       " after halftime.")
         if len(good):
             bits = [f"{r.player_name} ({'rookie, ' if r.rookie else ''}{r.mpg:.0f} min a game; the team is "
                     f"{r.h2_on_off:.0f} points per 100 better with him on after halftime)" for r in good.itertuples()]
@@ -649,17 +741,24 @@ def summary_lines(sf: StartingFive | None, bl: BallLoad | None, cands: list[Cand
                 r.def_box_outs) else ""
             out.append(f"<b>{r.player_name} gives up size{' as a rookie' if r.rookie else ''}{role}.</b> At "
                        f"{r.own_wt:.0f} lb he guards players who average {r.opp_wt:.0f} lb; opponents shoot "
-                       f"{r.fg_pct:.0%} against him (team {defense.team_fg:.0%}){box}. Pair him with a strong "
-                       "rebounder and keep him off the bigger scorers late.")
+                       f"{r.fg_pct:.0%} against him (team {defense.team_fg:.0%}){box}.")
+    if gl is not None and gl.too_early:
+        out.append(f"<b>Too early to say the rebounding got worse:</b> opponents rebound {gl.opp_oreb_h2:.0%} of their "
+                   f"misses after halftime against {gl.prior_opp_oreb_h2:.0%} last season, inside the normal swing "
+                   f"(±{100 * gl.swing:.0f} points).")
     if gl is not None and gl.worse:
         out.append(f"<b>Finish defensive possessions:</b> opponents rebound {gl.opp_oreb_h2:.0%} of their misses after "
                    f"halftime (before it {gl.opp_oreb_h1:.0%}, last season {gl.prior_opp_oreb_h2:.0%}), worth "
                    f"{gl.opp_2nd_h2:.1f} second-chance points a game.")
-    shooters = [c for c in cands if "threes" in c.helps and not c.small_sample]
+    shooters = fix_shooters(cands, sd)
+    if not shooters and any("threes" in c.helps for c in cands) and sd.team_h2 >= sd.league_h2:
+        out.append(f"<b>Shooting isn't the problem right now.</b> This team shoots {sd.team_h2:.1%} after halftime "
+                   f"against a league average of {sd.league_h2:.1%}, so returning shooters aren't the fix today.")
     if shooters:
         bits = [f"{c.name} ({c.fg3_pct:.0%} from three after halftime, {c.sample.split(',')[0]}"
                 + (f", {c.mpg:.0f} min a game" if c.mpg == c.mpg else "") + ")" for c in shooters]
-        out.append(f"<b>The returning shooters are the biggest fix on paper.</b> {_names(bits)}. This team shoots "
+        out.append(f"<b>The returning shooters could help.</b> {_names(bits)}, beyond the normal swing of the "
+                   f"Clippers' {sd.team_fg3_h2:.0%} from three now. This team shoots "
                    f"{sd.team_h2:.1%} after halftime against a league average of {sd.league_h2:.1%}."
                    + (" Expect anyone coming back from injury to be eased in on a minutes limit at first."
                       if any(c.this_season_minutes == 0 for c in shooters) else ""))
@@ -710,6 +809,20 @@ def _last(name: str) -> str:
     return short(name)
 
 
+def fix_shooters(cands: list[Candidate], sd: ShootingDrop) -> list[Candidate]:
+    """Returning shooters worth calling a fix: only when the team's second-half shooting is below the league's,
+    and only those whose three-point rate beats the team's current one by more than the normal swing."""
+    if not sd.team_h2 < sd.league_h2:
+        return []
+    return [c for c in cands if "threes" in c.helps and not c.small_sample
+            and c.fg3_pct - sd.team_fg3_h2 >= SWING_Z * rate_se(c.fg3_pct, c.fg3a)]
+
+
+def rank(cards: list[Verdict]) -> list[Verdict]:
+    """Decided calls first (in their order), then what's too early or a close call."""
+    return [c for c in cards if c.tone != "info"] + [c for c in cards if c.tone == "info"]
+
+
 def verdicts(sf: StartingFive | None, bl: BallLoad | None, cands: list[Candidate], sd: ShootingDrop, focus: str,
              rot: pd.DataFrame | None = None, defense: Defense | None = None, gl: Glass | None = None,
              pr: Pressure | None = None, n_games: int = 1) -> list[Verdict]:
@@ -718,18 +831,23 @@ def verdicts(sf: StartingFive | None, bl: BallLoad | None, cands: list[Candidate
     last = _last(focus)
     n = max(n_games, 1)
     if sf is not None and sf.h2_min > 0:
+        # the number the rule uses (per 100 possessions), with the minutes it rests on
+        title = {"keep": "Keep the starting five", "rethink": "Rethink the starting five"}.get(
+            sf.call, "Starting five: too early to tell")
         out.append(Verdict(
-            "Keep the starting five" if sf.not_the_problem else "Rethink the starting five",
-            f"{sf.h2_pm / n:+.1f} vs {sf.rest_h2_pm / n:+.1f}",
-            "Points a game after halftime: the five starters on the floor together vs every other lineup",
-            "good" if sf.not_the_problem else "bad", "more",
-            ("diverge", (sf.h2_pm / n, sf.rest_h2_pm / n), ("starters", "others"))))
+            title, f"{sf.h2_net:+.0f} vs {sf.rest_h2_net:+.0f}",
+            f"Per 100 possessions after halftime: the starters together ({sf.h2_min:.0f} min, {sf.games_together} "
+            f"starts) vs every other lineup ({sf.rest_h2_min:.0f} min)."
+            + ("" if sf.call != "too early" else f" Inside the normal swing (±{sf.swing:.0f})."),
+            {"keep": "good", "rethink": "bad"}.get(sf.call, "info"), "more",
+            ("diverge", (sf.h2_net, sf.rest_h2_net), ("starters", "others"))))
     if bl is not None:
         out.append(Verdict(
-            f"{last}: less ball after halftime, for now" if bl.should_handle_less else f"{last}'s workload is fine",
+            f"{last}: less ball after halftime, for now" if bl.should_handle_less else
+            f"{last}'s workload: a close call" if bl.close_call else f"{last}'s workload is fine",
             f"{bl.tov_pct_h2:.0%}", f"of {last}'s plays after halftime end in a turnover. Last season it was "
-            f"{bl.prior_tov_pct_h2:.0%}.",
-            "bad" if bl.should_handle_less else "good", "garland",
+            f"{bl.prior_tov_pct_h2:.0%}, so {times(bl.ratio, LOAD_RATIO)}.",
+            "bad" if bl.should_handle_less else "info" if bl.close_call else "good", "garland",
             ("pair", bl.prior_tov_pct_h2, bl.tov_pct_h2, "last year", "now")))
     if pr is not None:
         if pr.trapped:
@@ -742,19 +860,25 @@ def verdicts(sf: StartingFive | None, bl: BallLoad | None, cands: list[Candidate
                                f"as many turnovers when the player guarding {last} is {_ft_in(LONG_IN)} or taller. "
                                + ("It was a problem last season too. " if pr.size_gap_last_season else
                                   "Last season the defender's height made no difference. ")
-                               + "It's not double teams.",
+                               + "Few look like double teams.",
                                "warn", "garland", ("pair", pr.tov100_short, pr.tov100_long, "shorter",
                                                    f"{_ft_in(LONG_IN)}+")))
-    shooters = [c for c in cands if "threes" in c.helps and not c.small_sample]
+    shooters = fix_shooters(cands, sd)
     if shooters:
         best = max(shooters, key=lambda c: c.fg3_pct)
         others = [c for c in shooters if c is not best]
-        out.append(Verdict("Biggest fix: the returning shooters", f"{best.fg3_pct:.0%}",
-                           f"{_last(best.name)}'s three-point shooting after halftime (last full season)"
+        out.append(Verdict("The returning shooters could help", f"{best.fg3_pct:.0%}",
+                           f"{_last(best.name)}'s three-point shooting after halftime ({best.sample.split(',')[0]}, "
+                           f"{best.fg3a:.0f} threes)"
                            + (f"; {_names([f'{_last(c.name)} {c.fg3_pct:.0%}' for c in others])}" if others else "")
                            + f". The Clippers shoot {sd.team_fg3_h2:.0%} now.", "good", "returning",
                            ("pair", sd.team_fg3_h2, max(c.fg3_pct for c in shooters), "LAC now",
                             _last(max(shooters, key=lambda c: c.fg3_pct).name)[:10])))
+    if gl is not None and gl.too_early:
+        out.append(Verdict("Rebounding: too early to tell", f"{gl.opp_oreb_h2:.0%}",
+                           f"of their own misses the other team rebounds after halftime, against "
+                           f"{gl.prior_opp_oreb_h2:.0%} last season: inside the normal swing (±{100 * gl.swing:.0f}).",
+                           "info", "defense", ("pair", gl.prior_opp_oreb_h2, gl.opp_oreb_h2, "last year", "now")))
     if gl is not None and gl.worse:
         out.append(Verdict("Finish possessions with a rebound", f"{gl.opp_oreb_h2:.0%}",
                            f"of their own missed shots the other team rebounds after halftime. Last season it was "
@@ -766,10 +890,12 @@ def verdicts(sf: StartingFive | None, bl: BallLoad | None, cands: list[Candidate
         if len(small):
             r = small.assign(q4=small["player_id"].map(q4).fillna(0)).sort_values("q4", ascending=False).iloc[0]
             who = _last(r['player_name'])
-            out.append(Verdict(f"{who} gets out-muscled", f"{r['own_wt']:.0f} vs {r['opp_wt']:.0f} lb",
+            # a warning only when it costs: opponents shooting clearly better on him, not just a size gap
+            out.append(Verdict(f"{who} gives up size", f"{r['own_wt']:.0f} vs {r['opp_wt']:.0f} lb",
                                f"{who}'s weight vs the average weight of the players {who} guards. They shoot "
-                               f"{r['fg_pct']:.0%} against {who}.",
-                               "warn", "defense", ("pair", r["own_wt"], r["opp_wt"], who[:10], "guards")))
+                               f"{r['fg_pct']:.0%} against {who} (team {defense.team_fg:.0%}).",
+                               "warn" if r["attacked"] else "info", "defense",
+                               ("pair", r["own_wt"], r["opp_wt"], who[:10], "guards")))
     if rot is not None and len(rot):
         more = rot[rot["earned"]]
         less = rot[rot["struggling"]]
@@ -783,13 +909,13 @@ def verdicts(sf: StartingFive | None, bl: BallLoad | None, cands: list[Candidate
                                + ". Small samples.",
                                "good", "minutes", ("diverge", tuple(more["h2_on_off"]),
                                                    tuple(_last(x)[:10] for x in more["player_name"]))))
-        if len(less):
-            l_ = less.sort_values("h2_pm_pg")
-            out.append(Verdict("Fewer late minutes: " + ", ".join(_last(x) for x in less["player_name"]),
-                               f"{l_['h2_pm_pg'].iloc[0]:+.1f}",
-                               f"Points a game with {_last(l_['player_name'].iloc[0])} on the floor after halftime"
-                               + "".join(f"; {_last(x)} {v:+.0f}" for x, v in
-                                         zip(l_["player_name"].iloc[1:], l_["h2_pm_pg"].iloc[1:])) + ".",
-                               "bad", "minutes", ("diverge", tuple(less["h2_pm_pg"]),
-                                                  tuple(_last(x)[:10] for x in less["player_name"]))))
+        if len(less):  # the same on/off number that decides the flag
+            l_ = less.sort_values("h2_on_off")
+            out.append(Verdict("Fewer late minutes: " + ", ".join(_last(x) for x in l_["player_name"]),
+                               f"{l_['h2_on_off'].iloc[0]:+.0f}",
+                               f"Points per 100 trips with {_last(l_['player_name'].iloc[0])} on after halftime than "
+                               "off" + "".join(f"; {_last(x)} {v:+.0f}" for x, v in
+                                               zip(l_["player_name"].iloc[1:], l_["h2_on_off"].iloc[1:])) + ".",
+                               "bad", "minutes", ("diverge", tuple(l_["h2_on_off"]),
+                                                  tuple(_last(x)[:10] for x in l_["player_name"]))))
     return out

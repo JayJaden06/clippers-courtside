@@ -15,7 +15,25 @@ from courtside.viz import graphics as G
 from courtside.viz import whatnow as W
 from courtside.web.context import current
 from courtside.web.theme import BAD, BG, FOCUS, GOOD, GRAY, H1C, H2C, INK_MARK, LIGHT, MUTED_BAR, signed
-from courtside.web.ui import PHOTO_COL, answer_cards, axis_faces, face, fill_toc, heading, legend_only, page_top, picture, section, show, toc_slot, with_photos
+from courtside.web.ui import PHOTO_COL, answer_cards, axis_faces, face, fill_toc, heading, legend_only, next_step, page_top, picture, section, show, toc_slot, with_photos
+
+REPO = "https://github.com/JayJaden06/clippers-courtside"
+
+
+def collapse_swing(k1: dict) -> tuple[float, float]:
+    """The drop's range at the site's normal swing (2 standard errors), from the analysis's 90% bootstrap range."""
+    mid = (k1["boot_lo"] + k1["boot_hi"]) / 2
+    se = (k1["boot_hi"] - k1["boot_lo"]) / (2 * 1.645)
+    return mid - W.SWING_Z * se, mid + W.SWING_Z * se
+
+
+def how_sure(k1: dict, n_games: int) -> str:
+    """One line from the data: is the collapse itself beyond what chance can do yet?"""
+    lo, hi = collapse_swing(k1)
+    line = (f"How sure: after {n_games} games the second-half drop is {signed(k1['net_change'])} per 100 possessions, "
+            f"with a normal swing of {signed(lo)} to {signed(hi)}. ")
+    return line + ("That includes zero, so the collapse itself could still be chance; the calls below are what to "
+                   "watch, not proof." if lo < 0 < hi else "That excludes zero: the collapse is more than chance.")
 
 
 def page_whatnow() -> None:
@@ -29,9 +47,9 @@ def page_whatnow() -> None:
     settings = ctx.settings
     n_games = int(meta.get("games", 0))
     n = max(n_games, 1)
-    page_top("What needs to happen now",
-             f"What the numbers point to after {n_games} games. Click any card to see the chart behind it. "
-             "Evidence, not a coaching plan.")
+    page_top("What to watch, and what would prove it",
+             f"What the numbers point to after {n_games} games, and how sure they are. Click a card for the chart "
+             "behind it. Evidence, not a coaching plan.")
     nav_ = toc_slot("whatnow")
     res = {r["id"]: r for r in data.analysis.get("results", [])}
     lg = data.ranks[(data.ranks["season"] == season_now) & (data.ranks["split"] == "H2")
@@ -54,7 +72,12 @@ def page_whatnow() -> None:
     chem = W.chemistry(data.player_box, data.lineups, season_now, season_prev, team)
 
     with st.container(key="band_navy_whatnow"):
-        answer_cards(W.verdicts(sf, bl, cands, sd, focus, rot, dfn, gl, pr, n_games))
+        cards = W.rank(W.verdicts(sf, bl, cands, sd, focus, rot, dfn, gl, pr, n_games))
+        answer_cards(cards[:3], cols=3)  # the calls that clear the bar lead; the rest follow in a strip
+        if len(cards) > 3:
+            answer_cards(cards[3:], cols=min(len(cards) - 3, 5))
+        if "H1" in res:
+            st.markdown(f'<div class="nu-key">{how_sure(res["H1"]["key"], n_games)}</div>', unsafe_allow_html=True)
     with st.expander("Read it as text instead"):
         st.markdown("\n".join(f"- {line}" for line in W.summary_lines(sf, bl, cands, sd, focus, rot, dfn, gl, pr)),
                     unsafe_allow_html=True)
@@ -63,41 +86,43 @@ def page_whatnow() -> None:
     if rot is not None and len(rot):
         r = rot[rot["h2_min_on"] > 0].sort_values("h2_mpg").copy()
         losing = int((r["h2_pm_pg"] < 0).sum())
-        earned = list(r.loc[r["earned"], "player_name"].map(lambda x: short(x)))
+        ahead = list(r.loc[r["h2_pm_pg"] >= 0, "player_name"].map(lambda x: short(x)))  # from the sign itself
         section("Who plays after halftime, and how it goes", "minutes",
                 f"The Clippers lose the second half with <b>{losing} of {len(r)}</b> regulars on the floor."
-                + (f" {' and '.join(earned)} {'is' if len(earned) == 1 else 'are'} the exception." if earned else ""))
+                + (f" {W._names(ahead)} {'is' if len(ahead) == 1 else 'are'} the exception." if ahead else ""))
         tag = np.where(r["struggling"], BAD, np.where(r["earned"], GOOD, MUTED_BAR))
         too_few = ~r["struggling"] & ~r["earned"] & (r["h2_min_on"] < W.EARNED_MIN)
         labels = [f"{short(x)}{' (R)' if rk else ''} · {m:.0f} min"
                   for x, rk, m in zip(r["player_name"], r["rookie"], r["h2_mpg"])]
-        fig = go.Figure(go.Bar(
-            y=labels, x=r["h2_pm_pg"], orientation="h", showlegend=False,
+        fig = go.Figure(go.Bar(  # the bar is the on/off number that decides the color
+            y=labels, x=r["h2_on_off"], orientation="h", showlegend=False,
             marker=dict(color=tag, pattern=dict(shape=np.where(too_few, "/", ""), fgcolor=INK_MARK, solidity=0.25)),
-            text=[signed(v) for v in r["h2_pm_pg"]], textposition="outside",
+            text=[signed(v, 0) for v in r["h2_on_off"]], textposition="outside",
             customdata=np.column_stack([r["player_name"], r["h2_mpg"], r["q4_mpg"], r["gp"]]),
             hovertemplate="<b>%{customdata[0]}</b><br>%{customdata[1]:.1f} second-half min a game "
-                          "(%{customdata[2]:.1f} in the 4th)<br>Clippers %{x:+.1f} a game with him on after "
-                          "halftime<extra></extra>"))
+                          "(%{customdata[2]:.1f} in the 4th)<br>Clippers %{x:+.0f} per 100 trips with him on "
+                          "vs off after halftime<extra></extra>"))
         legend_only(fig, [("Fewer late minutes", BAD, "square"), ("Earned more minutes", GOOD, "square"),
                           ("Keep as is", MUTED_BAR, "square")])
         if too_few.any():
             fig.add_trace(go.Bar(x=[None], y=[None], orientation="h", name="Too few minutes to tell",
                                  marker=dict(color=MUTED_BAR, pattern=dict(shape="/", fgcolor=INK_MARK,
                                                                            solidity=0.25))))
-        lim = float(r["h2_pm_pg"].abs().max()) * 1.35
+        lim = float(r["h2_on_off"].abs().max()) * 1.35
         fig.add_vline(x=0, line=dict(color=GRAY, width=1))
-        fig.update_xaxes(range=[-lim, lim], title="Points a game with him on the floor after halftime")
+        fig.update_xaxes(range=[-lim, lim], title="Points per 100 trips with him on vs off after halftime")
         axis_faces(fig, [face(x) for x in r["player_name"]], 34)
         show(fig, 110 + 34 * len(r))
-        st.caption("Sorted by second-half minutes a game (most at the top). (R) = rookie. Blue = the team does much "
-                   "better with him on than off, even if the bar is small; orange = the team falls well behind with him "
-                   "on. Open Details for the exact rules.")
+        st.caption("Sorted by second-half minutes a game (most at the top). (R) = rookie. Blue or orange only when "
+                   "the on/off gap beats its normal swing; gray = inside it. Details has the exact rule.")
         with st.expander("Details and the full minutes table"):
-            st.markdown(f"- **Fewer late minutes** = the team is {abs(W.STRUGGLE_NET):.0f}+ points per 100 trips "
-                        f"behind with him on after halftime, over {W.STRUGGLE_MIN}+ minutes.\n"
-                        f"- **Earned more minutes** = the team is {W.EARNED_ON_OFF:.0f}+ points per 100 trips better "
-                        f"with him on than off, over {W.EARNED_MIN}+ minutes, while he plays under {W.EARNED_MPG} a game.\n"
+            st.markdown(f"- **One rule, on/off after halftime:** the team per 100 trips with him on, minus off.\n"
+                        f"- **Fewer late minutes** = {W.EARNED_ON_OFF:.0f}+ points per 100 worse with him on than off, "
+                        f"over {W.STRUGGLE_MIN}+ minutes.\n"
+                        f"- **Earned more minutes** = {W.EARNED_ON_OFF:.0f}+ points per 100 better, over "
+                        f"{W.EARNED_MIN}+ minutes, while he plays under {W.EARNED_MPG} a game.\n"
+                        "- Either way the gap has to beat its normal swing (two standard errors on his possessions "
+                        "on and off).\n"
                         "- Small samples swing on a few possessions, and on-court numbers depend on who else is "
                         "out there.")
             st.dataframe(
@@ -116,15 +141,15 @@ def page_whatnow() -> None:
 
     # ------------------------------------------------------------ Garland
     if bl is not None:
-        ratio = bl.tov_pct_h2 / bl.prior_tov_pct_h2 if bl.prior_tov_pct_h2 else float("nan")
         cause = ""
         if pr is not None:
             cause = (" The cause looks like traps." if pr.trapped else
                      " The cause looks like bigger defenders, not double teams." if pr.length_problem else "")
         section(f"Should {focus_last} handle the ball less?", "garland",
-                f"<b>{bl.tov_pct_h2:.0%}</b> of his second-half plays end in a turnover, {ratio:.1f}x his usual "
-                f"rate.{cause}",
-                ("Yes, for now", "orange") if bl.should_handle_less else ("Not really", "blue"))
+                f"<b>{bl.tov_pct_h2:.0%}</b> of his second-half plays end in a turnover, "
+                f"{W.times(bl.ratio, W.LOAD_RATIO)} his rate last season.{cause}",
+                ("Yes, for now", "orange") if bl.should_handle_less else ("Close call", "gray") if bl.close_call
+                else ("Not really", "blue"))
         left, right = st.columns([1.3, 1], gap="large")
         with left:
             safest = bl.safest.head(4)
@@ -132,7 +157,7 @@ def page_whatnow() -> None:
             vals = [bl.tov_pct_h2] + list(safest["tov_pct"])
             fig = go.Figure(go.Bar(
                 y=names, x=vals, orientation="h", marker_color=[FOCUS] + [MUTED_BAR] * len(safest),
-                text=[f"1 in {round(1 / v)}" if v else "" for v in vals], textposition="outside",
+                text=[f"{v:.0%}" for v in vals], textposition="outside",
                 hovertemplate="%{y}: %{x:.1%} of second-half plays end in a turnover<extra></extra>"))
             fig.add_vline(x=bl.prior_tov_pct_h2, line=dict(color=INK_MARK, width=1, dash="dash"),
                           annotation_text=f"{focus_last} last season", annotation_position="top")
@@ -155,6 +180,8 @@ def page_whatnow() -> None:
             if pr.length_problem:
                 size_head = ("Bigger defenders are still a problem." if pr.size_gap_last_season
                              else "Bigger defenders are the new problem.")
+            elif pr.size_ratio >= W.LENGTH_RATIO:  # over the bar, but inside the normal swing
+                size_head = "Bigger defenders: too early to tell."
             else:
                 size_head = "Bigger defenders aren't a problem right now."
             st.markdown(f"**{size_head}** How often {focus_last} loses the ball, by the height of the player "
@@ -204,7 +231,8 @@ def page_whatnow() -> None:
             f"{gl.opp_oreb_h1:.0%})." + (
                 " And some of the rotation is giving up a lot of size." if dfn is not None and
                 dfn.table["gives_up_size"].any() else ""),
-            ("Rebounding got worse", "orange") if gl.worse else ("Rebounding holds up", "blue"))
+            ("Rebounding got worse", "orange") if gl.worse else ("Too early to tell", "gray") if gl.too_early
+            else ("Rebounding holds up", "blue"))
     left, right = st.columns([1, 1.2], gap="large")
     with left:
         st.markdown("**Of every 100 shots the other team misses, how many they grab back**")
@@ -283,8 +311,10 @@ def page_whatnow() -> None:
     # ------------------------------------------------------------ returning players
     shooters = [c for c in cands if c.fg3a >= W.THREE_MIN_ATT]
     section("Will the returning players help?", "returning",
-            ("The returning shooters hit " + ", ".join(f"<b>{c.fg3_pct:.0%}</b>" for c in shooters)
-             + f" of their threes after halftime. The Clippers hit {sd.team_fg3_h2:.0%} now.") if shooters else "")
+            ("After halftime from three: " + ", ".join(f"{short(c.name)} <b>{c.fg3_pct:.0%}</b> on {c.fg3a:.0f}"
+                                                       for c in shooters)
+             + f". The Clippers hit {sd.team_fg3_h2:.0%} now. A few dozen threes swing by about ±15 points, so "
+               "treat these as a hint.") if shooters else "")
     left, right = st.columns(2, gap="large")
     with left:
         if shooters:
@@ -359,10 +389,11 @@ def page_whatnow() -> None:
         if sf is not None:
             rest = sf.rest_h2_pm / n
             section("Does the starting five need to change?", "starters",
-                    f"No. The starters hold even after halftime; the other lineups lose "
-                    f"<b>{abs(rest):.1f} points a game</b>." if sf.not_the_problem and rest < 0 else
-                    f"Starters: {signed(sf.h2_pm / n)} a game after halftime; everyone else {signed(rest)}.",
-                    ("Keep it", "blue") if sf.not_the_problem else ("Maybe change it", "orange"), toc=False)
+                    f"Per 100 possessions after halftime: starters {signed(sf.h2_net)} in {sf.h2_min:.0f} minutes, "
+                    f"everyone else {signed(sf.rest_h2_net)} ({signed(rest)} a game). Normal swing on the gap: "
+                    f"±{sf.swing:.0f}.",
+                    {"keep": ("Keep it", "blue"), "rethink": ("Rethink it", "orange")}.get(
+                        sf.call, ("Too early to tell", "gray")), toc=False)
             with st.expander("Details"):
                 st.markdown(f"- Starters: {', '.join(sf.names)}; {sf.games_together} starts together.\n"
                             f"- They've played {sf.h2_min:.0f} second-half minutes together; other lineups "
@@ -432,37 +463,47 @@ def page_whatnow() -> None:
                         "should even out. Players with 40+ minutes in each half.")
 
     # ------------------------------------------------------------ what would change this
-    with st.expander("What would change this advice", icon=":material/update:"):
-        watch = []
-        if "H3" in res:
-            k3 = res["H3"]["key"]
-            watch.append(f"**{focus_last} stops being the main cause** if his extra turnovers fall from "
-                         f"{k3['share_of_swing']:.0%} to under {DRIVES:.0%} of the second-half drop."
-                         if k3["share_of_swing"] >= DRIVES else
-                         f"**{focus_last} becomes the main cause** if his extra turnovers grow from "
-                         f"{k3['share_of_swing']:.0%} to {DRIVES:.0%} of the second-half drop.")
-        if "H1" in res:
-            k1 = res["H1"]["key"]
-            sure = k1["boot_lo"] > 0 or k1["boot_hi"] < 0
-            watch.append(("**The collapse could still be bad luck** if the 90% range for the drop widens to "
-                          "include zero again." if sure else
-                          "**The collapse is confirmed (not bad luck)** once the 90% range for the drop stops "
-                          "including zero.") + f" It's {signed(k1['boot_lo'])} to {signed(k1['boot_hi'])} today.")
-        watch.append((f"**The shooting has recovered**: second-half shooting is above the league average "
-                      f"({league_h2:.1%}). The problem is back if it dips under." if sd.team_h2 >= league_h2 else
-                      f"**The shooting problem is fading** if second-half shooting climbs back above the league "
-                      f"average ({league_h2:.1%}).") + f" It's {sd.team_h2:.1%} today.")
-        if pr is not None:
-            watch.append((f"**{focus_last} has adjusted to bigger defenders** once his turnovers against them "
-                          f"drop under {W.LENGTH_RATIO}x his rate against shorter ones." if pr.length_problem else
-                          f"**Bigger defenders become a problem for {focus_last}** if his turnovers against them "
-                          f"climb to {W.LENGTH_RATIO}x his rate against shorter ones.")
-                         + f" It's {pr.size_ratio:.1f}x today.")
-        watch.append(("**The rebounding is fixed** when opponents get back under " if gl.worse else
-                      "**The rebounding slips** if opponents get back more than ")
-                     + f"{gl.prior_opp_oreb_h2 + W.GLASS_WORSE:.1%} of their misses after halftime. It's "
-                     f"{gl.opp_oreb_h2:.1%} today.")
-        st.markdown("\n".join(f"- {w}" for w in watch))
-        st.caption("Everything on this page reruns with `courtside all` after each game. The rules behind each "
-                   "verdict are listed at the top of src/courtside/viz/whatnow.py.")
+    section("What to watch next", "watch",
+            "Each call above, and the number that would change it. Confirmed = beyond the normal swing today.")
+    watch = []
+    if "H3" in res:
+        k3 = res["H3"]["key"]
+        watch.append(f"**{focus_last} stops being the main cause** if his extra turnovers fall from "
+                     f"{k3['share_of_swing']:.0%} to under {DRIVES:.0%} of the second-half drop."
+                     if k3["share_of_swing"] >= DRIVES else
+                     f"**{focus_last} becomes the main cause** if his extra turnovers grow from "
+                     f"{k3['share_of_swing']:.0%} to {DRIVES:.0%} of the second-half drop.")
+    if "H1" in res:
+        k1 = res["H1"]["key"]
+        lo2, hi2 = collapse_swing(k1)
+        sure = lo2 > 0 or hi2 < 0
+        watch.append(("**Confirmed: the collapse is more than chance.** It goes back to maybe-chance if its normal "
+                      "swing widens to include zero." if sure else
+                      "**Too early: the collapse could still be chance.** It's confirmed once its normal swing "
+                      "(two standard errors) stops including zero.")
+                     + f" It's {signed(lo2)} to {signed(hi2)} today.")
+    watch.append((f"**The shooting has recovered**: second-half shooting is above the league average "
+                  f"({league_h2:.1%}). The problem is back if it dips under." if sd.team_h2 >= league_h2 else
+                  f"**The shooting problem is fading** if second-half shooting climbs back above the league "
+                  f"average ({league_h2:.1%}).") + f" It's {sd.team_h2:.1%} today.")
+    if pr is not None:
+        watch.append((f"**Confirmed: bigger defenders bother {focus_last}.** He has adjusted once his turnovers "
+                      f"against them drop under {W.LENGTH_RATIO}x his rate against shorter ones."
+                      if pr.length_problem else
+                      f"**Too early: bigger defenders and {focus_last}.** He's over {W.LENGTH_RATIO}x against "
+                      f"them, but on {pr.tov_long} turnovers that's inside the normal swing."
+                      if pr.size_ratio >= W.LENGTH_RATIO else
+                      f"**Bigger defenders become a problem for {focus_last}** if his turnovers against them "
+                      f"climb to {W.LENGTH_RATIO}x his rate against shorter ones.")
+                     + f" It's {pr.size_ratio:.1f}x today.")
+    watch.append(("**Confirmed: the rebounding got worse.** It's fixed when opponents get back under " if gl.worse
+                  else "**Too early: the rebounding.** It's over the bar but inside the normal swing; it's confirmed "
+                  "worse if opponents keep getting back more than " if gl.too_early else
+                  "**The rebounding slips** if opponents get back more than ")
+                 + f"{gl.prior_opp_oreb_h2 + W.GLASS_WORSE:.1%} of their misses after halftime. It's "
+                 f"{gl.opp_oreb_h2:.1%} today.")
+    st.markdown("\n".join(f"- {w}" for w in watch))
+    st.caption(f"Everything on this page reruns after each game. [The rules behind every call]({REPO}/blob/main/"
+               "src/courtside/viz/whatnow.py) are written out in the code.")
+    next_step(ctx.pages["replay"], "Back to the games: watch these calls play out, one game at a time.")
     fill_toc(nav_)
