@@ -139,16 +139,18 @@ def page_league() -> None:
                          else "worse than the league"),
                   delta_color="blue" if sign * (row["value"] - row["league_mean"]) > 0 else "orange", delta_arrow="off",
                   help=f"League average change: {fmt(row['league_mean'])}.")
-        with st.expander("Every team, ranked"):
-            ranked = q.sort_values("rank").reset_index()
-            table = pd.DataFrame({"logo": [D.logo_url(int(t), dark=False) for t in ranked["team_id"]],
-                                  "Team": ranked["team_name"], "Rank": ranked["rank"],
-                                  "Change": [fmt(v) for v in ranked["value"]]})
-            mine_ = ranked["is_team"].to_numpy()  # the Clippers' row stands out, so nobody scrolls to find 25th
-            st.dataframe(table.style.apply(lambda r: ["background-color: #e6ecf7; font-weight: 700" if mine_[r.name]
-                                                      else "" for _ in r], axis=1),
-                         hide_index=True, width="stretch",
-                         column_config={"logo": st.column_config.ImageColumn("", width="small")})
+    # full width and tall enough for all 30 rows: the Clippers' row is in view without scrolling inside the table
+    with st.expander("Every team, ranked"):
+        ranked = q.sort_values("rank").reset_index()
+        unit = fmt(0).split(" ", 1)[1]  # said once, in the header, not on every row
+        table = pd.DataFrame({"logo": [D.logo_url(int(t), dark=False) for t in ranked["team_id"]],
+                              "Team": ranked["team_name"], "Rank": ranked["rank"],
+                              f"Change ({unit})": [fmt(v).split(" ", 1)[0] for v in ranked["value"]]})
+        mine_ = ranked["is_team"].to_numpy()  # the Clippers' row stands out
+        st.dataframe(table.style.apply(lambda r: ["background-color: #e6ecf7; font-weight: 700" if mine_[r.name]
+                                                  else "" for _ in r], axis=1),
+                     hide_index=True, width="stretch", height=38 + 35 * len(table),
+                     column_config={"logo": st.column_config.ImageColumn("", width="small")})
 
     section("Where the Clippers rank on everything", "ranks",
             "Ring = their league rank in first halves, dot = second halves; right = better. The dot turns "
@@ -163,7 +165,10 @@ def page_league() -> None:
     h1r, h2r = cr.loc[stats, cr.columns[0]], cr.loc[stats, cr.columns[1]]
     moved = [BAD if b > a + 2 else GOOD if b < a - 2 else GRAY for a, b in zip(h1r, h2r)]
     # second half: a filled dot colored by the move; first half: a ring drawn on top, so a tie still shows both
-    fig.add_trace(go.Scatter(x=h2r, y=stats, mode="markers", name="2nd half", legendrank=2,
+    # the legend's 2nd-half swatch is neutral: the dots themselves are blue, orange or gray by the move
+    fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", name="2nd half (colored by the move)",
+                             legendrank=2, marker=dict(color=GRAY, size=13)))
+    fig.add_trace(go.Scatter(x=h2r, y=stats, mode="markers", name="2nd half", showlegend=False,
                              marker=dict(color=moved, size=13, line=dict(color=BG, width=1.5)),
                              text=[ordinal(int(v)) for v in h2r],
                              hovertemplate="%{y}: %{text} of 30<extra>2nd half</extra>"))
@@ -183,9 +188,12 @@ def page_league() -> None:
                      title="League rank (1st = best)")
     fig.update_yaxes(autorange="reversed")
     show(fig, 90 + 38 * len(stats))
-    st.caption("Orange = they drop 3+ places after halftime; blue = they climb 3+; gray = within 2 places.")
+    st.caption("Orange: they drop 3+ places after halftime. Blue: they climb 3+. Gray: within 2.")
     with st.expander("The ranks as a table"):
-        st.dataframe(cr.map(ordinal).rename(index={"Pace (possessions)": "Pace (1st = fastest, not best)"},
-                                            columns={"change (1H to 2H)": "Change (1H to 2H)"}),
+        shown = cr.map(ordinal)
+        if "Pace (possessions)" in shown.index:  # a change in pace isn't better or worse, so it has no rank
+            shown.loc["Pace (possessions)", shown.columns[-1]] = "—"
+        st.dataframe(shown.rename(index={"Pace (possessions)": "Pace (1st = fastest, not best)"},
+                                  columns={"change (1H to 2H)": "Change (1H to 2H)"}),
                      width="stretch", height=38 + 35 * len(cr))
     next_step(PAGE_WHATNOW, "So what has to change? What the numbers point to.")
