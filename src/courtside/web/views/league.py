@@ -16,6 +16,27 @@ from courtside.web.theme import BAD, BG, FOCUS, GOOD, GRAY, H1C, H2C, INK_MARK, 
 from courtside.web.ui import answer_cards, next_step, page_top, section, show
 
 
+# per stat: how a first-half level reads, and how a change reads (its unit in words)
+def level_fmt(metric: str):
+    if metric == "net_rtg":
+        return lambda v: f"{signed(v)} per 100 possessions"
+    if metric == "tov_pct":
+        return lambda v: f"{v:.1f}% of plays"
+    if metric == "opp_ft_rate":
+        return lambda v: f"{100 * v:.0f} free throws per 100 shots"
+    return lambda v: f"{v:.1%}"
+
+
+def change_fmt(metric: str):
+    if metric == "net_rtg":
+        return lambda v: f"{signed(v)} per 100 possessions"
+    if metric == "opp_ft_rate":
+        return lambda v: f"{signed(100 * v)} free throws per 100 shots"
+    if metric == "tov_pct":
+        return lambda v: f"{signed(v)} percentage points"
+    return lambda v: f"{signed(100 * v)} percentage points"
+
+
 def page_league() -> None:
     ctx = current()
     data = ctx.data
@@ -44,7 +65,7 @@ def page_league() -> None:
     q["y"] = sign * (q["value_h1"] - q["league_mean_h1"])
     pct = metric not in ("net_rtg", "tov_pct")
     scale = 100 if pct else 1
-    fmt = (lambda v: f"{signed(v * 100)} pts") if pct else (lambda v: signed(v))
+    fmt, lvl = change_fmt(metric), level_fmt(metric)  # a change is signed; a first-half level is not
     q[["x", "y"]] *= scale
     xr = float(q["x"].abs().max()) * 1.18 or 1
     yr = float(q["y"].abs().max()) * 1.22 or 1
@@ -67,7 +88,7 @@ def page_league() -> None:
     fig.add_trace(go.Scatter(
         x=q["x"], y=q["y"], mode="markers", showlegend=False, marker=dict(size=30, opacity=0),
         customdata=np.column_stack([q.index, [fmt(v) for v in q["value"]], q["rank"],
-                                    [fmt(v) for v in q["value_h1"]], [fmt(v) for v in q["league_mean_h1"]]]),
+                                    [lvl(v) for v in q["value_h1"]], [lvl(v) for v in q["league_mean_h1"]]]),
         hovertemplate="<b>%{customdata[0]}</b><br>Change after halftime: %{customdata[1]} "
                       "(%{customdata[2]} of 30)<br>First halves: %{customdata[3]} (league %{customdata[4]})"
                       "<extra></extra>"))
@@ -88,7 +109,11 @@ def page_league() -> None:
     with right:
         st.metric(f"Clippers: {stat_names[metric]}", f"{ordinal(int(row['rank']))} of 30", border=True,
                   help="Rank of the change from first half to second half. 1st = improves the most.")
-        st.metric("Clippers' change", fmt(row["value"]), border=True,
+        # the delta's color says better or worse, whichever way the stat runs
+        st.metric("Clippers' change after halftime", fmt(row["value"]), border=True,
+                  delta=("better than the league" if sign * (row["value"] - row["league_mean"]) > 0
+                         else "worse than the league"),
+                  delta_color="blue" if sign * (row["value"] - row["league_mean"]) > 0 else "orange", delta_arrow="off",
                   help=f"League average change: {fmt(row['league_mean'])}.")
         with st.expander("Every team, ranked"):
             ranked = q.sort_values("rank").reset_index()
