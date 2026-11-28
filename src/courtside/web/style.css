@@ -92,7 +92,14 @@ h1, .hero {color: #13213f}
 .nu-chance {margin-left: auto; text-align: right}
 .nu-chance b {font-family: 'Barlow Condensed', sans-serif; font-size: 3.2rem; line-height: 1; display: block}
 .nu-chance span {font-size: .85rem; opacity: .75}
-.nu-key {position: relative; font-size: 1.02rem; opacity: .92; max-width: 46rem}
+.nu-key {position: relative; font-size: 1.02rem; opacity: .92; max-width: 38rem}  /* about 75 characters a line */
+/* What now?: the "how sure" line frames the calls, so it sits first in a quiet panel of its own */
+.nu-key.how-sure {opacity: 1; background: rgba(255, 255, 255, .7); border-left: 4px solid #1d428a;
+                  border-radius: 0 10px 10px 0; padding: .7rem 1rem; margin-bottom: 1rem}
+/* the calls after the first three: a compact strip, so the ranking reads at a glance */
+.st-key-strip_whatnow .vcard {padding-top: .75rem; padding-bottom: .75rem}
+.st-key-strip_whatnow :is(.v-mini, .v-faces, .v-img) {display: none}  /* text and number only */
+.st-key-strip_whatnow .v-small {font-size: .8rem}
 .nu-key b {color: #f0efec}
 /* ---- player cards: trading-card style, one row that scrolls sideways */
 .pcards {display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); gap: .8rem;
@@ -175,7 +182,7 @@ h1, .hero {color: #13213f}
 /* the drawings scale with their width; below 560px their smallest labels would drop under 12px, so they stop
    shrinking there and the card scrolls sideways instead (only on narrow windows) */
 .gfx {overflow-x: auto}
-.gfx svg {min-width: 560px}
+.gfx svg {min-width: 600px}  /* the widest drawing's 18px labels stay 12px+ at this width */
 /* ---- side panels: the numbers that go with a drawing, beside it */
 .cmp {background: #ffffff; border-radius: 16px; padding: 1rem 1.2rem .6rem 1.2rem;
       box-shadow: 0 4px 16px rgba(19,33,63,.07)}
@@ -352,6 +359,8 @@ h1, .hero {font-weight: 800 !important}
 /* the strip's selected game: its disabled 'Showing' label stays readable */
 .st-key-gcard_sel button:disabled {color: #13213f !important; opacity: 1 !important; font-weight: 650}
 /* captions keep a reading measure too (a footnote ran to ~196 characters a line) */
-[data-testid="stCaptionContainer"] {max-width: 64ch}  /* "ch" is a digit's width: 64ch is about 75 characters */
+[data-testid="stCaptionContainer"] {max-width: 56ch}  /* "ch" is a digit's width: 64ch is about 75 characters */
 /* reading measure for takeaways and the text inside expanders (detector: ~100 characters a line) */
-.takeaway, [data-testid="stExpanderDetails"] [data-testid="stMarkdownContainer"] p {max-width: 80ch}
+.takeaway, [data-testid="stExpanderDetails"] [data-testid="stMarkdownContainer"] p {max-width: 62ch}
+/* section badges: a hairline edge so the gray ones ("Too early", "Close call") read as verdicts, not captions */
+[data-testid="stMarkdownBadge"], .stMarkdownBadge {box-shadow: inset 0 0 0 1px rgba(104, 98, 85, .35)}

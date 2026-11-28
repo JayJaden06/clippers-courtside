@@ -217,6 +217,8 @@ TOC_LABELS = {
     "sloppier": "Sloppier?", "one": "One player", "plan": "Game plan", "out": "Who's out", "watch": "Their scorers",
     "tape": "Tale of the tape", "teams": "All 30 teams", "ranks": "Every rank",
 }
+# a heading whose pill differs from the anchor's usual label (two pages share the "watch" anchor)
+TOC_BY_TITLE = {"What to watch next": "What to watch", "The starting five after halftime": "Starting five"}
 
 
 def heading(title: str, anchor: str, toc: bool = True) -> None:
@@ -225,7 +227,7 @@ def heading(title: str, anchor: str, toc: bool = True) -> None:
     TOC = ctx.toc
     st.header(title, divider="gray", anchor=anchor)
     if toc:
-        TOC.append((TOC_LABELS.get(anchor, title), anchor))
+        TOC.append((TOC_BY_TITLE.get(title) or TOC_LABELS.get(anchor, title), anchor))
 
 
 def toc_slot(name: str):
