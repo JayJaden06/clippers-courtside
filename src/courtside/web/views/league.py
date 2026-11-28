@@ -20,15 +20,33 @@ def page_league() -> None:
     ctx = current()
     data = ctx.data
     PAGE_WHATNOW = ctx.pages["whatnow"]
-    page_top("Vs. the league", "Does every team get worse after halftime? No. Most teams barely change.")
+    season_now_ = st.session_state.get("league_season", data.seasons[0])
+    se_net, games_ = D.change_swing(data.game_halves, season_now_, "net_rtg")
+    net_all = D.league_view(data.ranks, season_now_, "net_rtg", "change")["value"]
+    page_top("Vs. the league", S.league_lead(net_all, games_, se_net), season=season_now_)  # from the data
     stat_names = {"net_rtg": "Overall (net rating)", "efg_pct": "Shooting accuracy",
                   "opp_efg_pct": "Opponents' shooting", "tov_pct": "Turnovers",
                   "opp_ft_rate": "Fouling (opponent free throws)", "opp_oreb_pct": "Second chances given up"}
     band = st.container(key="band_navy_league")  # the season picker and the key cards share the navy band
     season_l = band.columns([1, 5])[0].selectbox("Season", data.seasons, index=0, key="league_season")
     cr = D.clippers_ranks(data.ranks, season_l)
+    label_to_metric = {v: k for k, v in D.METRIC_LABELS.items()}
+    bands = {}
+    for label in cr.index:
+        m_ = label_to_metric.get(label)
+        se_, n_g = D.change_swing(data.game_halves, season_l, m_) if m_ else (float("nan"), 0)
+        if se_ == se_ and n_g:
+            all_ = D.league_view(data.ranks, season_l, m_, "change").set_index("team_name")
+            mine = all_.loc[all_["is_team"], "value"].iloc[0]
+            bands[label] = S.rank_band(all_["value"], mine, se_, D.better_direction(m_) != "lower is better")
     with band:
-        answer_cards(S.league_cards(cr))
+        answer_cards(S.league_cards(cr, bands, games_))
+        prev = data.seasons[data.seasons.index(season_l) + 1] if data.seasons.index(season_l) + 1 < len(
+            data.seasons) else None
+        if prev is not None and "Net rating" in cr.index:
+            note = S.season_contrast(int(cr.loc["Net rating"].iloc[-1]),
+                                     int(D.clippers_ranks(data.ranks, prev).loc["Net rating"].iloc[-1]), prev)
+            st.markdown(f'<div class="nu-key">{note}</div>', unsafe_allow_html=True)
     section("How every team changes after halftime", "teams",
             "Pick a stat. Each logo is a team: <b>left = worse after halftime, right = better</b>; higher = "
             "better in first halves. Clippers ringed in orange.")
@@ -59,6 +77,12 @@ def page_league() -> None:
                   layer="below")
     fig.add_shape(type="rect", x0=0, x1=xr, y0=-yr, y1=yr, fillcolor="rgba(57,135,229,0.06)", line_width=0,
                   layer="below")
+    se_m, _ = D.change_swing(data.game_halves, season_l, metric)
+    if se_m == se_m:  # the band a change can move by chance: inside it, a team's change could be no change at all
+        fig.add_shape(type="rect", x0=-se_m * scale, x1=se_m * scale, y0=-yr, y1=yr, fillcolor="rgba(59,63,76,0.07)",
+                      line_width=0, layer="below")
+        fig.add_annotation(x=0, y=-yr, yanchor="bottom", text="normal swing", showarrow=False,
+                           font=dict(size=11, color=INK_MARK), opacity=0.8)
     fig.add_vline(x=0, line=dict(color=GRAY, width=1))
     fig.add_hline(y=0, line=dict(color=GRAY, width=1, dash="dot"))
     lac = q[q["is_team"]]
@@ -101,6 +125,7 @@ def page_league() -> None:
     section("Where the Clippers rank on everything", "ranks",
             "Gray dot = their league rank in first halves, orange = second halves. Right = better.")
     stats = [x for x in cr.index if x != "Pace (possessions)"]
+    st.markdown(f'<div class="takeaway"><b>{S.rank_moves(cr)}</b></div>', unsafe_allow_html=True)
     fig = go.Figure()
     for name in stats:
         a, b = cr.loc[name, cr.columns[0]], cr.loc[name, cr.columns[1]]

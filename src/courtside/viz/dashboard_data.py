@@ -285,6 +285,22 @@ def player_games(player_stats: pd.DataFrame, leads: pd.DataFrame, season: str, p
 
 # ----------------------------------------------------------------- league
 
+def change_swing(game_halves: pd.DataFrame, season: str, metric: str) -> tuple[float, int]:
+    """How much a team's first-to-second-half change on ``metric`` can move by chance, and on how many games.
+
+    Only the Clippers have game-by-game halves, so their game-to-game spread of the change (pooled over every
+    season on file) stands in for every team's: the standard error is that spread over the square root of the
+    season's games. Returns (standard error in the metric's own units, games this season).
+    """
+    gh = game_halves[game_halves["split"].astype(str).isin(["H1", "H2"])]
+    if metric not in gh:
+        return float("nan"), 0
+    w = gh.pivot_table(index="game_id", columns=gh["split"].astype(str), values=metric)
+    spread = float((w["H2"] - w["H1"]).dropna().std())
+    games = int(gh.loc[gh["season"] == season, "game_id"].nunique())
+    return (spread / games ** 0.5 if games else float("nan")), games
+
+
 def league_view(ranks: pd.DataFrame, season: str, metric: str, split: str) -> pd.DataFrame:
     """All 30 teams for one metric and split, best first (rank 1 = best)."""
     d = ranks[(ranks["season"] == season) & (ranks["metric"] == metric) & (ranks["split"] == split)]

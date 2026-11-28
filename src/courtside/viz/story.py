@@ -677,26 +677,89 @@ def player_cards(ph: pd.DataFrame, focus: str) -> list[Verdict]:
     return out
 
 
-def league_cards(ranks: pd.DataFrame) -> list[Verdict]:
-    """``ranks``: the team's ranks by stat (rows), with the first-to-second-half change rank in the last column."""
+def rank_band(changes: pd.Series, team_value: float, se: float, higher_better: bool = True) -> tuple[int, int]:
+    """The ranks a team's change could plausibly hold: its value moved one standard error either way, ranked
+    against every other team's change. Returns (best rank, worst rank), 1 = holds up best."""
+    others = changes.drop(index=changes.index[changes == team_value][:1])
+    sign = 1 if higher_better else -1
+
+    def rank_at(v: float) -> int:
+        return 1 + int((sign * others > sign * v).sum())
+
+    return rank_at(team_value + sign * se), rank_at(team_value - sign * se)
+
+
+def _teams(n: int) -> str:
+    return f"{n} team{'s' if n != 1 else ''}"
+
+
+def league_cards(ranks: pd.DataFrame, bands: dict | None = None, games: int = 0) -> list[Verdict]:
+    """``ranks``: the team's ranks by stat (rows), with the first-to-second-half change rank in the last column.
+    ``bands``: stat -> (best, worst) plausible rank (``rank_band``), over ``games`` games."""
+    bands = bands or {}
     change = ranks.iloc[:, -1].drop(labels=["Pace (possessions)"], errors="ignore").astype(int)
+
+    def likely(stat: str) -> str:
+        lo, hi = bands.get(stat, (None, None))
+        if lo is None or lo == hi:
+            return ""
+        return f" Over {games} games it could be anywhere from {ordinal(lo)} to {ordinal(hi)}."
+
     out = []
     if "Net rating" in change.index:
         overall = int(change["Net rating"])
-        out.append(Verdict("How much they fall off after halftime", f"{ordinal(overall)} of 30",
-                           "Rank among the 30 teams for the change from first half to second (1st = holds up best).",
+        out.append(Verdict("After halftime vs. the league", f"{ordinal(overall)} of 30",
+                           "Rank for the change from first half to second, overall (1st = holds up best)."
+                           + likely("Net rating"),
                            "bad" if overall > 20 else "good" if overall <= 10 else "info", "teams",
                            ("rank", overall, 30)))
     rest = change.drop(labels=["Net rating"], errors="ignore")
     if len(rest):
         worst, best = rest.idxmax(), rest.idxmin()
-        out.append(Verdict(f"Worst after halftime: {_lower(worst)}", f"{ordinal(int(rest[worst]))} of 30",
-                           f"Only {30 - int(rest[worst])} teams fall off more on this after halftime.", "bad", "ranks",
-                           ("rank", int(rest[worst]), 30)))
-        out.append(Verdict(f"Holds up best: {_lower(best)}", f"{ordinal(int(rest[best]))} of 30",
-                           "Their best change after halftime, compared with the other 29 teams.", "good", "ranks",
-                           ("rank", int(rest[best]), 30)))
+        w, b = int(rest[worst]), int(rest[best])
+        below = 30 - w
+        out.append(Verdict(f"{'Worst' if w > 20 else 'Weakest'} after halftime: {_lower(worst)}", f"{ordinal(w)} of 30",
+                           ("No team falls off more on this after halftime." if below == 0 else
+                            f"{_teams(below)} fall{'s' if below == 1 else ''} off more on this after halftime.")
+                           + likely(worst), "bad" if w > 20 else "info", "ranks", ("rank", w, 30)))
+        above = b - 1
+        out.append(Verdict(f"Holds up best: {_lower(best)}", f"{ordinal(b)} of 30",
+                           ("No team holds up better on this after halftime." if above == 0 else
+                            f"{_teams(above)} hold{'s' if above == 1 else ''} up better on this after halftime.")
+                           + likely(best), "good" if b <= 10 else "info", "ranks", ("rank", b, 30)))
     return out
+
+
+def league_lead(net_changes: pd.Series, games: int, se: float) -> str:
+    """The page's opening line, from every team's net-rating change (per 100 possessions)."""
+    lo, hi = float(net_changes.min()), float(net_changes.max())
+    calm = int((net_changes.abs() < 3).sum())
+    line = (f"After halftime, teams' net ratings change by anywhere from {signed_pts(lo).replace('.0', '')} to "
+            f"{signed_pts(hi).replace('.0', '')} per 100 possessions; {calm} of 30 move less than 3.")
+    if games and games < 60 and se == se:
+        line += f" {games} games in, a team's change can swing about ±{se:.0f} by chance alone."
+    return line
+
+
+def season_contrast(now: int, prev: int | None, prev_season: str | None) -> str:
+    """Last season against this one, for the overall change rank."""
+    if prev is None:
+        return ""
+    if abs(now - prev) >= 8:
+        return (f"Last season ({prev_season}) they were {ordinal(prev)} on this; {ordinal(now)} is new this "
+                "season, not a long-running pattern.")
+    return f"Last season ({prev_season}) they were {ordinal(prev)} on this, so it isn't new."
+
+
+def rank_moves(ranks: pd.DataFrame) -> str:
+    """Up to three sentences on the biggest moves between the halves, from the rank table."""
+    r = ranks.drop(index=["Pace (possessions)"], errors="ignore")
+    h1, h2 = r.iloc[:, 0].astype(int), r.iloc[:, 1].astype(int)
+    move = (h2 - h1).abs().sort_values(ascending=False)
+    big = [s for s in move.index if move[s] >= 5][:3]
+    if not big:
+        return "No stat moves more than 4 places between the halves."
+    return " ".join(f"{s}: {ordinal(int(h1[s]))} before halftime, {ordinal(int(h2[s]))} after." for s in big)
 
 
 # ------------------------------------------------------------- The Wall
