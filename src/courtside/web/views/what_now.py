@@ -172,7 +172,7 @@ def page_whatnow() -> None:
                 f'{x.def_player}</b><br><span>{x.def_team} · '
                 f'{W._ft_in(x.height_in) if x.height_in == x.height_in else "?"}</span></div>'
                 f'<div class="n">{x.tov:.0f}</div></div>' for x in pr.forcers.head(6).itertuples())
-            who_col.markdown(f'<div class="cmp"><h4>Who forces them</h4><div class="cmp-sub" style="margin-bottom:'
+            who_col.markdown(f'<div class="cmp"><h3>Who forces them</h3><div class="cmp-sub" style="margin-bottom:'
                              f'.3rem">The defenders credited with the most of {focus_last}\'s turnovers this '
                              f"season (player tracking).</div>{rows_}</div>", unsafe_allow_html=True)
         with st.expander("Details"):
@@ -313,15 +313,16 @@ def page_whatnow() -> None:
             axis_faces(fig, [face(c.name) for c in bigs] + [face(x) for x in top["player_name"]], 40, axis="x")
             st.markdown("**Rebounds per 36 minutes after halftime**")
             show(fig, 300, showlegend=False)
-    chip_color = {"shooting": "#2e8b57", "threes": "#1d7dd1", "ball security": "#6b4fbb", "rebounding": "#c8102e"}
+    # darker shades of each hue, so the white label reads at 5.7:1 or better (the lighter ones were 4.1-4.3:1)
+    chip_color = {"shooting": "#24734a", "threes": "#1866ad", "ball security": "#6b4fbb", "rebounding": "#c8102e"}
     roster = data.roster.set_index("player_name") if len(data.roster) else pd.DataFrame(columns=["number", "position"])
     rcards = []
     for c in cands:
         info = roster.loc[c.name] if c.name in roster.index else None
         num = f"#{info['number']}" if info is not None and str(info["number"]).strip() else ""
         status = ("Out so far" if c.this_season_minutes == 0 else f"Back: {c.this_season_minutes:.0f} min so far")
-        chips = "".join(f'<span class="chip" style="background:{chip_color.get(h, "#7f7d77")}">{h.capitalize()}</span>'
-                        for h in c.helps) + ('<span class="chip" style="background:#7f7d77">Small sample</span>'
+        chips = "".join(f'<span class="chip" style="background:{chip_color.get(h, "#686662")}">{h.capitalize()}</span>'
+                        for h in c.helps) + ('<span class="chip" style="background:#686662">Small sample</span>'
                                              if c.small_sample else "")
         rcards.append(
             f'<div class="pcard"><div class="pc-top"><span class="pc-num">{num}</span>'
@@ -417,11 +418,17 @@ def page_whatnow() -> None:
             fig.add_trace(go.Scatter(x=[r_["efg_h1"], r_["efg_h2"]], y=[r_["player_name"]] * 2, mode="lines",
                                      line=dict(color=BAD if r_["change"] < 0 else LIGHT, width=3), hoverinfo="skip",
                                      showlegend=False))
-        for col, color, name in (("efg_h1", H1C, "Before halftime"), ("efg_h2", H2C, "After halftime")):
-            fig.add_trace(go.Scatter(
-                x=t[col], y=t["player_name"], mode="markers", name=name,
-                marker=dict(color=color, size=13, line=dict(color=BG, width=1.5)), customdata=t[f"fga_{col[-2:]}"],
-                hovertemplate="%{y}: %{x:.1%} on %{customdata:.0f} shots<extra>" + name + "</extra>"))
+        after = [BAD if v < 0 else GOOD if v > 0 else GRAY for v in t["change"]]
+        fig.add_trace(go.Scatter(  # after: a filled dot, blue if he shoots better, orange if worse
+            x=t["efg_h2"], y=t["player_name"], mode="markers", name="After halftime", showlegend=False,
+            marker=dict(color=after, size=13, line=dict(color=BG, width=1.5)), customdata=t["fga_h2"],
+            hovertemplate="%{y}: %{x:.1%} on %{customdata:.0f} shots<extra>After halftime</extra>"))
+        fig.add_trace(go.Scatter(  # before: a ring on top, so a tie still shows both
+            x=t["efg_h1"], y=t["player_name"], mode="markers", name="Before halftime (ring)", legendrank=1,
+            marker=dict(symbol="circle-open", color=H1C, size=15, line=dict(width=2.5)), customdata=t["fga_h1"],
+            hovertemplate="%{y}: %{x:.1%} on %{customdata:.0f} shots<extra>Before halftime</extra>"))
+        fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", name="After halftime (dot, colored by the change)",
+                                 legendrank=2, marker=dict(color=GRAY, size=13)))
         fig.add_vline(x=league_h2, line=dict(color=INK_MARK, width=1, dash="dash"), annotation_text="league average",
                       annotation_position="top")
         fig.update_xaxes(tickformat=".0%", title="Shooting accuracy (eFG%, which counts threes as worth more)")
