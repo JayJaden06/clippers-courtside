@@ -96,6 +96,9 @@ def times(r: float, cut: float) -> str:
         return f"{int(r * 100) / 100:.2f}x (just under the {cut:g}x bar)"  # rounded down, so never "1.50x"
     return f"{r:.1f}x"
 
+# one name per rule, used by the tiles, the chart legend and the text version alike
+BETTER_ON, WORSE_ON, INSIDE = "Team clearly better with him on", "Team clearly worse with him on", "Inside the normal swing"
+
 COUNTS = ["minutes", "fgm", "fga", "fg3m", "fg3a", "fta", "oreb", "dreb", "tov", "pts", "plus_minus", "ast"]
 
 
@@ -681,15 +684,15 @@ def summary_lines(sf: StartingFive | None, bl: BallLoad | None, cands: list[Cand
     if sf is not None and sf.h2_min > 0:
         if sf.not_the_problem:
             level = "even" if abs(sf.h2_net) < 0.5 else f"{sf.h2_net:+.1f} per 100 possessions"
-            out.append(f"<b>Keep the starting five.</b> They're {level} in their "
+            out.append(f"<b>Starters: clearly better than the other lineups.</b> They're {level} in their "
                        f"{sf.h2_min:.0f} second-half minutes together; the other {sf.rest_h2_min:.0f} second-half "
-                       f"minutes are {sf.rest_h2_net:+.1f}. The damage happens when the rotation changes.")
+                       f"minutes are {sf.rest_h2_net:+.1f}.")
         elif sf.call == "rethink":
-            out.append(f"<b>The starting five is part of the problem.</b> They're {sf.h2_net:+.1f} per 100 after "
+            out.append(f"<b>Starters: clearly worse than the other lineups.</b> They're {sf.h2_net:+.1f} per 100 after "
                        f"halftime in {sf.h2_min:.0f} minutes, vs {sf.rest_h2_net:+.1f} for everyone else, a gap "
                        f"beyond the normal swing (±{sf.swing:.0f}).")
         else:
-            out.append(f"<b>Too early to judge the starting five.</b> They're {sf.h2_net:+.1f} per 100 after "
+            out.append(f"<b>Starting five: too early to tell.</b> They're {sf.h2_net:+.1f} per 100 after "
                        f"halftime in only {sf.h2_min:.0f} minutes together, vs {sf.rest_h2_net:+.1f} for everyone "
                        f"else; on that few minutes the gap is inside the normal swing (±{sf.swing:.0f}).")
     if bl is not None:
@@ -699,16 +702,16 @@ def summary_lines(sf: StartingFive | None, bl: BallLoad | None, cands: list[Cand
                        f"{'is the safest other ball-handler' if len(alt) == 1 else 'are the safest other ball-handlers'} "
                        "with real volume."
                        if len(alt) else "")
-            out.append(f"<b>Take some of the ball out of {last}'s hands after halftime, for now.</b> "
+            out.append(f"<b>{last}'s turnovers are up beyond the normal swing.</b> "
                        f"{bl.tov_pct_h2:.0%} of his second-half plays end in a turnover, against {bl.prior_tov_pct_h2:.0%} "
-                       f"last season, so this looks like a slump rather than who he is.{alt_txt}")
+                       f"last season.{alt_txt}")
         elif bl.close_call:
-            out.append(f"<b>{last}'s workload is a close call.</b> {bl.tov_pct_h2:.0%} of his second-half plays end "
-                       f"in a turnover against {bl.prior_tov_pct_h2:.0%} last season, {times(bl.ratio, LOAD_RATIO)}: "
-                       "worth watching, not yet a reason to move the ball.")
+            out.append(f"<b>{last}'s turnovers: a close call.</b> {bl.tov_pct_h2:.0%} of his second-half plays end "
+                       f"in a turnover against {bl.prior_tov_pct_h2:.0%} last season, "
+                       f"{times(bl.ratio, LOAD_RATIO).replace('x (', 'x as often (')}.")
         else:
-            out.append(f"<b>{last}'s workload looks fine.</b> His second-half turnover rate ({bl.tov_pct_h2:.0%}) is "
-                       f"close to last season's ({bl.prior_tov_pct_h2:.0%}).")
+            out.append(f"<b>{last}'s turnovers: about his usual.</b> His second-half turnover rate ({bl.tov_pct_h2:.0%}) "
+                       f"is close to last season's ({bl.prior_tov_pct_h2:.0%}).")
     if pr is not None and (pr.length_problem or pr.trapped):
         how = []
         if pr.length_problem:
@@ -727,12 +730,11 @@ def summary_lines(sf: StartingFive | None, bl: BallLoad | None, cands: list[Cand
         bad = rot[rot["struggling"]]
         good = rot[rot["earned"]]
         if len(bad):
-            out.append(f"<b>Second-half minutes to rethink:</b> {_names([f'{r.player_name} (the team is {r.h2_on_off:+.0f} per 100 with him on vs off, in {r.h2_min_on:.0f} min)' for r in bad.itertuples()])}"
-                       " after halftime.")
+            out.append(f"<b>{WORSE_ON} after halftime:</b> {_names([f'{r.player_name} ({r.h2_on_off:+.0f} per 100 on vs off, in {r.h2_min_on:.0f} min)' for r in bad.itertuples()])}.")
         if len(good):
             bits = [f"{r.player_name} ({'rookie, ' if r.rookie else ''}{r.mpg:.0f} min a game; the team is "
                     f"{r.h2_on_off:.0f} points per 100 better with him on after halftime)" for r in good.itertuples()]
-            out.append(f"<b>Earned a longer look:</b> {_names(bits)}. Small samples, so a longer look, not a promotion.")
+            out.append(f"<b>{BETTER_ON} after halftime:</b> {_names(bits)}. Small samples.")
     if defense is not None and rot is not None and len(defense.table):
         closers = set(rot.loc[rot["q4_rank"] <= 3, "player_id"])
         for r in defense.table[defense.table["gives_up_size"]].itertuples():
@@ -747,7 +749,7 @@ def summary_lines(sf: StartingFive | None, bl: BallLoad | None, cands: list[Cand
                    f"misses after halftime against {gl.prior_opp_oreb_h2:.0%} last season, inside the normal swing "
                    f"(±{100 * gl.swing:.0f} points).")
     if gl is not None and gl.worse:
-        out.append(f"<b>Finish defensive possessions:</b> opponents rebound {gl.opp_oreb_h2:.0%} of their misses after "
+        out.append(f"<b>Opponents rebound more after halftime:</b> they get back {gl.opp_oreb_h2:.0%} of their misses after "
                    f"halftime (before it {gl.opp_oreb_h1:.0%}, last season {gl.prior_opp_oreb_h2:.0%}), worth "
                    f"{gl.opp_2nd_h2:.1f} second-chance points a game.")
     shooters = fix_shooters(cands, sd)
@@ -757,11 +759,9 @@ def summary_lines(sf: StartingFive | None, bl: BallLoad | None, cands: list[Cand
     if shooters:
         bits = [f"{c.name} ({c.fg3_pct:.0%} from three after halftime, {c.sample.split(',')[0]}"
                 + (f", {c.mpg:.0f} min a game" if c.mpg == c.mpg else "") + ")" for c in shooters]
-        out.append(f"<b>The returning shooters could help.</b> {_names(bits)}, beyond the normal swing of the "
-                   f"Clippers' {sd.team_fg3_h2:.0%} from three now. This team shoots "
-                   f"{sd.team_h2:.1%} after halftime against a league average of {sd.league_h2:.1%}."
-                   + (" Expect anyone coming back from injury to be eased in on a minutes limit at first."
-                      if any(c.this_season_minutes == 0 for c in shooters) else ""))
+        out.append(f"<b>Returning shooters beat the team from three.</b> {_names(bits)}, beyond the normal swing of "
+                   f"the Clippers' {sd.team_fg3_h2:.0%} from three now. This team shoots "
+                   f"{sd.team_h2:.1%} after halftime against a league average of {sd.league_h2:.1%}.")
     now = rot.set_index("player_name") if rot is not None and len(rot) else None
     back = [c for c in shooters if c.this_season_minutes > 0]
     if back:
@@ -769,9 +769,11 @@ def summary_lines(sf: StartingFive | None, bl: BallLoad | None, cands: list[Cand
         if now is not None and all(c.name in now.index for c in back):
             detail = " (now " + ", ".join(f"{now.loc[c.name, 'h2_mpg']:.0f} second-half minutes a game in "
                                           f"{now.loc[c.name, 'gp']:.0f} games" for c in back) + ")"
-        out.append(f"<b>{_names([c.name for c in back])} {'is' if len(back) == 1 else 'are'} already back{detail}:</b> "
-                   "the quickest way to test that is more second-half minutes now.")
-    glass = [c for c in cands if "rebounding" in c.helps]
+        out.append(f"<b>{_names([c.name for c in back])} {'is' if len(back) == 1 else 'are'} already back</b>{detail}.")
+    # rebounders only when the rebounding problem is confirmed, and only those who beat the best rebounder now
+    best_now = (float(rot.loc[rot["h2_mpg"] * rot["gp"] >= 40, "h2_reb36"].max()) if rot is not None and len(rot)
+                else float("inf"))
+    glass = [c for c in cands if "rebounding" in c.helps and c.reb36 > best_now] if gl is not None and gl.worse else []
     if glass:
         def tag(c: Candidate) -> str:
             bits = [f"{c.reb36:.1f} rebounds per 36"]
@@ -782,7 +784,8 @@ def summary_lines(sf: StartingFive | None, bl: BallLoad | None, cands: list[Cand
             if c.small_sample:
                 bits.append("small sample")
             return f"{c.name} ({', '.join(bits)})"
-        out.append(f"<b>For the second-chance problem, try the rebounders:</b> {_names([tag(c) for c in glass])}.")
+        out.append(f"<b>Returning rebounders above the best now ({best_now:.1f} per 36):</b> "
+                   f"{_names([tag(c) for c in glass])}.")
     return out
 
 
@@ -809,6 +812,10 @@ def _last(name: str) -> str:
     return short(name)
 
 
+def W_names(names: list[str]) -> str:  # noqa: N802
+    return _names([_last(x) for x in names])
+
+
 def fix_shooters(cands: list[Candidate], sd: ShootingDrop) -> list[Candidate]:
     """Returning shooters worth calling a fix: only when the team's second-half shooting is below the league's,
     and only those whose three-point rate beats the team's current one by more than the normal swing."""
@@ -832,7 +839,8 @@ def verdicts(sf: StartingFive | None, bl: BallLoad | None, cands: list[Candidate
     n = max(n_games, 1)
     if sf is not None and sf.h2_min > 0:
         # the number the rule uses (per 100 possessions), with the minutes it rests on
-        title = {"keep": "Keep the starting five", "rethink": "Rethink the starting five"}.get(
+        title = {"keep": "Starters clearly better than other lineups",
+                 "rethink": "Starters clearly worse than other lineups"}.get(
             sf.call, "Starting five: too early to tell")
         out.append(Verdict(
             title, f"{sf.h2_net:+.0f} vs {sf.rest_h2_net:+.0f}",
@@ -843,15 +851,15 @@ def verdicts(sf: StartingFive | None, bl: BallLoad | None, cands: list[Candidate
             ("diverge", (sf.h2_net, sf.rest_h2_net), ("starters", "others"))))
     if bl is not None:
         out.append(Verdict(
-            f"{last}: less ball after halftime, for now" if bl.should_handle_less else
-            f"{last}'s workload: a close call" if bl.close_call else f"{last}'s workload is fine",
+            f"{last}'s turnovers: up beyond the swing" if bl.should_handle_less else
+            f"{last}'s turnovers: a close call" if bl.close_call else f"{last}'s turnovers: about his usual",
             f"{bl.tov_pct_h2:.0%}", f"of {last}'s plays after halftime end in a turnover. Last season it was "
             f"{bl.prior_tov_pct_h2:.0%}, so {times(bl.ratio, LOAD_RATIO)}.",
             "bad" if bl.should_handle_less else "info" if bl.close_call else "good", "garland",
             ("pair", bl.prior_tov_pct_h2, bl.tov_pct_h2, "last year", "now")))
     if pr is not None:
         if pr.trapped:
-            out.append(Verdict(f"Teams are trapping {last}", f"{pr.help_share:.0%}",
+            out.append(Verdict(f"Second defenders steal {last}'s turnovers", f"{pr.help_share:.0%}",
                                f"of {last}'s turnovers are stolen by a second defender, not the one guarding him "
                                f"(teammates: {pr.mates_help_share:.0%})",
                                "bad", "garland", ("share", pr.help_share, pr.mates_help_share)))
@@ -867,7 +875,7 @@ def verdicts(sf: StartingFive | None, bl: BallLoad | None, cands: list[Candidate
     if shooters:
         best = max(shooters, key=lambda c: c.fg3_pct)
         others = [c for c in shooters if c is not best]
-        out.append(Verdict("The returning shooters could help", f"{best.fg3_pct:.0%}",
+        out.append(Verdict("Returning shooters beat the team from three", f"{best.fg3_pct:.0%}",
                            f"{_last(best.name)}'s three-point shooting after halftime ({best.sample.split(',')[0]}, "
                            f"{best.fg3a:.0f} threes)"
                            + (f"; {_names([f'{_last(c.name)} {c.fg3_pct:.0%}' for c in others])}" if others else "")
@@ -880,7 +888,7 @@ def verdicts(sf: StartingFive | None, bl: BallLoad | None, cands: list[Candidate
                            f"{gl.prior_opp_oreb_h2:.0%} last season: inside the normal swing (±{100 * gl.swing:.0f}).",
                            "info", "defense", ("pair", gl.prior_opp_oreb_h2, gl.opp_oreb_h2, "last year", "now")))
     if gl is not None and gl.worse:
-        out.append(Verdict("Finish possessions with a rebound", f"{gl.opp_oreb_h2:.0%}",
+        out.append(Verdict("Opponents rebound more after halftime", f"{gl.opp_oreb_h2:.0%}",
                            f"of their own missed shots the other team rebounds after halftime. Last season it was "
                            f"{gl.prior_opp_oreb_h2:.0%}.",
                            "bad", "defense", ("pair", gl.prior_opp_oreb_h2, gl.opp_oreb_h2, "last year", "now")))
@@ -901,7 +909,7 @@ def verdicts(sf: StartingFive | None, bl: BallLoad | None, cands: list[Candidate
         less = rot[rot["struggling"]]
         if len(more):
             m = more.sort_values("h2_on_off", ascending=False)
-            out.append(Verdict("More minutes: " + " & ".join(_last(x) for x in more["player_name"]),
+            out.append(Verdict("Team clearly better with " + " & ".join(_last(x) for x in more["player_name"]) + " on",
                                f"{m['h2_on_off'].iloc[0]:+.0f}",
                                f"More points per 100 trips with {_last(m['player_name'].iloc[0])} on after halftime "
                                "than off" + "".join(f"; {_last(x)} {v:+.0f}" for x, v in
@@ -911,7 +919,7 @@ def verdicts(sf: StartingFive | None, bl: BallLoad | None, cands: list[Candidate
                                                    tuple(_last(x)[:10] for x in more["player_name"]))))
         if len(less):  # the same on/off number that decides the flag
             l_ = less.sort_values("h2_on_off")
-            out.append(Verdict("Fewer late minutes: " + ", ".join(_last(x) for x in l_["player_name"]),
+            out.append(Verdict("Team clearly worse with " + W_names(list(l_["player_name"])) + " on",
                                f"{l_['h2_on_off'].iloc[0]:+.0f}",
                                f"Points per 100 trips with {_last(l_['player_name'].iloc[0])} on after halftime than "
                                "off" + "".join(f"; {_last(x)} {v:+.0f}" for x, v in

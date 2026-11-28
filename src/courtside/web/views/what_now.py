@@ -36,6 +36,45 @@ def how_sure(k1: dict, n_games: int) -> str:
                    "watch, not proof." if lo < 0 < hi else "That excludes zero: the collapse is more than chance.")
 
 
+def watch_rows(sf, bl, rot, dfn, gl, pr, sd, league_h2: float, res: dict, focus_last: str) -> list[tuple]:
+    """One row per call on the page, in the tiles' order: what's watched, today's number, where it would flip
+    (at the site's normal swing), and whether it's confirmed today."""
+    rows = []
+    if sf is not None and sf.h2_min > 0:
+        bar = max(W.STARTERS_MARGIN, sf.swing)
+        rows.append(("Starters vs other lineups (per 100)",
+                     f"{sf.h2_net:+.0f} vs {sf.rest_h2_net:+.0f}: gap {sf.h2_net - sf.rest_h2_net:+.0f} "
+                     f"in {sf.h2_min:.0f} min", f"a gap beyond ±{bar:.0f}",
+                     "Too early" if sf.call == "too early" else "Confirmed"))
+    if rot is not None and len(rot):
+        for r_ in rot[rot["struggling"] | rot["earned"]].itertuples():
+            rows.append((f"Team with {short(r_.player_name)} on vs off (per 100)", f"{r_.h2_on_off:+.0f}",
+                         f"inside ±{max(W.EARNED_ON_OFF, r_.h2_swing):.0f}", "Confirmed"))
+    if bl is not None:
+        rows.append((f"{focus_last}'s second-half turnover rate", f"{bl.tov_pct_h2:.0%} "
+                     f"({W.times(bl.ratio, W.LOAD_RATIO).split(' (')[0]} last season)",
+                     f"{W.LOAD_RATIO:g}x and beyond ±{100 * bl.swing:.0f} points",
+                     "Confirmed" if bl.should_handle_less else "Close call" if bl.close_call else "No sign"))
+    if pr is not None:
+        rows.append((f"{focus_last} vs bigger defenders", f"{pr.size_ratio:.1f}x on {pr.tov_long} turnovers",
+                     f"{W.LENGTH_RATIO:g}x and beyond the normal swing",
+                     "Confirmed" if pr.length_problem else "Too early" if pr.size_ratio >= W.LENGTH_RATIO
+                     else "No sign"))
+    if gl is not None:
+        rows.append(("Misses opponents rebound after halftime",
+                     f"{gl.opp_oreb_h2:.1%} (last season {gl.prior_opp_oreb_h2:.1%})",
+                     f"{gl.prior_opp_oreb_h2 + max(W.GLASS_WORSE, gl.swing):.1%}",
+                     "Confirmed" if gl.worse else "Too early" if gl.too_early else "No sign"))
+    if "H1" in res:
+        k1 = res["H1"]["key"]
+        lo, hi = collapse_swing(k1)
+        rows.append(("The second-half collapse (per 100)", f"{signed(k1['net_change'])} ({signed(lo)} to {signed(hi)})",
+                     "a range that excludes zero", "Confirmed" if lo > 0 or hi < 0 else "Too early"))
+    rows.append(("Second-half shooting vs the league", f"{sd.team_h2:.1%} vs {league_h2:.1%}",
+                 "falling below the league", "No gap" if sd.team_h2 >= league_h2 else "Below the league"))
+    return rows
+
+
 def page_whatnow() -> None:
     ctx = current()
     data = ctx.data
@@ -85,11 +124,15 @@ def page_whatnow() -> None:
     # ------------------------------------------------------------ minutes
     if rot is not None and len(rot):
         r = rot[rot["h2_min_on"] > 0].sort_values("h2_mpg").copy()
-        losing = int((r["h2_pm_pg"] < 0).sum())
-        ahead = list(r.loc[r["h2_pm_pg"] >= 0, "player_name"].map(lambda x: short(x)))  # from the sign itself
+        worse_ = [short(x) for x in r.loc[r["struggling"], "player_name"]]  # the same flags the colors use
+        better_ = [short(x) for x in r.loc[r["earned"], "player_name"]]
+        rest_ = len(r) - len(worse_) - len(better_)
+        bits_ = ([f"clearly worse with {W._names(worse_)} on"] if worse_ else []) + (
+            [f"clearly better with {W._names(better_)} on"] if better_ else [])
         section("Who plays after halftime, and how it goes", "minutes",
-                f"The Clippers lose the second half with <b>{losing} of {len(r)}</b> regulars on the floor."
-                + (f" {W._names(ahead)} {'is' if len(ahead) == 1 else 'are'} the exception." if ahead else ""))
+                ("After halftime the team is " + " and ".join(bits_) + f"; the other <b>{rest_} of {len(r)}</b> are "
+                 "inside the normal swing." if bits_ else
+                 f"All <b>{len(r)}</b> regulars are inside the normal swing after halftime."))
         tag = np.where(r["struggling"], BAD, np.where(r["earned"], GOOD, MUTED_BAR))
         too_few = ~r["struggling"] & ~r["earned"] & (r["h2_min_on"] < W.EARNED_MIN)
         labels = [f"{short(x)}{' (R)' if rk else ''} · {m:.0f} min"
@@ -102,8 +145,8 @@ def page_whatnow() -> None:
             hovertemplate="<b>%{customdata[0]}</b><br>%{customdata[1]:.1f} second-half min a game "
                           "(%{customdata[2]:.1f} in the 4th)<br>Clippers %{x:+.0f} per 100 trips with him on "
                           "vs off after halftime<extra></extra>"))
-        legend_only(fig, [("Fewer late minutes", BAD, "square"), ("Earned more minutes", GOOD, "square"),
-                          ("Keep as is", MUTED_BAR, "square")])
+        legend_only(fig, [(W.WORSE_ON, BAD, "square"), (W.BETTER_ON, GOOD, "square"),
+                          (W.INSIDE, MUTED_BAR, "square")])
         if too_few.any():
             fig.add_trace(go.Bar(x=[None], y=[None], orientation="h", name="Too few minutes to tell",
                                  marker=dict(color=MUTED_BAR, pattern=dict(shape="/", fgcolor=INK_MARK,
@@ -117,9 +160,9 @@ def page_whatnow() -> None:
                    "the on/off gap beats its normal swing; gray = inside it. Details has the exact rule.")
         with st.expander("Details and the full minutes table"):
             st.markdown(f"- **One rule, on/off after halftime:** the team per 100 trips with him on, minus off.\n"
-                        f"- **Fewer late minutes** = {W.EARNED_ON_OFF:.0f}+ points per 100 worse with him on than off, "
+                        f"- **{W.WORSE_ON}** = {W.EARNED_ON_OFF:.0f}+ points per 100 worse with him on than off, "
                         f"over {W.STRUGGLE_MIN}+ minutes.\n"
-                        f"- **Earned more minutes** = {W.EARNED_ON_OFF:.0f}+ points per 100 better, over "
+                        f"- **{W.BETTER_ON}** = {W.EARNED_ON_OFF:.0f}+ points per 100 better, over "
                         f"{W.EARNED_MIN}+ minutes, while he plays under {W.EARNED_MPG} a game.\n"
                         "- Either way the gap has to beat its normal swing (two standard errors on his possessions "
                         "on and off).\n"
@@ -311,10 +354,10 @@ def page_whatnow() -> None:
     # ------------------------------------------------------------ returning players
     shooters = [c for c in cands if c.fg3a >= W.THREE_MIN_ATT]
     section("Will the returning players help?", "returning",
-            ("After halftime from three: " + ", ".join(f"{short(c.name)} <b>{c.fg3_pct:.0%}</b> on {c.fg3a:.0f}"
-                                                       for c in shooters)
-             + f". The Clippers hit {sd.team_fg3_h2:.0%} now. A few dozen threes swing by about ±15 points, so "
-               "treat these as a hint.") if shooters else "")
+            # each shooter's own normal swing, from his attempts
+            ("After halftime from three: " + ", ".join(
+                f"{short(c.name)} <b>{c.fg3_pct:.0%}</b> on {c.fg3a:.0f} (±{100 * W.SWING_Z * W.rate_se(c.fg3_pct, c.fg3a):.0f})"
+                for c in shooters) + f". The Clippers hit {sd.team_fg3_h2:.0%} now.") if shooters else "")
     left, right = st.columns(2, gap="large")
     with left:
         if shooters:
@@ -471,7 +514,10 @@ def page_whatnow() -> None:
 
     # ------------------------------------------------------------ what would change this
     section("What to watch next", "watch",
-            "Each call above, and the number that would change it. Confirmed = beyond the normal swing today.")
+            "Every call above, today's number, and where it would flip. Confirmed = beyond the normal swing today.")
+    rows_w = watch_rows(sf, bl, rot, dfn, gl, pr, sd, league_h2, res, focus_last)
+    st.markdown("| What we're watching | Today | It flips at | Status |\n|---|---|---|---|\n" + "\n".join(
+        f"| {a} | {b} | {c} | **{d}** |" for a, b, c, d in rows_w))
     watch = []
     if "H3" in res:
         k3 = res["H3"]["key"]
@@ -489,10 +535,11 @@ def page_whatnow() -> None:
                       "**Too early: the collapse could still be chance.** It's confirmed once its normal swing "
                       "(two standard errors) stops including zero.")
                      + f" It's {signed(lo2)} to {signed(hi2)} today.")
-    watch.append((f"**The shooting has recovered**: second-half shooting is above the league average "
-                  f"({league_h2:.1%}). The problem is back if it dips under." if sd.team_h2 >= league_h2 else
-                  f"**The shooting problem is fading** if second-half shooting climbs back above the league "
-                  f"average ({league_h2:.1%}).") + f" It's {sd.team_h2:.1%} today.")
+    watch.append((f"**Shooting: no gap from the league average.** Second-half shooting is {sd.team_h2:.1%} against "
+                  f"{league_h2:.1%}, and it was {sd.team_h1:.1%} before halftime, so there was no drop to recover "
+                  "from." if sd.team_h2 >= league_h2 else
+                  f"**Shooting: below the league average after halftime** ({sd.team_h2:.1%} against "
+                  f"{league_h2:.1%}). It's fading if it climbs back above."))
     if pr is not None:
         watch.append((f"**Confirmed: bigger defenders bother {focus_last}.** He has adjusted once his turnovers "
                       f"against them drop under {W.LENGTH_RATIO}x his rate against shorter ones."
@@ -507,9 +554,10 @@ def page_whatnow() -> None:
                   else "**Too early: the rebounding.** It's over the bar but inside the normal swing; it's confirmed "
                   "worse if opponents keep getting back more than " if gl.too_early else
                   "**The rebounding slips** if opponents get back more than ")
-                 + f"{gl.prior_opp_oreb_h2 + W.GLASS_WORSE:.1%} of their misses after halftime. It's "
-                 f"{gl.opp_oreb_h2:.1%} today.")
-    st.markdown("\n".join(f"- {w}" for w in watch))
+                 + f"{gl.prior_opp_oreb_h2 + max(W.GLASS_WORSE, gl.swing):.1%} of their misses after halftime "
+                 f"(last season plus the normal swing). It's {gl.opp_oreb_h2:.1%} today.")
+    with st.expander("The same, in sentences"):
+        st.markdown("\n".join(f"- {w}" for w in watch))
     st.caption(f"Everything on this page reruns after each game. [The rules behind every call]({REPO}/blob/main/"
                "src/courtside/viz/whatnow.py) are written out in the code.")
     next_step(ctx.pages["replay"], "Back to the games: watch these calls play out, one game at a time.")
