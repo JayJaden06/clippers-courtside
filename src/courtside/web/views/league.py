@@ -12,7 +12,7 @@ from courtside.analysis.hypotheses import ordinal
 from courtside.viz import dashboard_data as D
 from courtside.viz import story as S
 from courtside.web.context import current
-from courtside.web.theme import BAD, BG, FOCUS, GOOD, GRAY, H1C, H2C, INK_MARK, LIGHT, signed
+from courtside.web.theme import BAD, BG, FOCUS, GOOD, GRAY, H1C, INK_MARK, LIGHT, signed
 from courtside.web.ui import answer_cards, next_step, page_top, section, show
 
 
@@ -92,34 +92,50 @@ def page_league() -> None:
                   help=f"League average change: {fmt(row['league_mean'])}.")
         with st.expander("Every team, ranked"):
             ranked = q.sort_values("rank").reset_index()
-            st.dataframe(pd.DataFrame({"logo": [D.logo_url(int(t), dark=False) for t in ranked["team_id"]],
-                                       "Team": ranked["team_name"], "Rank": ranked["rank"],
-                                       "Change": [fmt(v) for v in ranked["value"]]}),
+            table = pd.DataFrame({"logo": [D.logo_url(int(t), dark=False) for t in ranked["team_id"]],
+                                  "Team": ranked["team_name"], "Rank": ranked["rank"],
+                                  "Change": [fmt(v) for v in ranked["value"]]})
+            mine_ = ranked["is_team"].to_numpy()  # the Clippers' row stands out, so nobody scrolls to find 25th
+            st.dataframe(table.style.apply(lambda r: ["background-color: #e6ecf7; font-weight: 700" if mine_[r.name]
+                                                      else "" for _ in r], axis=1),
                          hide_index=True, width="stretch",
                          column_config={"logo": st.column_config.ImageColumn("", width="small")})
 
     section("Where the Clippers rank on everything", "ranks",
-            "Gray dot = their league rank in first halves, orange = second halves. Right = better.")
+            "Ring = their league rank in first halves, dot = second halves; right = better. The dot turns "
+            "blue when they climb 3+ places after halftime and orange when they drop 3+.")
     stats = [x for x in cr.index if x != "Pace (possessions)"]
     fig = go.Figure()
     for name in stats:
         a, b = cr.loc[name, cr.columns[0]], cr.loc[name, cr.columns[1]]
         fig.add_trace(go.Scatter(x=[a, b], y=[name, name], mode="lines", hoverinfo="skip", showlegend=False,
                                  line=dict(color=BAD if b > a + 2 else GOOD if b < a - 2 else LIGHT, width=3)))
-    for col, color, label in ((cr.columns[0], H1C, "1st half"), (cr.columns[1], H2C, "2nd half")):
-        # name the two dots on the top row, right above them (the legend stays too)
-        fig.add_annotation(x=cr.loc[stats[0], col], y=stats[0], text=label, showarrow=False, yshift=17,
+    h1r, h2r = cr.loc[stats, cr.columns[0]], cr.loc[stats, cr.columns[1]]
+    moved = [BAD if b > a + 2 else GOOD if b < a - 2 else GRAY for a, b in zip(h1r, h2r)]
+    # second half: a filled dot colored by the move; first half: a ring drawn on top, so a tie still shows both
+    fig.add_trace(go.Scatter(x=h2r, y=stats, mode="markers", name="2nd half",
+                             marker=dict(color=moved, size=13, line=dict(color=BG, width=1.5)),
+                             text=[ordinal(int(v)) for v in h2r],
+                             hovertemplate="%{y}: %{text} of 30<extra>2nd half</extra>"))
+    fig.add_trace(go.Scatter(x=h1r, y=stats, mode="markers", name="1st half",
+                             marker=dict(symbol="circle-open", color=H1C, size=15, line=dict(width=2.5)),
+                             text=[ordinal(int(v)) for v in h1r],
+                             hovertemplate="%{y}: %{text} of 30<extra>1st half</extra>"))
+    # name the marks on the top row, right above them; one label when both halves share a rank
+    if h1r.iloc[0] == h2r.iloc[0]:
+        fig.add_annotation(x=h1r.iloc[0], y=stats[0], text="both halves", showarrow=False, yshift=17,
                            font=dict(size=12, color=INK_MARK))
-        fig.add_trace(go.Scatter(
-            x=cr.loc[stats, col], y=stats, mode="markers", name=label,
-            marker=dict(color=color, size=13, line=dict(color=BG, width=1.5)),
-            text=[ordinal(int(v)) for v in cr.loc[stats, col]],
-            hovertemplate="%{y}: %{text} of 30<extra>" + label + "</extra>"))
+    else:
+        for x_, label in ((h1r.iloc[0], "1st half"), (h2r.iloc[0], "2nd half")):
+            fig.add_annotation(x=x_, y=stats[0], text=label, showarrow=False, yshift=17,
+                               font=dict(size=12, color=INK_MARK))
     fig.update_xaxes(range=[30.5, 0.5], tickvals=[30, 20, 10, 1], ticktext=["30th", "20th", "10th", "1st"],
                      title="League rank (1st = best)")
     fig.update_yaxes(autorange="reversed")
     show(fig, 90 + 38 * len(stats))
-    st.caption("Orange line = they drop 3+ places after halftime; blue = they climb.")
+    st.caption("Orange = they drop 3+ places after halftime; blue = they climb 3+; gray = within 2 places.")
     with st.expander("The ranks as a table"):
-        st.dataframe(cr.map(ordinal), width="stretch", height=38 + 35 * len(cr))
+        st.dataframe(cr.map(ordinal).rename(index={"Pace (possessions)": "Pace (1st = fastest, not best)"},
+                                            columns={"change (1H to 2H)": "Change (1H to 2H)"}),
+                     width="stretch", height=38 + 35 * len(cr))
     next_step(PAGE_WHATNOW, "So what has to change? What the numbers point to.")
