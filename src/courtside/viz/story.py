@@ -756,10 +756,11 @@ def rank_moves(ranks: pd.DataFrame) -> str:
     r = ranks.drop(index=["Pace (possessions)"], errors="ignore")
     h1, h2 = r.iloc[:, 0].astype(int), r.iloc[:, 1].astype(int)
     move = (h2 - h1).abs().sort_values(ascending=False)
-    big = [s for s in move.index if move[s] >= 5][:3]
+    big = [s for s in move.index if move[s] >= 3][:3]  # the same 3-place line the rank chart colors
     if not big:
-        return "No stat moves more than 4 places between the halves."
-    return " ".join(f"{s}: {ordinal(int(h1[s]))} before halftime, {ordinal(int(h2[s]))} after." for s in big)
+        return "No stat moves more than 2 places between the halves."
+    return " ".join(f"{s} {'fell' if h2[s] > h1[s] else 'rose'} from {ordinal(int(h1[s]))} before halftime to "
+                    f"{ordinal(int(h2[s]))} after." for s in big)
 
 
 # ------------------------------------------------------------- The Wall

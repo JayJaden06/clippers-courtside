@@ -17,9 +17,15 @@ from courtside.web.ui import answer_cards, next_step, page_top, section, show
 
 
 # per stat: how a first-half level reads, and how a change reads (its unit in words)
+PER_100 = {"ortg": "points per 100 possessions", "drtg": "points allowed per 100 possessions",
+           "pf_per100": "fouls per 100 possessions"}  # stats already counted per 100 trips
+
+
 def level_fmt(metric: str):
     if metric == "net_rtg":
         return lambda v: f"{signed(v)} per 100 possessions"
+    if metric in PER_100:
+        return lambda v: f"{v:.1f} {PER_100[metric]}"
     if metric == "tov_pct":
         return lambda v: f"{v:.1f}% of plays"
     if metric == "opp_ft_rate":
@@ -30,6 +36,8 @@ def level_fmt(metric: str):
 def change_fmt(metric: str):
     if metric == "net_rtg":
         return lambda v: f"{signed(v)} per 100 possessions"
+    if metric in PER_100:
+        return lambda v: f"{signed(v)} {PER_100[metric]}"
     if metric == "opp_ft_rate":
         return lambda v: f"{signed(100 * v)} free throws per 100 shots"
     if metric == "tov_pct":
@@ -45,9 +53,11 @@ def page_league() -> None:
     se_net, games_ = D.change_swing(data.game_halves, season_now_, "net_rtg")
     net_all = D.league_view(data.ranks, season_now_, "net_rtg", "change")["value"]
     page_top("Vs. the league", S.league_lead(net_all, games_, se_net), season=season_now_)  # from the data
-    stat_names = {"net_rtg": "Overall (net rating)", "efg_pct": "Shooting accuracy",
-                  "opp_efg_pct": "Opponents' shooting", "tov_pct": "Turnovers",
-                  "opp_ft_rate": "Fouling (opponent free throws)", "opp_oreb_pct": "Second chances given up"}
+    # every ranked stat (pace excepted: faster isn't better), so whatever a tile or sentence names can be opened
+    stat_names = {"net_rtg": "Overall (net rating)", "ortg": "Scoring", "drtg": "Defense",
+                  "efg_pct": "Shooting accuracy", "opp_efg_pct": "Opponents' shooting", "tov_pct": "Turnovers",
+                  "oreb_pct": "Offensive rebounding", "opp_oreb_pct": "Second chances given up",
+                  "opp_ft_rate": "Fouling (opponent free throws)", "pf_per100": "Fouls"}
     band = st.container(key="band_navy_league")  # the season picker and the key cards share the navy band
     season_l = band.columns([1, 5])[0].selectbox("Season", data.seasons, index=0, key="league_season")
     cr = D.clippers_ranks(data.ranks, season_l)
@@ -81,7 +91,7 @@ def page_league() -> None:
     q = ch.join(h1[["value", "league_mean"]].add_suffix("_h1")).assign(team_id=ids)
     q["x"] = sign * q["value"]
     q["y"] = sign * (q["value_h1"] - q["league_mean_h1"])
-    pct = metric not in ("net_rtg", "tov_pct")
+    pct = metric not in ("net_rtg", "tov_pct", *PER_100)
     scale = 100 if pct else 1
     fmt, lvl = change_fmt(metric), level_fmt(metric)  # a change is signed; a first-half level is not
     q[["x", "y"]] *= scale
@@ -131,8 +141,10 @@ def page_league() -> None:
         st.caption("Center lines: no change at halftime (solid), league-average first half (dotted). Hover a logo "
                    "for the numbers.")
     with right:
-        st.metric(f"Clippers: {stat_names[metric]}", f"{ordinal(int(row['rank']))} of 30", border=True,
-                  help="Rank of the change from first half to second half. 1st = improves the most.")
+        st.metric(f"Clippers' change after halftime, {stat_names[metric].lower()}", f"{ordinal(int(row['rank']))} "
+                  "of 30", border=True,
+                  help="Rank of the change from first half to second half, not of the level. 1st = improves the "
+                       "most.")
         # the delta's color says better or worse, whichever way the stat runs
         st.metric("Clippers' change after halftime", fmt(row["value"]), border=True,
                   delta=("better than the league" if sign * (row["value"] - row["league_mean"]) > 0
@@ -151,8 +163,9 @@ def page_league() -> None:
                          column_config={"logo": st.column_config.ImageColumn("", width="small")})
 
     section("Where the Clippers rank on everything", "ranks",
-            "Ring = their league rank in first halves, dot = second halves; right = better. The dot turns "
-            "blue when they climb 3+ places after halftime and orange when they drop 3+.")
+            "Their level in each half, ranked against the league (not the change, as above): ring = first halves, "
+            "dot = second halves; right = better. The dot turns blue when they climb 3+ places after halftime and "
+            "orange when they drop 3+.")
     stats = [x for x in cr.index if x != "Pace (possessions)"]
     st.markdown(f'<div class="takeaway"><b>{S.rank_moves(cr)}</b></div>', unsafe_allow_html=True)
     fig = go.Figure()
