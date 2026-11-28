@@ -82,8 +82,8 @@ def test_on_the_committed_data():
     assert cands and all(c.h2_minutes > 0 for c in cands)
 
     lines = W.summary_lines(sf, bl, cands, sd, "Darius Garland")
-    assert lines[0].startswith({"keep": "<b>Keep the starting five", "rethink": "<b>The starting five is"}.get(
-        sf.call, "<b>Too early to judge the starting five"))
+    assert lines[0].startswith({"keep": "<b>Starters: clearly better", "rethink": "<b>Starters: clearly worse"}.get(
+        sf.call, "<b>Starting five: too early to tell"))
     assert any("Garland" in line for line in lines)
     assert not any(re.search(r"\bnan\b", line, re.IGNORECASE) for line in lines)  # not "Konan"
 
@@ -145,7 +145,7 @@ def test_verdict_cards_on_synthetic_rules():
                         h2_poss=2000, rest_h2_poss=8000)
     sd = W.ShootingDrop(pd.DataFrame(), 0, 0, 0.55, 0.50, 0.53, 0.33)
     cards = W.verdicts(sf, None, [], sd, "Darius Garland", n_games=9)
-    assert [c.title for c in cards] == ["Keep the starting five"]
+    assert [c.title for c in cards] == ["Starters clearly better than other lineups"]
     assert cards[0].big == "+2 vs -12" and cards[0].anchor == "more"  # per 100, the number the rule uses
 
 
