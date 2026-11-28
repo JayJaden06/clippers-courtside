@@ -98,7 +98,7 @@ h1, .hero {color: #13213f}
                   border-radius: 0 10px 10px 0; padding: .7rem 1rem; margin-bottom: 1rem}
 /* the calls after the first three: a compact strip, so the ranking reads at a glance */
 .st-key-strip_whatnow .vcard {padding-top: .75rem; padding-bottom: .75rem}
-.st-key-strip_whatnow .v-mini {display: none}
+.st-key-strip_whatnow :is(.v-mini, .v-faces, .v-img) {display: none}  /* text and number only */
 .st-key-strip_whatnow .v-small {font-size: .8rem}
 .nu-key b {color: #f0efec}
 /* ---- player cards: trading-card style, one row that scrolls sideways */
