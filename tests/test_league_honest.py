@@ -39,15 +39,30 @@ def test_cards_follow_the_numbers_at_the_edges():
 def test_cards_give_the_plausible_range():
     cards = S.league_cards(_cr({"Net rating": 25, "Turnover rate": 20, "Defense": 3}),
                            {"Net rating": (19, 28)}, 18)
-    assert "Over 18 games it could be anywhere from 19th to 28th." in cards[0].small
+    assert "Likely between 19th and 28th after 18 games (normal swing)." in cards[0].small
+    assert cards[0].viz == ("rank", 25, 30, 19, 28)
 
 
-def test_lead_and_contrast_come_from_the_data():
-    wide = S.league_lead(pd.Series([-25.9, 11.3, 1.0, -2.0] + [8.0] * 26), 18, 8.6)
-    assert wide.startswith("After halftime, teams' net ratings change by anywhere from −25.9 to +11.3")
-    assert "2 of 30 move less than 3" in wide and "18 games in" in wide
-    assert "games in" not in S.league_lead(pd.Series([1.0] * 30), 82, 4.0)
-    assert "new this season" in S.season_contrast(25, 16, "2025-26")
+def _net(values, mine_at=0):
+    df = pd.DataFrame({"value": values}).sort_values("value", ascending=False).reset_index()
+    df["rank"] = range(1, len(df) + 1)
+    df["is_team"] = df["index"] == mine_at
+    return df
+
+
+def test_lead_starts_with_the_clippers_and_uses_two_standard_errors():
+    vals = [-9.7, -25.9, 11.3] + [1.0] * 27
+    within = S.league_lead(_net(vals), 18, 8.6)  # swing = 2 x 8.6 = 17.2
+    assert within.startswith("The Clippers' net rating changes by −9.7 per 100 possessions after halftime")
+    assert "within the normal swing (±17), so it could still be chance" in within
+    assert "Across the league, changes run from −25.9 to +11.3" in within and "29 of 30 teams" in within
+    beyond = S.league_lead(_net(vals), 82, 2.0)  # swing = 4: the same change is now beyond it
+    assert "beyond the normal swing (±4): more than chance" in beyond
+
+
+def test_season_line_compares_ranges_not_ranks():
+    assert "too early to say this is new" in S.season_contrast(25, 16, "2025-26", (20, 29), (6, 27))
+    assert "this is new" in S.season_contrast(28, 5, "2025-26", (26, 30), (2, 9))
     assert "isn't new" in S.season_contrast(25, 23, "2025-26")
 
 
@@ -64,4 +79,5 @@ def test_page_has_no_hand_typed_claim():
     at.session_state["_dashboard_page"] = "league"
     at.run()
     html = " ".join(m.value for m in at.markdown)
-    assert "Most teams barely change" not in html and "teams' net ratings change by anywhere from" in html
+    assert "Most teams barely change" not in html and "The Clippers' net rating changes by" in html
+    assert "How sure:" in " ".join(c.value for c in at.caption)

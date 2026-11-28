@@ -39,6 +39,9 @@ GLOSSARY = {
     "Normal swing": "How much a player's turnover rate bounces around from game to game anyway, worked out from "
                     "how many plays he's had. A change inside it could be luck; only a change bigger than it is "
                     "called sloppier or safer. (Statistically: two standard errors.)",
+    "Normal swing (teams)": "On Vs. the league: how far a team's change after halftime can move by chance, two "
+                            "standard errors like everywhere on this site. Only the Clippers have game-by-game "
+                            "halves here, so their game-to-game spread stands in for every team's.",
     "Up 5 in every 100 plays": "A change in a rate, not in points scored: 17% of his plays ending in a turnover "
                                "going to 22% is up 5 in every 100 plays (5 percentage points).",
 }
@@ -703,7 +706,11 @@ def league_cards(ranks: pd.DataFrame, bands: dict | None = None, games: int = 0)
         lo, hi = bands.get(stat, (None, None))
         if lo is None or lo == hi:
             return ""
-        return f" Over {games} games it could be anywhere from {ordinal(lo)} to {ordinal(hi)}."
+        return f" Likely between {ordinal(lo)} and {ordinal(hi)} after {games} games (normal swing)."
+
+    def strip(stat: str, r: int) -> tuple:
+        lo, hi = bands.get(stat, (None, None))
+        return ("rank", r, 30) if lo is None or lo == hi else ("rank", r, 30, lo, hi)
 
     out = []
     if "Net rating" in change.index:
@@ -712,7 +719,7 @@ def league_cards(ranks: pd.DataFrame, bands: dict | None = None, games: int = 0)
                            "Rank for the change from first half to second, overall (1st = holds up best)."
                            + likely("Net rating"),
                            "bad" if overall > 20 else "good" if overall <= 10 else "info", "teams",
-                           ("rank", overall, 30)))
+                           strip("Net rating", overall)))
     rest = change.drop(labels=["Net rating"], errors="ignore")
     if len(rest):
         worst, best = rest.idxmax(), rest.idxmin()
@@ -721,30 +728,55 @@ def league_cards(ranks: pd.DataFrame, bands: dict | None = None, games: int = 0)
         out.append(Verdict(f"{'Worst' if w > 20 else 'Weakest'} after halftime: {_lower(worst)}", f"{ordinal(w)} of 30",
                            ("No team falls off more on this after halftime." if below == 0 else
                             f"{_teams(below)} fall{'s' if below == 1 else ''} off more on this after halftime.")
-                           + likely(worst), "bad" if w > 20 else "info", "ranks", ("rank", w, 30)))
+                           + likely(worst), "bad" if w > 20 else "info", "ranks", strip(worst, w)))
         above = b - 1
         out.append(Verdict(f"Holds up best: {_lower(best)}", f"{ordinal(b)} of 30",
                            ("No team holds up better on this after halftime." if above == 0 else
                             f"{_teams(above)} hold{'s' if above == 1 else ''} up better on this after halftime.")
-                           + likely(best), "good" if b <= 10 else "info", "ranks", ("rank", b, 30)))
+                           + likely(best), "good" if b <= 10 else "info", "ranks", strip(best, b)))
     return out
 
 
-def league_lead(net_changes: pd.Series, games: int, se: float) -> str:
-    """The page's opening line, from every team's net-rating change (per 100 possessions)."""
-    lo, hi = float(net_changes.min()), float(net_changes.max())
-    calm = int((net_changes.abs() < 3).sum())
-    line = (f"After halftime, teams' net ratings change by anywhere from {signed_pts(lo).replace('.0', '')} to "
-            f"{signed_pts(hi).replace('.0', '')} per 100 possessions; {calm} of 30 move less than 3.")
-    if games and games < 60 and se == se:
-        line += f" {games} games in, a team's change can swing about ±{se:.0f} by chance alone."
-    return line
+def league_lead(net: pd.DataFrame, games: int, se: float) -> str:
+    """The page's opening lines, from every team's net-rating change (``league_view`` rows: value, rank, is_team).
+
+    The Clippers come first; ``se`` is one standard error of a change, and the normal swing is SWING_Z of them."""
+    vals = net["value"]
+    lo, hi = float(vals.min()), float(vals.max())
+    swing = SWING_Z * se if se == se else float("nan")
+    league = (f"Across the league, changes run from {signed_pts(lo)} to {signed_pts(hi)} per 100 possessions"
+              + (f"; {int((vals.abs() <= swing).sum())} of 30 teams are within the normal swing." if swing == swing
+                 else "."))
+    mine = net[net["is_team"]]
+    if mine.empty:
+        return league
+    v, r = float(mine["value"].iloc[0]), int(mine["rank"].iloc[0])
+    head = f"The Clippers' net rating changes by {signed_pts(v)} per 100 possessions after halftime, {ordinal(r)} of 30"
+    if swing != swing:
+        head += "."
+    elif abs(v) <= swing:
+        head += (f". After {games} games that's within the normal swing (±{swing:.0f}), so it could still be "
+                 "chance.")
+    else:
+        head += f", beyond the normal swing (±{swing:.0f}): more than chance."
+    return head + " " + league
 
 
-def season_contrast(now: int, prev: int | None, prev_season: str | None) -> str:
-    """Last season against this one, for the overall change rank."""
+def season_contrast(now: int, prev: int | None, prev_season: str | None,
+                    now_band: tuple[int, int] | None = None, prev_band: tuple[int, int] | None = None) -> str:
+    """Last season against this one, for the overall change rank. With each season's likely range (``rank_band``),
+    it only calls this season new when the two ranges don't overlap."""
     if prev is None:
         return ""
+    if now_band and prev_band:
+        (a, b), (c, d) = now_band, prev_band
+        if a <= d and c <= b:
+            return (f"Last season ({prev_season}) they were {ordinal(prev)} on this. The two seasons' likely ranges "
+                    f"overlap ({ordinal(a)}–{ordinal(b)} now, {ordinal(c)}–{ordinal(d)} then), so it's too early to "
+                    "say this is new.")
+        return (f"Last season ({prev_season}) they were {ordinal(prev)} on this. This season's likely range "
+                f"({ordinal(a)}–{ordinal(b)}) doesn't overlap last season's ({ordinal(c)}–{ordinal(d)}): this is "
+                "new.")
     if abs(now - prev) >= 8:
         return (f"Last season ({prev_season}) they were {ordinal(prev)} on this; {ordinal(now)} is new this "
                 "season, not a long-running pattern.")

@@ -380,7 +380,8 @@ def mini(viz: tuple, tone: str = "info", c: Ink = DARK) -> str:
     - ``("dots", k, n)``: n dots, the first k filled ("4 of 6 leads blown");
     - ``("pair", a, b, label_a, label_b)``: two bars, before and after ("58% -> 52%");
     - ``("share", p, mark)``: a filled bar from 0 to 1, with a tick at ``mark`` (a threshold);
-    - ``("rank", r, n)``: n dots from best (right) to worst (left), the r-th one highlighted;
+    - ``("rank", r, n[, lo, hi])``: n dots from best (right) to worst (left), the r-th one highlighted, with an
+      optional bar behind ranks lo..hi (where the rank likely is);
     - ``("diverge", values, labels)``: bars either side of zero, blue up / orange down;
     - ``("swing", before, after, swing)``: a ring at ``before`` inside a band of +/- ``swing``, a dot at ``after``.
     """
@@ -414,6 +415,10 @@ def mini(viz: tuple, tone: str = "info", c: Ink = DARK) -> str:
     elif kind == "rank":
         r_, n = int(a[0]), int(a[1])
         step = (w - 16) / max(n - 1, 1)
+        if len(a) >= 4:  # the likely range, as a pale bar behind the dots
+            x_lo, x_hi = w - 8 - (int(a[2]) - 1) * step, w - 8 - (int(a[3]) - 1) * step
+            out.append(f'<rect x="{min(x_lo, x_hi) - 6:.1f}" y="9" width="{abs(x_lo - x_hi) + 12:.1f}" height="14" '
+                       f'rx="7" fill="{color}" fill-opacity=".28"/>')
         for i in range(1, n + 1):
             x = w - 8 - (i - 1) * step  # 1st on the right
             out.append(f'<circle cx="{x:.1f}" cy="16" r="{7 if i == r_ else 3}" '

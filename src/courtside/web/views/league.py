@@ -43,7 +43,7 @@ def page_league() -> None:
     PAGE_WHATNOW = ctx.pages["whatnow"]
     season_now_ = st.session_state.get("league_season", data.seasons[0])
     se_net, games_ = D.change_swing(data.game_halves, season_now_, "net_rtg")
-    net_all = D.league_view(data.ranks, season_now_, "net_rtg", "change")["value"]
+    net_all = D.league_view(data.ranks, season_now_, "net_rtg", "change")
     page_top("Vs. the league", S.league_lead(net_all, games_, se_net), season=season_now_)  # from the data
     stat_names = {"net_rtg": "Overall (net rating)", "efg_pct": "Shooting accuracy",
                   "opp_efg_pct": "Opponents' shooting", "tov_pct": "Turnovers",
@@ -59,15 +59,24 @@ def page_league() -> None:
         if se_ == se_ and n_g:
             all_ = D.league_view(data.ranks, season_l, m_, "change").set_index("team_name")
             mine = all_.loc[all_["is_team"], "value"].iloc[0]
-            bands[label] = S.rank_band(all_["value"], mine, se_, D.better_direction(m_) != "lower is better")
+            bands[label] = S.rank_band(all_["value"], mine, S.SWING_Z * se_,  # the site's one rule: 2 SE
+                                       D.better_direction(m_) != "lower is better")
     with band:
         answer_cards(S.league_cards(cr, bands, games_))
         prev = data.seasons[data.seasons.index(season_l) + 1] if data.seasons.index(season_l) + 1 < len(
             data.seasons) else None
         if prev is not None and "Net rating" in cr.index:
+            se_p, _ = D.change_swing(data.game_halves, prev, "net_rtg")
+            prev_all = D.league_view(data.ranks, prev, "net_rtg", "change").set_index("team_name")
+            prev_band = (S.rank_band(prev_all["value"], prev_all.loc[prev_all["is_team"], "value"].iloc[0],
+                                     S.SWING_Z * se_p) if se_p == se_p else None)
             note = S.season_contrast(int(cr.loc["Net rating"].iloc[-1]),
-                                     int(D.clippers_ranks(data.ranks, prev).loc["Net rating"].iloc[-1]), prev)
+                                     int(D.clippers_ranks(data.ranks, prev).loc["Net rating"].iloc[-1]), prev,
+                                     bands.get("Net rating"), prev_band)
             st.markdown(f'<div class="nu-key">{note}</div>', unsafe_allow_html=True)
+        st.caption("How sure: a likely range covers what chance alone could do (two standard errors, as everywhere "
+                   "on this site). Only the Clippers have game-by-game halves, so their game-to-game spread stands "
+                   "in for every team's.")
     section("How every team changes after halftime", "teams",
             "Pick a stat. Each logo is a team: <b>left = worse after halftime, right = better</b>; higher = "
             "better in first halves. Clippers ringed in orange.")
@@ -100,7 +109,8 @@ def page_league() -> None:
                   layer="below")
     se_m, _ = D.change_swing(data.game_halves, season_l, metric)
     if se_m == se_m:  # the band a change can move by chance: inside it, a team's change could be no change at all
-        fig.add_shape(type="rect", x0=-se_m * scale, x1=se_m * scale, y0=-yr, y1=yr, fillcolor="rgba(59,63,76,0.07)",
+        sw_ = S.SWING_Z * se_m  # two standard errors, the site's normal swing
+        fig.add_shape(type="rect", x0=-sw_ * scale, x1=sw_ * scale, y0=-yr, y1=yr, fillcolor="rgba(59,63,76,0.07)",
                       line_width=0, layer="below")
         fig.add_annotation(x=0, y=-yr, yanchor="bottom", text="normal swing", showarrow=False,
                            font=dict(size=11, color=INK_MARK), bgcolor="rgba(255,255,255,0.9)", borderpad=2)
