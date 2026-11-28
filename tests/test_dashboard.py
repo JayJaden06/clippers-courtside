@@ -95,8 +95,8 @@ def test_what_now_page_runs():
     # four main sections, then the rest in one "More evidence" dropdown
     assert [h.value for h in at.header] == [
         "Who plays after halftime, and how it goes", "Should Garland handle the ball less?",
-        "Defense, rebounding and size", "Will the returning players help?", "More evidence",
-        "Does the starting five need to change?", "Chemistry: which duos work?", "Who stopped shooting after halftime?",
+        "Defense, rebounding and size", "Will the returning players help?", "The starting five after halftime",
+        "More evidence", "Chemistry: which duos work?", "Who stopped shooting after halftime?",
         "What to watch next"]
     page_html = " ".join(m.value for m in at.markdown)
     assert page_html.count('class="vcard"') >= 5  # the answer cards

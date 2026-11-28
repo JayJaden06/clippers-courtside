@@ -72,12 +72,14 @@ def page_whatnow() -> None:
     chem = W.chemistry(data.player_box, data.lineups, season_now, season_prev, team)
 
     with st.container(key="band_navy_whatnow"):
+        if "H1" in res:  # how sure comes first: it frames every call below it
+            st.markdown(f'<div class="nu-key how-sure">{how_sure(res["H1"]["key"], n_games)}</div>',
+                        unsafe_allow_html=True)
         cards = W.rank(W.verdicts(sf, bl, cands, sd, focus, rot, dfn, gl, pr, n_games))
-        answer_cards(cards[:3], cols=3)  # the calls that clear the bar lead; the rest follow in a strip
+        answer_cards(cards[:3], cols=3)  # the calls that clear the bar lead; the rest follow in a compact strip
         if len(cards) > 3:
-            answer_cards(cards[3:], cols=min(len(cards) - 3, 5))
-        if "H1" in res:
-            st.markdown(f'<div class="nu-key">{how_sure(res["H1"]["key"], n_games)}</div>', unsafe_allow_html=True)
+            with st.container(key="strip_whatnow"):
+                answer_cards(cards[3:], cols=min(len(cards) - 3, 5), big_size="1.6rem")
     with st.expander("Read it as text instead"):
         st.markdown("\n".join(f"- {line}" for line in W.summary_lines(sf, bl, cands, sd, focus, rot, dfn, gl, pr)),
                     unsafe_allow_html=True)
@@ -383,25 +385,25 @@ def page_whatnow() -> None:
                            "Turnover rate": st.column_config.NumberColumn(format="percent"),
                            "Rebounds/36": st.column_config.NumberColumn(format="%.1f")})
 
-    heading("More evidence", "more")
-    st.markdown('<div class="takeaway">The starting five, chemistry, and who stopped shooting: the cards at the top already give the answer for each.</div>', unsafe_allow_html=True)
-    with st.expander("Open the starting five, chemistry and shooting", icon=":material/expand_more:"):
-        # ------------------------------------------------------------ starting five
-        if sf is not None:
-            rest = sf.rest_h2_pm / n
-            section("Does the starting five need to change?", "starters",
-                    f"Per 100 possessions after halftime: starters {signed(sf.h2_net)} in {sf.h2_min:.0f} minutes, "
-                    f"everyone else {signed(sf.rest_h2_net)} ({signed(rest)} a game). Normal swing on the gap: "
-                    f"±{sf.swing:.0f}.",
-                    {"keep": ("Keep it", "blue"), "rethink": ("Rethink it", "orange")}.get(
-                        sf.call, ("Too early to tell", "gray")), toc=False)
-            with st.expander("Details"):
-                st.markdown(f"- Starters: {', '.join(sf.names)}; {sf.games_together} starts together.\n"
-                            f"- They've played {sf.h2_min:.0f} second-half minutes together; other lineups "
-                            f"{sf.rest_h2_min:.0f}.\n"
-                            f"- Per 100 trips down the floor: starters {signed(sf.h2_net)} after halftime "
-                            f"({signed(sf.h1_net)} before it), everyone else {signed(sf.rest_h2_net)}.\n"
-                            "- Lineup numbers swing a lot on a few possessions; treat this as a direction.")
+    # ------------------------------------------------------------ starting five
+    if sf is not None:
+        section("The starting five after halftime", "more",
+                f"Per 100 possessions after halftime: starters {signed(sf.h2_net)} in {sf.h2_min:.0f} minutes, "
+                f"everyone else {signed(sf.rest_h2_net)}. Normal swing on the gap: ±{sf.swing:.0f}.",
+                {"keep": ("Clearly better", "blue"), "rethink": ("Clearly worse", "orange")}.get(
+                    sf.call, ("Too early to tell", "gray")))
+        with st.expander("Details"):
+            st.markdown(f"- Starters: {', '.join(sf.names)}; {sf.games_together} starts together.\n"
+                        f"- They've played {sf.h2_min:.0f} second-half minutes together; other lineups "
+                        f"{sf.rest_h2_min:.0f}.\n"
+                        f"- Per 100 trips down the floor: starters {signed(sf.h2_net)} after halftime "
+                        f"({signed(sf.h1_net)} before it), everyone else {signed(sf.rest_h2_net)}.\n"
+                        "- Lineup numbers swing a lot on a few possessions; treat this as a direction.")
+
+    heading("More evidence", "evidence", toc=False)
+    st.markdown('<div class="takeaway">Chemistry and who stopped shooting after halftime: background for the calls '
+                "above, with no call of their own.</div>", unsafe_allow_html=True)
+    with st.expander("Open chemistry and shooting", icon=":material/expand_more:"):
 
         # ------------------------------------------------------------ chemistry
         p = chem.pairs.sort_values("pm")
