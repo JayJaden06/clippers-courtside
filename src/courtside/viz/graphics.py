@@ -164,15 +164,18 @@ def _person(cx: float, ground: float, height_in: float, weight_lb: float, color:
 
 def height_matchup(name: str, height_in: float, weight_lb: float, every_tall: float, every_short: float,
                    prior_every_tall: float, prior_every_short: float, tall_in: float = 78,
-                   c: Ink = PAGE, photo: str | None = None) -> str:
-    """The player next to a bigger and a shorter defender, with how often he turns it over against each."""
+                   c: Ink = PAGE, photo: str | None = None, alarm: bool = True) -> str:
+    """The player next to a bigger and a shorter defender, with how often he turns it over against each.
+
+    ``alarm``: color the gap blue/orange only when it beats the normal swing; otherwise both panels stay ink."""
     ground = 300
     body = []
     panels = ((210, f"Guarded by someone {_ft_in(tall_in)} or taller", tall_in + 2, every_tall, prior_every_tall,
-               c.bad),
-              (610, "Guarded by someone shorter", tall_in - 4, every_short, prior_every_short, c.good))
+               c.bad if alarm else c.ink),
+              (610, "Guarded by someone shorter", tall_in - 4, every_short, prior_every_short,
+               c.good if alarm else c.ink))
     for cx, title, d_height, every, prior, color in panels:
-        body += [_person(cx - 50, ground, height_in, weight_lb, c.focus, photo=photo),
+        body += [_person(cx - 50, ground, height_in, weight_lb, c.ink, photo=photo),
                  _person(cx + 50, ground, d_height, 215, c.gray),
                  f'<line x1="{cx - 130}" y1="{ground}" x2="{cx + 130}" y2="{ground}" stroke="{c.courtline}" '
                  'stroke-width="3"/>',
@@ -188,20 +191,23 @@ def height_matchup(name: str, height_in: float, weight_lb: float, every_tall: fl
 
 
 def size_matchup(name: str, height_in: float, weight_lb: float, opp_height_in: float, opp_weight_lb: float,
-                 fg_allowed: float, team_fg: float, c: Ink = PAGE, photo: str | None = None) -> str:
-    """The player next to the average player he guards, drawn wider by weight."""
+                 fg_allowed: float, team_fg: float, c: Ink = PAGE, photo: str | None = None,
+                 alarm: bool = True) -> str:
+    """The player next to the average player he guards, drawn wider by weight.
+
+    ``alarm``: orange only when the size gap costs (opponents shoot clearly better on him); else ink."""
     ground = 290
     gap = opp_weight_lb - weight_lb
-    body = [_person(250, ground, height_in, weight_lb, c.focus, photo=photo),
+    body = [_person(250, ground, height_in, weight_lb, c.ink, photo=photo),
             _person(450, ground, opp_height_in, opp_weight_lb, c.gray),
             f'<line x1="150" y1="{ground}" x2="550" y2="{ground}" stroke="{c.courtline}" stroke-width="3"/>',
             _text(250, ground + 30, name, 20, c.ink, 700),
-            _text(250, ground + 56, f"{weight_lb:.0f} lb", 26, c.focus, 800),
+            _text(250, ground + 56, f"{weight_lb:.0f} lb", 26, c.ink, 800),
             _text(450, ground + 30, "Who he guards (avg)", 20, c.muted),
             _text(450, ground + 56, f"{opp_weight_lb:.0f} lb", 26, c.ink, 800),
-            _text(700, 120, f"{_signed(gap, 0)} lb", 58, c.bad if gap > 0 else c.good, 800),
+            _text(700, 120, f"{_signed(gap, 0)} lb", 58, (c.bad if gap > 0 else c.good) if alarm else c.ink, 800),
             _text(700, 152, "heavier than him", 20, c.muted),
-            _text(700, 232, f"{fg_allowed:.0%}", 46, c.bad if fg_allowed > team_fg else c.ink, 800),
+            _text(700, 232, f"{fg_allowed:.0%}", 46, c.bad if alarm and fg_allowed > team_fg else c.ink, 800),
             _text(700, 262, f"of shots go in on him (team {team_fg:.0%})", 18, c.muted)]
     return _svg(860, 360, "".join(body),
                 f"{name}, {weight_lb:.0f} lb, next to the average player he guards, {opp_weight_lb:.0f} lb. "
@@ -295,15 +301,18 @@ def _waffle(x0: float, y0: float, n: int, color: str, c: Ink, cell: int = 22, ga
     return "".join(out)
 
 
-def missed_shots(before: float, after: float, last_season: float, c: Ink = PAGE) -> str:
-    """Two 10x10 grids: of every 100 shots the opponents miss, how many they rebound themselves."""
+def missed_shots(before: float, after: float, last_season: float, c: Ink = PAGE, alarm: bool = True) -> str:
+    """Two 10x10 grids: of every 100 shots the opponents miss, how many they rebound themselves.
+
+    ``alarm``: the after-halftime grid is orange only when the rise is confirmed (beyond the normal swing)."""
     nb, na = round(before * 100), round(after * 100)
+    after_c = c.bad if alarm else c.ink
     body = [_text(130, 30, "BEFORE HALFTIME", 18, c.muted, 700, spacing=2),
             _waffle(0, 48, nb, c.gray, c),
             _text(130, 336, f"{nb} of 100", 32, c.ink, 800),
             _text(470, 30, "AFTER HALFTIME", 18, c.muted, 700, spacing=2),
-            _waffle(340, 48, na, c.bad, c),
-            _text(470, 336, f"{na} of 100", 32, c.bad, 800),
+            _waffle(340, 48, na, after_c, c),
+            _text(470, 336, f"{na} of 100", 32, after_c, 800),
             _text(300, 376, f"Last season after halftime: {round(last_season * 100)} of 100", 19, c.muted)]
     return _svg(600, 390, "".join(body),
                 f"Of every 100 shots opponents miss, they grab back {nb} before halftime and {na} after.")
@@ -311,9 +320,12 @@ def missed_shots(before: float, after: float, last_season: float, c: Ink = PAGE)
 
 # ------------------------------------------------------------------ how the turnovers happened
 
-def turnover_strip(own: int, second: int, no_steal: int, c: Ink = PAGE) -> str:
-    """One square per turnover, grouped: stolen by his own defender, by a second defender, or no steal."""
-    groups = ((own, c.gray, "Stolen by his defender"), (second, c.focus, "Stolen by a 2nd defender"),
+def turnover_strip(own: int, second: int, no_steal: int, c: Ink = PAGE, alarm: bool = True) -> str:
+    """One square per turnover, grouped: stolen by his own defender, by a second defender, or no steal.
+
+    ``alarm``: second-defender steals are orange only when they point to traps; otherwise ink."""
+    hi = c.focus if alarm else c.ink
+    groups = ((own, c.gray, "Stolen by his defender"), (second, hi, "Stolen by a 2nd defender"),
               (no_steal, c.empty, "No steal"))
     total = own + second + no_steal
     per_row = 20
@@ -332,7 +344,7 @@ def turnover_strip(own: int, second: int, no_steal: int, c: Ink = PAGE) -> str:
         stroke = f' stroke="{c.muted}" stroke-width="1.5"' if color == c.empty else ""
         body.append(f'<rect x="0" y="{y - 18}" width="22" height="22" rx="4" fill="{color}"{stroke}/>')
         body.append(_text(34, y, f"{n}", 22, c.ink, 800, anchor="start"))
-        body.append(_text(70, y, label, 21, c.ink if color == c.focus else c.muted, 700 if color == c.focus else 400,
+        body.append(_text(70, y, label, 21, c.ink if color == hi else c.muted, 700 if color == hi else 400,
                           anchor="start"))
         y += 34
     return _svg(per_row * (cell + gap), y - 10, "".join(body),

@@ -156,7 +156,9 @@ def page_whatnow() -> None:
             names = [f"<b>{focus_last}</b>"] + [short(x) for x in safest["player_name"]]
             vals = [bl.tov_pct_h2] + list(safest["tov_pct"])
             fig = go.Figure(go.Bar(
-                y=names, x=vals, orientation="h", marker_color=[FOCUS] + [MUTED_BAR] * len(safest),
+                # orange only when his rise beats the normal swing; otherwise neutral ink for the focus player
+                y=names, x=vals, orientation="h",
+                marker_color=[BAD if bl.should_handle_less else INK_MARK] + [MUTED_BAR] * len(safest),
                 text=[f"{v:.0%}" for v in vals], textposition="outside",
                 hovertemplate="%{y}: %{x:.1%} of second-half plays end in a turnover<extra></extra>"))
             fig.add_vline(x=bl.prior_tov_pct_h2, line=dict(color=INK_MARK, width=1, dash="dash"),
@@ -170,7 +172,7 @@ def page_whatnow() -> None:
         with right:
             if pr is not None and pr.tov:
                 st.markdown("**Is he being double-teamed into them?**")
-                picture(G.turnover_strip(pr.steals - pr.help, pr.help, pr.tov - pr.steals))
+                picture(G.turnover_strip(pr.steals - pr.help, pr.help, pr.tov - pr.steals, alarm=pr.trapped))
                 st.caption((f"{pr.help_share:.0%} are stolen by a second defender, the way a double team usually "
                             f"ends: more than his teammates ({pr.mates_help_share:.0%})." if pr.trapped else
                             f"Only {pr.help_share:.0%} are stolen by a second defender, the way a double team "
@@ -193,7 +195,7 @@ def page_whatnow() -> None:
             with draw_col:
                 picture(G.height_matchup(focus_last, ht, wt, 100 / pr.tov100_long, 100 / pr.tov100_short,
                                          100 / pr.prior_tov100_long, 100 / pr.prior_tov100_short, W.LONG_IN,
-                                         photo=face(focus)))
+                                         photo=face(focus), alarm=pr.length_problem))
             rows_ = "".join(
                 f'<div class="who-row"><img src="{face(x.def_player) or ""}" alt=""><div class="nm"><b>'
                 f'{x.def_player}</b><br><span>{x.def_team} · '
@@ -236,7 +238,7 @@ def page_whatnow() -> None:
     left, right = st.columns([1, 1.2], gap="large")
     with left:
         st.markdown("**Of every 100 shots the other team misses, how many they grab back**")
-        picture(G.missed_shots(gl.opp_oreb_h1, gl.opp_oreb_h2, gl.prior_opp_oreb_h2))
+        picture(G.missed_shots(gl.opp_oreb_h1, gl.opp_oreb_h2, gl.prior_opp_oreb_h2, alarm=gl.worse))
     with right:
         small = dfn.table[dfn.table["gives_up_size"]] if dfn is not None and len(dfn.table) else None
         if small is not None and len(small):
@@ -245,7 +247,7 @@ def page_whatnow() -> None:
             who = short(r_["player_name"])
             st.markdown(f"**{who} gives up size{' as a rookie' if r_['rookie'] else ''}**")
             picture(G.size_matchup(who, r_["own_ht"], r_["own_wt"], r_["opp_ht"], r_["opp_wt"], r_["fg_pct"],
-                                   dfn.team_fg, photo=face(r_["player_name"])))
+                                   dfn.team_fg, photo=face(r_["player_name"]), alarm=bool(r_["attacked"])))
     left = right = st.container()  # one column: the shooting chart, then the size table
     with left:
         if dfn is not None and len(dfn.table):
@@ -272,18 +274,18 @@ def page_whatnow() -> None:
                 for r_ in t.itertuples():
                     fig.add_trace(go.Scatter(x=[r_.own_wt, r_.opp_wt], y=[short(r_.player_name)] * 2,
                                              mode="lines", hoverinfo="skip", showlegend=False,
-                                             line=dict(color=FOCUS if r_.gives_up_size else LIGHT, width=4)))
+                                             line=dict(color=INK_MARK if r_.gives_up_size else LIGHT, width=4)))
                 y = [short(x) for x in t["player_name"]]
                 fig.add_trace(go.Scatter(x=t["own_wt"], y=y, mode="markers", name="His weight",
                                          marker=dict(color=H1C, size=12, line=dict(color=BG, width=1.5)),
                                          hovertemplate="%{y}: %{x:.0f} lb<extra>his weight</extra>"))
                 fig.add_trace(go.Scatter(x=t["opp_wt"], y=y, mode="markers", name="Who he guards (average)",
-                                         marker=dict(color=FOCUS, size=12, line=dict(color=BG, width=1.5)),
+                                         marker=dict(color=INK_MARK, size=12, line=dict(color=BG, width=1.5)),
                                          hovertemplate="%{y} guards players averaging %{x:.0f} lb<extra></extra>"))
                 fig.update_xaxes(title="Weight (lb)")
                 axis_faces(fig, [face(x) for x in t["player_name"]], 30)
                 show(fig, 90 + 30 * len(t))
-                st.caption("Orange line = guards players 25+ lb heavier than himself.")
+                st.caption("Dark line = guards players 25+ lb heavier than himself.")
     if dfn is not None and len(dfn.table):
         with st.expander("Details and effort stats (contests, deflections, box-outs)"):
             for r_ in dfn.table[dfn.table["gives_up_size"]].itertuples():
@@ -320,7 +322,7 @@ def page_whatnow() -> None:
         if shooters:
             xs = [short(c.name) for c in shooters] + ["Clippers now"]
             ys = [c.fg3_pct for c in shooters] + [sd.team_fg3_h2]
-            fig = go.Figure(go.Bar(x=xs, y=ys, marker_color=[FOCUS] * len(shooters) + [MUTED_BAR],
+            fig = go.Figure(go.Bar(x=xs, y=ys, marker_color=[INK_MARK] * len(shooters) + [MUTED_BAR],
                                    text=[f"{v:.0%}" for v in ys], textposition="outside",
                                    hovertemplate="%{x}: %{y:.1%} from three after halftime<extra></extra>"))
             fig.update_yaxes(tickformat=".0%", range=[0, max(ys) * 1.3])
@@ -335,7 +337,7 @@ def page_whatnow() -> None:
             xs = [short(c.name) for c in bigs] + [f"{short(x)} (best now)"
                                                             for x in top["player_name"]]
             ys = [c.reb36 for c in bigs] + list(top["h2_reb36"])
-            fig = go.Figure(go.Bar(x=xs, y=ys, marker_color=[FOCUS] * len(bigs) + [MUTED_BAR] * len(top),
+            fig = go.Figure(go.Bar(x=xs, y=ys, marker_color=[INK_MARK] * len(bigs) + [MUTED_BAR] * len(top),
                                    text=[f"{v:.1f}" for v in ys], textposition="outside",
                                    hovertemplate="%{x}: %{y:.1f} rebounds per 36 minutes after halftime"
                                                  "<extra></extra>"))
@@ -423,7 +425,8 @@ def page_whatnow() -> None:
                           for a, b, new in zip(show_p["a"], show_p["b"], show_p["new_pair"])]
                 fig = go.Figure(go.Bar(
                     y=labels, x=show_p["pm"], orientation="h",
-                    marker_color=[GOOD if v > 0 else BAD if v < 0 else MUTED_BAR for v in show_p["pm"]],
+                    marker_color=[GOOD if nt >= W.SWING_Z * W.net_se(ps) else BAD if nt <= -W.SWING_Z * W.net_se(ps)
+                                  else MUTED_BAR for nt, ps in zip(show_p["net"], show_p["poss"])],
                     text=[f"{signed(v, 0)} in {m:.0f} min" for v, m in zip(show_p["pm"], show_p["min"])],
                     textposition="outside",
                     hovertemplate="%{y}: Clippers %{x:+.0f} after halftime with both on<extra></extra>"))
@@ -432,7 +435,8 @@ def page_whatnow() -> None:
                 fig.update_xaxes(range=[-lim, lim], title="Clippers' score with both on the floor after halftime")
                 st.markdown("**The best and worst duos after halftime**")
                 show(fig, 90 + 32 * len(show_p), showlegend=False)
-                st.caption("✦ = never played together last season. Duos with 25+ second-half minutes together.")
+                st.caption("✦ = never played together last season. Duos with 25+ second-half minutes together. "
+                           "Blue or orange only past the pair's normal swing; gray = inside it.")
         with st.expander("Details"):
             st.markdown(f"- **New this season:** {', '.join(chem.new) or 'nobody'}\n"
                         f"- **Back from last season:** {', '.join(chem.returning)}\n"
@@ -445,11 +449,13 @@ def page_whatnow() -> None:
                 f"<b>{sd.n_worse} of {sd.n_players}</b> regulars shoot worse after halftime.", toc=False)
         t = sd.table.sort_values("change")
         fig = go.Figure()
-        for _, r_ in t.iterrows():
+        sw_ = W.SWING_Z * np.sqrt(t["efg_h1"].clip(0.01, 0.99) * (1 - t["efg_h1"].clip(0.01, 0.99)) / t["fga_h1"]
+                                  + t["efg_h2"].clip(0.01, 0.99) * (1 - t["efg_h2"].clip(0.01, 0.99)) / t["fga_h2"])
+        after = [BAD if v <= -s else GOOD if v >= s else GRAY for v, s in zip(t["change"], sw_)]
+        for (_, r_), col_ in zip(t.iterrows(), after):
             fig.add_trace(go.Scatter(x=[r_["efg_h1"], r_["efg_h2"]], y=[r_["player_name"]] * 2, mode="lines",
-                                     line=dict(color=BAD if r_["change"] < 0 else LIGHT, width=3), hoverinfo="skip",
+                                     line=dict(color=LIGHT if col_ == GRAY else col_, width=3), hoverinfo="skip",
                                      showlegend=False))
-        after = [BAD if v < 0 else GOOD if v > 0 else GRAY for v in t["change"]]
         fig.add_trace(go.Scatter(  # after: a filled dot, blue if he shoots better, orange if worse
             x=t["efg_h2"], y=t["player_name"], mode="markers", name="After halftime", showlegend=False,
             marker=dict(color=after, size=13, line=dict(color=BG, width=1.5)), customdata=t["fga_h2"],
