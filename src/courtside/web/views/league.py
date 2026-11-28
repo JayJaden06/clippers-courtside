@@ -113,11 +113,11 @@ def page_league() -> None:
     h1r, h2r = cr.loc[stats, cr.columns[0]], cr.loc[stats, cr.columns[1]]
     moved = [BAD if b > a + 2 else GOOD if b < a - 2 else GRAY for a, b in zip(h1r, h2r)]
     # second half: a filled dot colored by the move; first half: a ring drawn on top, so a tie still shows both
-    fig.add_trace(go.Scatter(x=h2r, y=stats, mode="markers", name="2nd half",
+    fig.add_trace(go.Scatter(x=h2r, y=stats, mode="markers", name="2nd half", legendrank=2,
                              marker=dict(color=moved, size=13, line=dict(color=BG, width=1.5)),
                              text=[ordinal(int(v)) for v in h2r],
                              hovertemplate="%{y}: %{text} of 30<extra>2nd half</extra>"))
-    fig.add_trace(go.Scatter(x=h1r, y=stats, mode="markers", name="1st half",
+    fig.add_trace(go.Scatter(x=h1r, y=stats, mode="markers", name="1st half", legendrank=1,
                              marker=dict(symbol="circle-open", color=H1C, size=15, line=dict(width=2.5)),
                              text=[ordinal(int(v)) for v in h1r],
                              hovertemplate="%{y}: %{text} of 30<extra>1st half</extra>"))
