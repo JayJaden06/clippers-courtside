@@ -82,7 +82,7 @@ def page_league() -> None:
         fig.add_shape(type="rect", x0=-se_m * scale, x1=se_m * scale, y0=-yr, y1=yr, fillcolor="rgba(59,63,76,0.07)",
                       line_width=0, layer="below")
         fig.add_annotation(x=0, y=-yr, yanchor="bottom", text="normal swing", showarrow=False,
-                           font=dict(size=11, color=INK_MARK), opacity=0.8)
+                           font=dict(size=11, color=INK_MARK), bgcolor="rgba(255,255,255,0.9)", borderpad=2)
     fig.add_vline(x=0, line=dict(color=GRAY, width=1))
     fig.add_hline(y=0, line=dict(color=GRAY, width=1, dash="dot"))
     lac = q[q["is_team"]]
