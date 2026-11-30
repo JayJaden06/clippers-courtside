@@ -94,8 +94,14 @@ h1, .hero {color: #13213f}
 .nu-chance span {font-size: .85rem; opacity: .75}
 .nu-key {position: relative; font-size: 1.02rem; opacity: .92; max-width: 38rem}  /* about 75 characters a line */
 /* What now?: the "how sure" line frames the calls, so it sits first in a quiet panel of its own */
-.nu-key.how-sure {opacity: 1; background: rgba(255, 255, 255, .7); border-left: 4px solid #1d428a;
-                  border-radius: 0 10px 10px 0; padding: .7rem 1rem; margin-bottom: 1rem}
+.nu-key.how-sure {opacity: 1; background: #e9eef7; border: 1px solid #cdd7ea; border-radius: 12px;
+                  padding: .75rem 1.05rem; margin-bottom: 1rem}  /* a tinted panel, not a side bar */
+/* balanced wraps, so no paragraph or list item ends on one stranded word */
+[data-testid="stMarkdownContainer"] :is(p, li), .takeaway, .nu-key, .v-small {text-wrap: pretty}
+/* What now?'s chemistry stat sits flat inside its panel, not as a card within a card */
+.flat-stat b {font-family: 'Barlow Condensed', sans-serif; font-size: 2.6rem; font-weight: 800; line-height: 1;
+              color: #13213f; display: block}
+.flat-stat span {font-size: .9rem; color: #575c68}
 /* the calls after the first three: a compact strip, so the ranking reads at a glance */
 .st-key-strip_whatnow .vcard {padding-top: .75rem; padding-bottom: .75rem}
 .st-key-strip_whatnow :is(.v-mini, .v-faces, .v-img) {display: none}  /* text and number only */
