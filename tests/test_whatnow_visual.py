@@ -16,10 +16,11 @@ def _lum(h: str) -> float:
     return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
 
 
-def test_every_chip_color_reads_with_white_text():
-    block = SRC.split("chip_color = {", 1)[1].split("}", 1)[0]
-    colors = re.findall(r"#[0-9a-fA-F]{6}", block) + re.findall(r'background:(#[0-9a-fA-F]{6})">Small', SRC)
-    assert colors and all(1.05 / (_lum(c) + .05) >= 4.5 for c in colors), colors
+def test_outline_chips_read_on_the_dark_card():
+    assert ".chip.out" in CSS and "chip_color" not in SRC  # no verdict hues on strengths
+    card = _lum("#1b1b19")
+    for ink in ("#f0efec", "#b9b7b0"):  # the chip text and the muted "too early" chip
+        assert (_lum(ink) + .05) / (card + .05) >= 4.5, ink
 
 
 def test_no_skipped_heading_and_drawings_keep_their_size():

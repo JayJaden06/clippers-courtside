@@ -354,17 +354,29 @@ def page_whatnow() -> None:
             axis_faces(fig, [face(c.name) for c in bigs] + [face(x) for x in top["player_name"]], 40, axis="x")
             st.markdown("**Rebounds per 36 minutes after halftime**")
             show(fig, 300, showlegend=False)
-    # darker shades of each hue, so the white label reads at 5.7:1 or better (the lighter ones were 4.1-4.3:1)
-    chip_color = {"shooting": "#24734a", "threes": "#1866ad", "ball security": "#6b4fbb", "rebounding": "#c8102e"}
+    def sure_helps(c) -> list[str]:
+        """The 'helps' chips that hold up beyond the normal swing on his own attempts (rebounding has no
+        attempt count, so it keeps its plain rule)."""
+        z, keep = W.SWING_Z, []
+        for h in c.helps:
+            ok = {"threes": c.fg3_pct - z * W.rate_se(c.fg3_pct, c.fg3a) >= W.THREE_PCT_GOOD,
+                  "shooting": c.efg - z * W.rate_se(c.efg, c.fga) >= league_h2,
+                  "ball security": c.tov_pct + z * W.rate_se(c.tov_pct, c.fga) <= W.SAFE_TOV_PCT}.get(h, True)
+            if ok:
+                keep.append(h)
+        return keep
     roster = data.roster.set_index("player_name") if len(data.roster) else pd.DataFrame(columns=["number", "position"])
     rcards = []
     for c in cands:
         info = roster.loc[c.name] if c.name in roster.index else None
         num = f"#{info['number']}" if info is not None and str(info["number"]).strip() else ""
         status = ("Out so far" if c.this_season_minutes == 0 else f"Back: {c.this_season_minutes:.0f} min so far")
-        chips = "".join(f'<span class="chip" style="background:{chip_color.get(h, "#686662")}">{h.capitalize()}</span>'
-                        for h in c.helps) + ('<span class="chip" style="background:#686662">Small sample</span>'
-                                             if c.small_sample else "")
+        # neutral outline chips: a strength is a fact, not a verdict color; unsure ones say so
+        sure_ = sure_helps(c)
+        chips = "".join(f'<span class="chip out">{h.capitalize()}</span>' for h in sure_) + (
+            f'<span class="chip out muted">{", ".join(h for h in c.helps if h not in sure_).capitalize()}: '
+            'too early</span>' if len(sure_) < len(c.helps) else "") + (
+            '<span class="chip out muted">Small sample</span>' if c.small_sample else "")
         rcards.append(
             f'<div class="pcard"><div class="pc-top"><span class="pc-num">{num}</span>'
             f'<span class="pc-pos">{info["position"] if info is not None else ""}</span>'

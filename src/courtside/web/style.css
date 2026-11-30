@@ -153,6 +153,9 @@ h1, .hero {color: #13213f}
 .pc-stats b.chg.up {color: #f08a5d} .pc-stats b.chg.down {color: #7fb2f0}
 .chips {display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem}
 .chip {font-size: .74rem; font-weight: 700; padding: .14rem .55rem; border-radius: 999px; color: #fff}
+/* neutral outline chips on the dark player cards: a strength is a fact, so it takes no verdict color */
+.chip.out {background: transparent; color: #f0efec; box-shadow: inset 0 0 0 1px rgba(240, 239, 236, .55)}
+.chip.out.muted {color: #b9b7b0; box-shadow: inset 0 0 0 1px rgba(240, 239, 236, .3); font-weight: 600}
 /* ---- one player: a wide card with his numbers */
 .hero-card {display: grid; grid-template-columns: 220px 1fr; border-radius: 16px; overflow: hidden; margin: .4rem 0 1rem 0;
             background: #ffffff; border: 1px solid #e3e0d8; box-shadow: 0 6px 18px rgba(19,33,63,.08)}
@@ -206,7 +209,7 @@ h1, .hero {color: #13213f}
               background: #e3e0d8}
 .who-row .nm {flex: 1; font-size: .92rem; line-height: 1.2}
 .who-row .nm span {font-size: .78rem; opacity: .65}
-.who-row .n {font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.5rem; color: #b64b20}
+.who-row .n {font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.5rem; color: #1b2333}
 /* ---- who gets sloppier: one row per player, before (gray) to after (colored), two columns */
 .slop {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 1rem; margin: .4rem 0 1rem 0}
 .slop-row {display: grid; grid-template-columns: 52px 1fr auto; gap: .2rem .8rem; align-items: center;
