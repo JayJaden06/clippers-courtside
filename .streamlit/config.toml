@@ -4,6 +4,11 @@ primaryColor = "#1d428a"
 backgroundColor = "#f6f5f1"
 secondaryBackgroundColor = "#ebe9e3"
 textColor = "#1b2333"
+# Every data table on the site: a navy header with white labels and a soft blue-gray grid, so tables stand off
+# the warm page instead of melting into it (the header was 1.05:1 against the page).
+dataframeHeaderBackgroundColor = "#1d428a"
+dataframeHeaderTextColor = "#ffffff"
+dataframeBorderColor = "#d6deec"
 # Body text: Schibsted Grotesk (tasteskill's pick for an editorial, media voice). Headlines and big numbers
 # use Barlow Condensed, set in courtside/web/style.css.
 font = "Schibsted Grotesk:https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap, sans-serif"
