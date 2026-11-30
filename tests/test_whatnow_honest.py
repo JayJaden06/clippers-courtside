@@ -29,7 +29,7 @@ def test_starting_five_needs_the_gap_to_beat_the_swing_and_flips_with_the_sign()
     assert tiny.call == "too early"
     card = W.verdicts(tiny, None, [], W.ShootingDrop(pd.DataFrame(), 0, 0, .5, .55, .53, .35), "A B")[0]
     assert card.title == "Starting five: too early to tell" and card.tone == "info"
-    assert card.big == "-20 vs -7" and "20 min" in card.small and "normal swing" in card.small
+    assert card.big == "−20 vs −7" and "20 min" in card.small and "normal swing" in card.small
 
 
 def test_ratio_never_rounds_onto_its_cutoff():

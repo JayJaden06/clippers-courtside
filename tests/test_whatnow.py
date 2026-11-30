@@ -82,7 +82,7 @@ def test_on_the_committed_data():
     assert cands and all(c.h2_minutes > 0 for c in cands)
 
     lines = W.summary_lines(sf, bl, cands, sd, "Darius Garland")
-    assert lines[0].startswith({"keep": "<b>Starters: clearly better", "rethink": "<b>Starters: clearly worse"}.get(
+    assert lines[0].startswith({"keep": "<b>Starters better", "rethink": "<b>Starters worse"}.get(
         sf.call, "<b>Starting five: too early to tell"))
     assert any("Garland" in line for line in lines)
     assert not any(re.search(r"\bnan\b", line, re.IGNORECASE) for line in lines)  # not "Konan"
@@ -130,9 +130,9 @@ def test_length_and_size_rules():
     assert p.length_problem and not p.trapped and p.prior_tov100_long == pytest.approx(3)
 
     # On defense: 10 (175 lb) guards 100 (230 lb) and gives up 55 lb; 11 guards 101 and doesn't
-    # opponents shoot 60% on 10 and 40% on 11 (team 50%), on 40 shots each
-    d = pd.DataFrame([_matchup("g1", 100, 10, 50, pts=60, fgm=24, fga=40, off_team="OPP", def_team="LAC"),
-                      _matchup("g1", 101, 11, 50, pts=40, fgm=16, fga=40, off_team="OPP", def_team="LAC")])
+    # opponents shoot 60% on 10 and 40% on 11 (team 50%), on 400 shots each (enough to beat the swing)
+    d = pd.DataFrame([_matchup("g1", 100, 10, 50, pts=600, fgm=240, fga=400, off_team="OPP", def_team="LAC"),
+                      _matchup("g1", 101, 11, 50, pts=400, fgm=160, fga=400, off_team="OPP", def_team="LAC")])
     hustle = pd.DataFrame(columns=["season", "team_abbreviation", "player_id", "minutes", "contested_shots",
                                    "deflections", "def_box_outs"])
     dfn = W.defenders(d, hustle, bio, "2026-27", "LAC", min_poss=0).table.set_index("player_id")
@@ -145,8 +145,8 @@ def test_verdict_cards_on_synthetic_rules():
                         h2_poss=2000, rest_h2_poss=8000)
     sd = W.ShootingDrop(pd.DataFrame(), 0, 0, 0.55, 0.50, 0.53, 0.33)
     cards = W.verdicts(sf, None, [], sd, "Darius Garland", n_games=9)
-    assert [c.title for c in cards] == ["Starters clearly better than other lineups"]
-    assert cards[0].big == "+2 vs -12" and cards[0].anchor == "more"  # per 100, the number the rule uses
+    assert [c.title for c in cards] == ["Starters better than other lineups"]
+    assert cards[0].big == "+2 vs −12" and cards[0].anchor == "more"  # per 100, the number the rule uses
 
 
 @pytest.mark.skipif(not (PROCESSED / "matchups.parquet").exists(), reason="run courtside build")
@@ -207,8 +207,8 @@ def test_garland_text_follows_the_numbers():
     assert worse_before.size_gap_last_season and "last season too" in size_card(worse_before).small
     adjusted = replace(p, tov100_long=2.5, length_problem=False)
     assert size_card(adjusted) is None
-    assert not any("bigger defender" in line for line in W.summary_lines(None, None, [], sd, "Darius Garland",
-                                                                          pr=adjusted))
+    assert any("bigger defenders: no sign" in line for line in W.summary_lines(None, None, [], sd, "Darius Garland",
+                                                                                pr=adjusted))
 
 
 def test_acquired_on_reads_the_roster_dates():

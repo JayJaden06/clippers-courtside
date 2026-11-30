@@ -30,49 +30,12 @@ def collapse_swing(k1: dict) -> tuple[float, float]:
 def how_sure(k1: dict, n_games: int) -> str:
     """One line from the data: is the collapse itself beyond what chance can do yet?"""
     lo, hi = collapse_swing(k1)
-    line = (f"How sure: after {n_games} games the second-half drop is {signed(k1['net_change'])} per 100 possessions, "
-            f"with a normal swing of {signed(lo)} to {signed(hi)}. ")
-    return line + ("That includes zero, so the collapse itself could still be chance; the calls below are what to "
-                   "watch, not proof." if lo < 0 < hi else "That excludes zero: the collapse is more than chance.")
-
-
-def watch_rows(sf, bl, rot, dfn, gl, pr, sd, league_h2: float, res: dict, focus_last: str) -> list[tuple]:
-    """One row per call on the page, in the tiles' order: what's watched, today's number, where it would flip
-    (at the site's normal swing), and whether it's confirmed today."""
-    rows = []
-    if sf is not None and sf.h2_min > 0:
-        bar = max(W.STARTERS_MARGIN, sf.swing)
-        rows.append(("Starters vs other lineups (per 100)",
-                     f"{sf.h2_net:+.0f} vs {sf.rest_h2_net:+.0f}: gap {sf.h2_net - sf.rest_h2_net:+.0f} "
-                     f"in {sf.h2_min:.0f} min", f"a gap beyond ±{bar:.0f}",
-                     "Too early" if sf.call == "too early" else "Confirmed"))
-    if rot is not None and len(rot):
-        for r_ in rot[rot["struggling"] | rot["earned"]].itertuples():
-            rows.append((f"Team with {short(r_.player_name)} on vs off (per 100)", f"{r_.h2_on_off:+.0f}",
-                         f"inside ±{max(W.EARNED_ON_OFF, r_.h2_swing):.0f}", "Confirmed"))
-    if bl is not None:
-        rows.append((f"{focus_last}'s second-half turnover rate", f"{bl.tov_pct_h2:.0%} "
-                     f"({W.times(bl.ratio, W.LOAD_RATIO).split(' (')[0]} last season)",
-                     f"{W.LOAD_RATIO:g}x and beyond ±{100 * bl.swing:.0f} points",
-                     "Confirmed" if bl.should_handle_less else "Close call" if bl.close_call else "No sign"))
-    if pr is not None:
-        rows.append((f"{focus_last} vs bigger defenders", f"{pr.size_ratio:.1f}x on {pr.tov_long} turnovers",
-                     f"{W.LENGTH_RATIO:g}x and beyond the normal swing",
-                     "Confirmed" if pr.length_problem else "Too early" if pr.size_ratio >= W.LENGTH_RATIO
-                     else "No sign"))
-    if gl is not None:
-        rows.append(("Misses opponents rebound after halftime",
-                     f"{gl.opp_oreb_h2:.1%} (last season {gl.prior_opp_oreb_h2:.1%})",
-                     f"{gl.prior_opp_oreb_h2 + max(W.GLASS_WORSE, gl.swing):.1%}",
-                     "Confirmed" if gl.worse else "Too early" if gl.too_early else "No sign"))
-    if "H1" in res:
-        k1 = res["H1"]["key"]
-        lo, hi = collapse_swing(k1)
-        rows.append(("The second-half collapse (per 100)", f"{signed(k1['net_change'])} ({signed(lo)} to {signed(hi)})",
-                     "a range that excludes zero", "Confirmed" if lo > 0 or hi < 0 else "Too early"))
-    rows.append(("Second-half shooting vs the league", f"{sd.team_h2:.1%} vs {league_h2:.1%}",
-                 "falling below the league", "No gap" if sd.team_h2 >= league_h2 else "Below the league"))
-    return rows
+    line = (f"How sure: after {n_games} games the Clippers' net rating changes by {signed(k1['net_change'])} per 100 "
+            f"possessions after halftime, with a normal swing of {signed(lo)} to {signed(hi)}. ")
+    if lo < 0 < hi:
+        return line + ("That includes zero, so the change itself could still be chance; the calls below are what to "
+                       "watch, not proof.")
+    return line + f"That excludes zero: the {'drop' if hi < 0 else 'rise'} is more than chance."
 
 
 def page_whatnow() -> None:
@@ -110,18 +73,19 @@ def page_whatnow() -> None:
                      int(ids.iloc[0])) if tracked and len(ids) and "stealer_id" in data.turnovers else None)
     chem = W.chemistry(data.player_box, data.lineups, season_now, season_prev, team)
 
+    cs = W.calls(sf, bl, cands, sd, focus, rot, dfn, gl, pr, n_games,  # every call, built once
+                 res["H1"]["key"] if "H1" in res else None, res["H3"]["key"] if "H3" in res else None)
     with st.container(key="band_navy_whatnow"):
         if "H1" in res:  # how sure comes first: it frames every call below it
             st.markdown(f'<div class="nu-key how-sure">{how_sure(res["H1"]["key"], n_games)}</div>',
                         unsafe_allow_html=True)
-        cards = W.rank(W.verdicts(sf, bl, cands, sd, focus, rot, dfn, gl, pr, n_games))
+        cards = W.rank([c.verdict for c in cs if c.verdict])
         answer_cards(cards[:3], cols=3)  # the calls that clear the bar lead; the rest follow in a compact strip
         if len(cards) > 3:
             with st.container(key="strip_whatnow"):
                 answer_cards(cards[3:], cols=min(len(cards) - 3, 5), big_size="1.6rem")
     with st.expander("Read it as text instead"):
-        st.markdown("\n".join(f"- {line}" for line in W.summary_lines(sf, bl, cands, sd, focus, rot, dfn, gl, pr)),
-                    unsafe_allow_html=True)
+        st.markdown("\n".join(f"- {c.sentence}" for c in cs), unsafe_allow_html=True)
 
     # ------------------------------------------------------------ minutes
     if rot is not None and len(rot):
@@ -159,7 +123,7 @@ def page_whatnow() -> None:
         axis_faces(fig, [face(x) for x in r["player_name"]], 34)
         show(fig, 110 + 34 * len(r))
         st.caption("Sorted by second-half minutes a game (most at the top). (R) = rookie. Blue or orange only when "
-                   "the on/off gap beats its normal swing; gray = inside it. Details has the exact rule.")
+                   f"the on/off gap beats its normal swing; gray = inside it. {W.tested_note(rot)}")
         with st.expander("Details and the full minutes table"):
             st.markdown(f"- **One rule, on/off after halftime:** the team per 100 trips with him on, minus off.\n"
                         f"- **{W.WORSE_ON}** = {W.EARNED_ON_OFF:.0f}+ points per 100 worse with him on than off, "
@@ -451,12 +415,17 @@ def page_whatnow() -> None:
     with st.expander("Open chemistry and shooting", icon=":material/expand_more:"):
 
         # ------------------------------------------------------------ chemistry
-        p = chem.pairs.sort_values("pm")
-        best = p.iloc[-1] if len(p) else None
+        p = chem.pairs.sort_values("net")
+        p_sw = W.SWING_Z * p["poss"].map(W.net_se) if len(p) else pd.Series(dtype=float)
+        good_, bad_ = p[p["net"] >= p_sw], p[p["net"] <= -p_sw]
+        duo = lambda d: f"{short(d['a'])} + {short(d['b'])} ({signed(d['net'], 0)} per 100)"  # noqa: E731
+        said = ([f"worst beyond its swing: <b>{duo(bad_.iloc[0])}</b>"] if len(bad_) else []) + (
+            [f"best beyond its swing: <b>{duo(good_.iloc[-1])}</b>"] if len(good_) else [])
         section("Chemistry: which duos work?", "chemistry",
-                f"<b>{chem.continuity:.0%}</b> of minutes go to players who were here last season."
-                + (f" Best duo after halftime: <b>{short(best['a'])} + {short(best['b'])}</b>."
-                   if best is not None else ""), toc=False)
+                f"<b>{chem.continuity:.0%}</b> of minutes go to players who were here last season. "
+                + (f"After halftime, {' and '.join(said)}; {len(bad_)} duo{'s' if len(bad_) != 1 else ''} clear"
+                   f"{'s' if len(bad_) == 1 else ''} their swing on the bad side, {len(good_)} on the good."
+                   if said else "No duo clears its normal swing after halftime yet."), toc=False)
         left, right = st.columns([1, 2.2], gap="large")
         with left:
             st.markdown("**How much of the team is new**")
@@ -465,19 +434,19 @@ def page_whatnow() -> None:
                                     "info", "chemistry", ("share", chem.continuity, None))], link=False)
         with right:
             if len(p):
-                show_p = pd.concat([p.head(5), p.tail(5)]).drop_duplicates(subset=["a_id", "b_id"]).sort_values("pm")
+                show_p = pd.concat([p.head(5), p.tail(5)]).drop_duplicates(subset=["a_id", "b_id"]).sort_values("net")
                 labels = [f"{short(a)} + {short(b)}{' ✦' if new else ''}"
                           for a, b, new in zip(show_p["a"], show_p["b"], show_p["new_pair"])]
                 fig = go.Figure(go.Bar(
-                    y=labels, x=show_p["pm"], orientation="h",
+                    y=labels, x=show_p["net"], orientation="h",  # the same per-100 number the color uses
                     marker_color=[GOOD if nt >= W.SWING_Z * W.net_se(ps) else BAD if nt <= -W.SWING_Z * W.net_se(ps)
                                   else MUTED_BAR for nt, ps in zip(show_p["net"], show_p["poss"])],
-                    text=[f"{signed(v, 0)} in {m:.0f} min" for v, m in zip(show_p["pm"], show_p["min"])],
+                    text=[f"{signed(v, 0)} in {m:.0f} min" for v, m in zip(show_p["net"], show_p["min"])],
                     textposition="outside",
-                    hovertemplate="%{y}: Clippers %{x:+.0f} after halftime with both on<extra></extra>"))
-                lim = float(show_p["pm"].abs().max()) * 1.6
+                    hovertemplate="%{y}: Clippers %{x:+.0f} per 100 after halftime with both on<extra></extra>"))
+                lim = float(show_p["net"].abs().max()) * 1.6
                 fig.add_vline(x=0, line=dict(color=GRAY, width=1))
-                fig.update_xaxes(range=[-lim, lim], title="Clippers' score with both on the floor after halftime")
+                fig.update_xaxes(range=[-lim, lim], title="Per 100 possessions with both on the floor after halftime")
                 st.markdown("**The best and worst duos after halftime**")
                 show(fig, 90 + 32 * len(show_p), showlegend=False)
                 st.caption("✦ = never played together last season. Duos with 25+ second-half minutes together. "
@@ -490,12 +459,16 @@ def page_whatnow() -> None:
                         "of his duos.")
 
         # ------------------------------------------------------------ who stopped shooting
-        section("Who stopped shooting after halftime?", "shooting",
-                f"<b>{sd.n_worse} of {sd.n_players}</b> regulars shoot worse after halftime.", toc=False)
         t = sd.table.sort_values("change")
-        fig = go.Figure()
         sw_ = W.SWING_Z * np.sqrt(t["efg_h1"].clip(0.01, 0.99) * (1 - t["efg_h1"].clip(0.01, 0.99)) / t["fga_h1"]
                                   + t["efg_h2"].clip(0.01, 0.99) * (1 - t["efg_h2"].clip(0.01, 0.99)) / t["fga_h2"])
+        down_, up_ = int((t["change"] <= -sw_).sum()), int((t["change"] >= sw_).sum())
+        section("Who stopped shooting after halftime?", "shooting",
+                (f"<b>{down_} of {len(t)}</b> regulars shoot worse after halftime beyond their normal swing"
+                 + (f", {up_} better" if up_ else "") + "." if down_ or up_ else
+                 f"None of the {len(t)} regulars shoots worse after halftime beyond his normal swing; "
+                 f"{sd.n_worse} dip inside it."), toc=False)
+        fig = go.Figure()
         after = [BAD if v <= -s else GOOD if v >= s else GRAY for v, s in zip(t["change"], sw_)]
         for (_, r_), col_ in zip(t.iterrows(), after):
             fig.add_trace(go.Scatter(x=[r_["efg_h1"], r_["efg_h2"]], y=[r_["player_name"]] * 2, mode="lines",
@@ -517,55 +490,15 @@ def page_whatnow() -> None:
         axis_faces(fig, [face(x) for x in t["player_name"]], 40)
         show(fig, 90 + 40 * len(t))
         with st.expander("Details"):
-            st.markdown("The biggest drops come from players who were unusually hot before halftime, so some of this "
-                        "should even out. Players with 40+ minutes in each half.")
+            st.markdown("Players with 40+ minutes in each half. A dot is colored only when his change beats his "
+                        "normal swing (two standard errors on his shots in each half).")
 
     # ------------------------------------------------------------ what would change this
     section("What to watch next", "watch",
-            "Every call above, today's number, and where it would flip. Confirmed = beyond the normal swing today.")
-    rows_w = watch_rows(sf, bl, rot, dfn, gl, pr, sd, league_h2, res, focus_last)
+            "Every call above, today's number, and where it would flip at the normal swing.")
     st.markdown("| What we're watching | Today | It flips at | Status |\n|---|---|---|---|\n" + "\n".join(
-        f"| {a} | {b} | {c} | **{d}** |" for a, b, c, d in rows_w))
-    watch = []
-    if "H3" in res:
-        k3 = res["H3"]["key"]
-        watch.append(f"**{focus_last} stops being the main cause** if his extra turnovers fall from "
-                     f"{k3['share_of_swing']:.0%} to under {DRIVES:.0%} of the second-half drop."
-                     if k3["share_of_swing"] >= DRIVES else
-                     f"**{focus_last} becomes the main cause** if his extra turnovers grow from "
-                     f"{k3['share_of_swing']:.0%} to {DRIVES:.0%} of the second-half drop.")
-    if "H1" in res:
-        k1 = res["H1"]["key"]
-        lo2, hi2 = collapse_swing(k1)
-        sure = lo2 > 0 or hi2 < 0
-        watch.append(("**Confirmed: the collapse is more than chance.** It goes back to maybe-chance if its normal "
-                      "swing widens to include zero." if sure else
-                      "**Too early: the collapse could still be chance.** It's confirmed once its normal swing "
-                      "(two standard errors) stops including zero.")
-                     + f" It's {signed(lo2)} to {signed(hi2)} today.")
-    watch.append((f"**Shooting: no gap from the league average.** Second-half shooting is {sd.team_h2:.1%} against "
-                  f"{league_h2:.1%}, and it was {sd.team_h1:.1%} before halftime, so there was no drop to recover "
-                  "from." if sd.team_h2 >= league_h2 else
-                  f"**Shooting: below the league average after halftime** ({sd.team_h2:.1%} against "
-                  f"{league_h2:.1%}). It's fading if it climbs back above."))
-    if pr is not None:
-        watch.append((f"**Confirmed: bigger defenders bother {focus_last}.** He has adjusted once his turnovers "
-                      f"against them drop under {W.LENGTH_RATIO}x his rate against shorter ones."
-                      if pr.length_problem else
-                      f"**Too early: bigger defenders and {focus_last}.** He's over {W.LENGTH_RATIO}x against "
-                      f"them, but on {pr.tov_long} turnovers that's inside the normal swing."
-                      if pr.size_ratio >= W.LENGTH_RATIO else
-                      f"**Bigger defenders become a problem for {focus_last}** if his turnovers against them "
-                      f"climb to {W.LENGTH_RATIO}x his rate against shorter ones.")
-                     + f" It's {pr.size_ratio:.1f}x today.")
-    watch.append(("**Confirmed: the rebounding got worse.** It's fixed when opponents get back under " if gl.worse
-                  else "**Too early: the rebounding.** It's over the bar but inside the normal swing; it's confirmed "
-                  "worse if opponents keep getting back more than " if gl.too_early else
-                  "**The rebounding slips** if opponents get back more than ")
-                 + f"{gl.prior_opp_oreb_h2 + max(W.GLASS_WORSE, gl.swing):.1%} of their misses after halftime "
-                 f"(last season plus the normal swing). It's {gl.opp_oreb_h2:.1%} today.")
-    with st.expander("The same, in sentences"):
-        st.markdown("\n".join(f"- {w}" for w in watch))
+        f"| {c.watch} | {c.today} | {c.flips} | **{c.status}** |" for c in cs))
+    st.markdown(f'<div class="takeaway"><b>{W.closing_line(cs)}</b></div>', unsafe_allow_html=True)
     st.caption(f"Everything on this page reruns after each game. [The rules behind every call]({REPO}/blob/main/"
                "src/courtside/viz/whatnow.py) are written out in the code.")
     next_step(ctx.pages["replay"], "Back to the games: watch these calls play out, one game at a time.")
