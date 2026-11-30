@@ -773,7 +773,7 @@ def calls(sf: StartingFive | None, bl: BallLoad | None, cands: list[Candidate], 
                     f"{sf.games_together} starts) vs every other lineup ({sf.rest_h2_min:.0f} min). {state}",
                     {"keep": "good", "rethink": "bad"}.get(sf.call, "info"), "more",
                     ("diverge", (sf.h2_net, sf.rest_h2_net), ("starters", "others"),
-                     (word == "better", False) if word else (False, False)))))
+                     (bool(word), False)))))  # only the starters' bar can carry a verdict color
     if bl is not None:
         status = BEYOND if bl.should_handle_less else CLOSE if bl.close_call else NO_SIGN
         title = (f"{last}'s turnovers: up beyond the swing" if bl.should_handle_less else
