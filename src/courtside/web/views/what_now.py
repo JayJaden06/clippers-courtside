@@ -105,6 +105,9 @@ def page_whatnow() -> None:
                   for x, rk, m in zip(r["player_name"], r["rookie"], r["h2_mpg"])]
         fig = go.Figure(go.Bar(  # the bar is the on/off number that decides the color
             y=labels, x=r["h2_on_off"], orientation="h", showlegend=False,
+            # a whisker the size of his bar for a call: if it reaches back across zero, he's inside the swing
+            error_x=dict(type="data", array=r["h2_swing"].clip(lower=W.EARNED_ON_OFF).fillna(0), symmetric=True,
+                         color=INK_MARK, thickness=1.2, width=4),
             marker=dict(color=tag, pattern=dict(shape=np.where(too_few, "/", ""), fgcolor=INK_MARK, solidity=0.25)),
             text=[signed(v, 0) for v in r["h2_on_off"]], textposition="outside",
             customdata=np.column_stack([r["player_name"], r["h2_mpg"], r["q4_mpg"], r["gp"]]),
@@ -117,9 +120,9 @@ def page_whatnow() -> None:
             fig.add_trace(go.Bar(x=[None], y=[None], orientation="h", name="Too few minutes to tell",
                                  marker=dict(color=MUTED_BAR, pattern=dict(shape="/", fgcolor=INK_MARK,
                                                                            solidity=0.25))))
-        lim = float(r["h2_on_off"].abs().max()) * 1.35
+        lim = float((r["h2_on_off"].abs() + r["h2_swing"].clip(lower=W.EARNED_ON_OFF).fillna(0)).max()) * 1.1
         fig.add_vline(x=0, line=dict(color=GRAY, width=1))
-        fig.update_xaxes(range=[-lim, lim], title="Points per 100 trips with him on vs off after halftime")
+        fig.update_xaxes(range=[-lim, lim], title="Points per 100 trips with him on vs off after halftime (whisker = his normal swing)")
         axis_faces(fig, [face(x) for x in r["player_name"]], 34)
         show(fig, 110 + 34 * len(r))
         st.caption("Sorted by second-half minutes a game (most at the top). (R) = rookie. Blue or orange only when "
@@ -441,9 +444,10 @@ def page_whatnow() -> None:
         left, right = st.columns([1, 2.2], gap="large")
         with left:
             st.markdown("**How much of the team is new**")
-            answer_cards([W.Verdict("Minutes from players who were here last season", f"{chem.continuity:.0%}",
-                                    f"New this season: {', '.join(short(n) for n in chem.new[:5]) or 'nobody'}.",
-                                    "info", "chemistry", ("share", chem.continuity, None))], link=False)
+            st.markdown(f'<div class="flat-stat"><b>{chem.continuity:.0%}</b><span>of minutes go to players who '
+                        f"were here last season. New this season: "
+                        f"{', '.join(short(n) for n in chem.new[:5]) or 'nobody'}.</span></div>",
+                        unsafe_allow_html=True)
         with right:
             if len(p):
                 show_p = pd.concat([p.head(5), p.tail(5)]).drop_duplicates(subset=["a_id", "b_id"]).sort_values("net")
