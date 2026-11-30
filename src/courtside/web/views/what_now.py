@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
@@ -18,6 +20,25 @@ from courtside.web.theme import BAD, BG, FOCUS, GOOD, GRAY, H1C, H2C, INK_MARK, 
 from courtside.web.ui import PHOTO_COL, answer_cards, axis_faces, face, fill_toc, heading, legend_only, next_step, page_top, picture, section, show, toc_slot, with_photos
 
 REPO = "https://github.com/JayJaden06/clippers-courtside"
+
+
+def status_pill(c) -> str:
+    """A call's status as a pill: blue or orange tint only for a decided call, by its direction; outline otherwise."""
+    kind = ("better" if c.better else "worse") if c.status == W.BEYOND and c.better is not None else "plain"
+    return f'<span class="wpill {kind}">{c.status}</span>'
+
+
+def watch_card(cs) -> str:
+    """The page's ledger: every call, decided ones first, in a navy-headed card that ends on the closing line."""
+    rows = sorted(cs, key=lambda c: c.status != W.BEYOND)  # stable: tile order within each group
+    split = sum(c.status == W.BEYOND for c in cs)
+    body = "".join(
+        f'<tr{" class=\"split\"" if i == split and 0 < split < len(rows) else ""}><td>{c.watch}</td>'
+        f'<td class="num">{c.today}</td><td>{c.flips}</td><td>{status_pill(c)}</td></tr>'
+        for i, c in enumerate(rows))
+    return ('<div class="watch-card"><table class="watch"><thead><tr><th>What we\'re watching</th>'
+            '<th class="num">Today</th><th>Changes if…</th><th>Status</th></tr></thead>'
+            f'<tbody>{body}</tbody></table><div class="watch-foot">{W.closing_line(cs)}</div></div>')
 
 
 def collapse_swing(k1: dict) -> tuple[float, float]:
@@ -79,11 +100,15 @@ def page_whatnow() -> None:
         if "H1" in res:  # how sure comes first: it frames every call below it
             st.markdown(f'<div class="nu-key how-sure">{how_sure(res["H1"]["key"], n_games)}</div>',
                         unsafe_allow_html=True)
-        cards = W.rank([c.verdict for c in cs if c.verdict])
-        answer_cards(cards[:3], cols=3)  # the calls that clear the bar lead; the rest follow in a compact strip
-        if len(cards) > 3:
+        tiled = [c for c in cs if c.verdict]
+        tiled = [c for c in tiled if c.verdict.tone != "info"] + [c for c in tiled if c.verdict.tone == "info"]
+        answer_cards([c.verdict for c in tiled[:3]], cols=3)  # decided calls lead; the rest follow in a strip
+        if len(tiled) > 3:
             with st.container(key="strip_whatnow"):
-                answer_cards(cards[3:], cols=min(len(cards) - 3, 5), big_size="1.6rem")
+                answer_cards([replace(c.verdict, title=status_pill(c) + c.verdict.title) for c in tiled[3:]],
+                             cols=min(len(tiled) - 3, 5), big_size="1.6rem")
+        st.markdown(f'<a class="jump-watch" href="#watch">All {len(cs)} calls and what would change them ↓</a>',
+                    unsafe_allow_html=True)
     with st.expander("Read it as text instead"):
         st.markdown("\n".join(f"- {c.sentence}" for c in cs), unsafe_allow_html=True)
 
@@ -414,7 +439,7 @@ def page_whatnow() -> None:
         section("The starting five after halftime", "more",
                 f"Per 100 possessions after halftime: starters {signed(sf.h2_net)} in {sf.h2_min:.0f} minutes, "
                 f"everyone else {signed(sf.rest_h2_net)}. Normal swing on the gap: ±{sf.swing:.0f}.",
-                {"keep": ("Clearly better", "blue"), "rethink": ("Clearly worse", "orange")}.get(
+                {"keep": ("Better, beyond the swing", "blue"), "rethink": ("Worse, beyond the swing", "orange")}.get(
                     sf.call, ("Too early to tell", "gray")))
         with st.expander("Details"):
             st.markdown(f"- Starters: {', '.join(sf.names)}; {sf.games_together} starts together.\n"
@@ -511,10 +536,8 @@ def page_whatnow() -> None:
 
     # ------------------------------------------------------------ what would change this
     section("What to watch next", "watch",
-            "Every call above, today's number, and where it would flip at the normal swing.")
-    st.markdown("| What we're watching | Today | It flips at | Status |\n|---|---|---|---|\n" + "\n".join(
-        f"| {c.watch} | {c.today} | {c.flips} | **{c.status}** |" for c in cs))
-    st.markdown(f'<div class="takeaway"><b>{W.closing_line(cs)}</b></div>', unsafe_allow_html=True)
+            "Every call above, today's number, and what would change its status at the normal swing.")
+    st.markdown(watch_card(cs), unsafe_allow_html=True)
     st.caption(f"Everything on this page reruns after each game. [The rules behind every call]({REPO}/blob/main/"
                "src/courtside/viz/whatnow.py) are written out in the code.")
     next_step(ctx.pages["replay"], "Back to the games: watch these calls play out, one game at a time.")
