@@ -20,24 +20,6 @@ from courtside.web.ui import PHOTO_COL, answer_cards, axis_faces, face, fill_toc
 REPO = "https://github.com/JayJaden06/clippers-courtside"
 
 
-def _signed(v, d: int = 1) -> str:
-    return "" if v != v else f"{v:+.{d}f}".replace("-", "\u2212")
-
-
-def tidy(df: pd.DataFrame, fmt: dict, tint: dict | None = None):
-    """A data table's look: real minus signs and whole percents (fmt: column -> formatter), and blue or orange
-    text only where a row's call is decided (tint: column -> Series of BAD_TEXT / GOOD_TEXT / "")."""
-    st_ = df.style.format(fmt, na_rep="")
-    for col, colors in (tint or {}).items():
-        st_ = st_.apply(lambda s, c=colors: [f"color: {x}; font-weight: 700" if x else "" for x in c], subset=[col])
-    return st_
-
-
-def fit(n: int) -> int:
-    """Tall enough to show every row: no scrolling inside a 14-row table."""
-    return 38 + 35 * n
-
-
 def collapse_swing(k1: dict) -> tuple[float, float]:
     """The drop's range at the site's normal swing (2 standard errors), from the analysis's 90% bootstrap range."""
     mid = (k1["boot_lo"] + k1["boot_hi"]) / 2
@@ -54,6 +36,24 @@ def how_sure(k1: dict, n_games: int) -> str:
         return line + ("That includes zero, so the change itself could still be chance; the calls below are what to "
                        "watch, not proof.")
     return line + f"That excludes zero: the {'drop' if hi < 0 else 'rise'} is more than chance."
+
+
+def _signed(v, d: int = 1) -> str:
+    return "" if v != v else f"{v:+.{d}f}".replace("-", "\u2212")
+
+
+def tidy(df: pd.DataFrame, fmt: dict, tint: dict | None = None):
+    """A data table's look: real minus signs and whole percents (fmt: column -> formatter), and blue or orange
+    text only where a row's call is decided (tint: column -> Series of BAD_TEXT / GOOD_TEXT / "")."""
+    st_ = df.style.format(fmt, na_rep="")
+    for col, colors in (tint or {}).items():
+        st_ = st_.apply(lambda s, c=colors: [f"color: {x}; font-weight: 700" if x else "" for x in c], subset=[col])
+    return st_
+
+
+def fit(n: int) -> int:
+    """Tall enough to show every row: no scrolling inside a 14-row table."""
+    return 38 + 35 * n
 
 
 def page_whatnow() -> None:
