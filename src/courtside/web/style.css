@@ -102,6 +102,29 @@ h1, .hero {color: #13213f}
 .flat-stat b {font-family: 'Barlow Condensed', sans-serif; font-size: 2.6rem; font-weight: 800; line-height: 1;
               color: #13213f; display: block}
 .flat-stat span {font-size: .9rem; color: #575c68}
+/* What now?'s ledger: a white card with a navy header, the status as a pill, decided calls first */
+.watch-card {background: #ffffff; border: 1px solid #dfe5f1; border-radius: 14px; overflow: hidden;
+             box-shadow: 0 4px 16px rgba(19, 33, 63, .07); margin: .4rem 0 1rem 0}
+table.watch {width: 100%; border-collapse: collapse; font-size: .95rem}
+table.watch thead th {background: #1d428a; color: #ffffff; text-align: left; font-size: .74rem; font-weight: 700;
+                      letter-spacing: .06em; text-transform: uppercase; padding: .7rem 1rem}
+table.watch th, table.watch td {border: none !important}  /* Streamlit's markdown grid lines off; rows ruled below */
+table.watch td {padding: .65rem 1rem; border-top: 1px solid #eef0f5 !important; color: #1b2333; vertical-align: middle}
+table.watch tbody tr:nth-child(even) td {background: #f6f8fc !important}
+table.watch tr.split td {border-top: 2px solid #c9d4ea !important}
+table.watch .num {text-align: right; white-space: nowrap}
+.watch-foot {padding: .8rem 1rem; border-top: 1px solid #dfe5f1; background: #f3f6fb; font-weight: 700;
+             color: #13213f}
+.wpill {display: inline-block; font-size: .78rem; font-weight: 700; padding: .14rem .6rem; border-radius: 999px;
+        white-space: nowrap; color: #4a4f5c; box-shadow: inset 0 0 0 1px #c9ccd4}
+.wpill.better {background: #e6eef9; color: #1d428a; box-shadow: none}
+.wpill.worse {background: #fbe3d9; color: #9a3a12; box-shadow: none}
+.v-title .wpill {font-size: .68rem; margin-right: .45rem; vertical-align: .08rem; color: #e6e7ea;
+                 box-shadow: inset 0 0 0 1px rgba(240, 239, 236, .45)}
+.v-title .wpill.better {background: #3987e5; color: #ffffff}
+.v-title .wpill.worse {background: #b64b20; color: #ffffff}
+.jump-watch {display: inline-block; margin-top: .5rem; font-weight: 700; color: #1d428a; text-decoration: none}
+.jump-watch:hover {text-decoration: underline; text-underline-offset: 3px}
 /* the calls after the first three: a compact strip, so the ranking reads at a glance */
 .st-key-strip_whatnow .vcard {padding-top: .75rem; padding-bottom: .75rem}
 .st-key-strip_whatnow :is(.v-mini, .v-faces, .v-img) {display: none}  /* text and number only */
