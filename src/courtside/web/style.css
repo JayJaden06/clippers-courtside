@@ -398,7 +398,8 @@ h1, .hero {font-weight: 800 !important}
 /* the strip's selected game: its disabled 'Showing' label stays readable */
 .st-key-gcard_sel button:disabled {color: #13213f !important; opacity: 1 !important; font-weight: 650}
 /* captions keep a reading measure too (a footnote ran to ~196 characters a line) */
-[data-testid="stCaptionContainer"] {max-width: 56ch}  /* "ch" is a digit's width: 64ch is about 75 characters */
+[data-testid="stCaptionContainer"] {max-width: 56ch}
+[data-testid="stCaptionContainer"] p {text-wrap: pretty}  /* no caption ends on one stranded word */  /* "ch" is a digit's width: 64ch is about 75 characters */
 /* reading measure for takeaways and the text inside expanders (detector: ~100 characters a line) */
 .takeaway, [data-testid="stExpanderDetails"] [data-testid="stMarkdownContainer"] p {max-width: 62ch}
 /* section badges: a hairline edge so the gray ones ("Too early", "Close call") read as verdicts, not captions */

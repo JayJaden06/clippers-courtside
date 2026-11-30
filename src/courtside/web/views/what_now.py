@@ -144,15 +144,15 @@ def page_whatnow() -> None:
                  f"All <b>{len(r)}</b> regulars are inside the normal swing after halftime."))
         tag = np.where(r["struggling"], BAD, np.where(r["earned"], GOOD, MUTED_BAR))
         too_few = ~r["struggling"] & ~r["earned"] & (r["h2_min_on"] < W.EARNED_MIN)
-        labels = [f"{short(x)}{' (R)' if rk else ''} · {m:.0f} min"
-                  for x, rk, m in zip(r["player_name"], r["rookie"], r["h2_mpg"])]
+        labels = [f"{short(x)}{' (R)' if rk else ''} · {m:.0f} min · <b>{signed(v, 0)}</b>"
+                  for x, rk, m, v in zip(r["player_name"], r["rookie"], r["h2_mpg"], r["h2_on_off"])]
         fig = go.Figure(go.Bar(  # the bar is the on/off number that decides the color
             y=labels, x=r["h2_on_off"], orientation="h", showlegend=False,
             # a whisker the size of his bar for a call: if it reaches back across zero, he's inside the swing
             error_x=dict(type="data", array=r["h2_swing"].clip(lower=W.EARNED_ON_OFF).fillna(0), symmetric=True,
                          color=INK_MARK, thickness=1.2, width=4),
             marker=dict(color=tag, pattern=dict(shape=np.where(too_few, "/", ""), fgcolor=INK_MARK, solidity=0.25)),
-            text=[signed(v, 0) for v in r["h2_on_off"]], textposition="outside",
+
             customdata=np.column_stack([r["player_name"], r["h2_mpg"], r["q4_mpg"], r["gp"]]),
             hovertemplate="<b>%{customdata[0]}</b><br>%{customdata[1]:.1f} second-half min a game "
                           "(%{customdata[2]:.1f} in the 4th)<br>Clippers %{x:+.0f} per 100 trips with him on "
@@ -509,12 +509,10 @@ def page_whatnow() -> None:
                 show(fig, 90 + 32 * len(show_p), showlegend=False)
                 st.caption("✦ = never played together last season. Duos with 25+ second-half minutes together. "
                            "Blue or orange only past the pair's normal swing; gray = inside it.")
-        with st.expander("Details"):
-            st.markdown(f"- **New this season:** {', '.join(chem.new) or 'nobody'}\n"
-                        f"- **Back from last season:** {', '.join(chem.returning)}\n"
-                        f"- {int(p['new_pair'].sum())} of {len(p)} regular duos never played together last season.\n"
-                        "- Chemistry itself can't be measured. Duos overlap, so one player's bad nights show up in all "
-                        "of his duos.")
+        st.caption(f"New this season: {', '.join(chem.new) or 'nobody'}. Back from last season: "
+                   f"{', '.join(chem.returning)}. {int(p['new_pair'].sum())} of {len(p)} regular duos never played "
+                   "together last season. Chemistry itself can't be measured; duos overlap, so one player's bad "
+                   "nights show up in all of his duos.")
 
         # ------------------------------------------------------------ who stopped shooting
         t = sd.table.sort_values("change")
@@ -547,9 +545,8 @@ def page_whatnow() -> None:
         fig.update_xaxes(tickformat=".0%", title="Shooting accuracy (eFG%, which counts threes as worth more)")
         axis_faces(fig, [face(x) for x in t["player_name"]], 40)
         show(fig, 90 + 40 * len(t))
-        with st.expander("Details"):
-            st.markdown("Players with 40+ minutes in each half. A dot is colored only when his change beats his "
-                        "normal swing (two standard errors on his shots in each half).")
+        st.caption("Players with 40+ minutes in each half. A dot is colored only when his change beats his "
+                   "normal swing (two standard errors on his shots in each half).")
 
     # ------------------------------------------------------------ what would change this
     section("What to watch next", "watch",
