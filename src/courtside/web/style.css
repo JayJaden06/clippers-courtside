@@ -108,10 +108,11 @@ h1, .hero {color: #13213f}
 table.watch {width: 100%; border-collapse: collapse; font-size: .95rem}
 table.watch thead th {background: #1d428a; color: #ffffff; text-align: left; font-size: .74rem; font-weight: 700;
                       letter-spacing: .06em; text-transform: uppercase; padding: .7rem 1rem}
-table.watch td {padding: .65rem 1rem; border-top: 1px solid #eef0f5; color: #1b2333; vertical-align: middle}
-table.watch tbody tr:nth-child(even) td {background: #f8f9fc}
-table.watch tr.split td {border-top: 2px solid #c9d4ea}
-table.watch .num {text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap}
+table.watch th, table.watch td {border: none !important}  /* Streamlit's markdown grid lines off; rows ruled below */
+table.watch td {padding: .65rem 1rem; border-top: 1px solid #eef0f5 !important; color: #1b2333; vertical-align: middle}
+table.watch tbody tr:nth-child(even) td {background: #f6f8fc !important}
+table.watch tr.split td {border-top: 2px solid #c9d4ea !important}
+table.watch .num {text-align: right; white-space: nowrap}
 .watch-foot {padding: .8rem 1rem; border-top: 1px solid #dfe5f1; background: #f3f6fb; font-weight: 700;
              color: #13213f}
 .wpill {display: inline-block; font-size: .78rem; font-weight: 700; padding: .14rem .6rem; border-radius: 999px;
