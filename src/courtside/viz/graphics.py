@@ -394,7 +394,8 @@ def mini(viz: tuple, tone: str = "info", c: Ink = DARK) -> str:
     - ``("share", p, mark)``: a filled bar from 0 to 1, with a tick at ``mark`` (a threshold);
     - ``("rank", r, n[, lo, hi])``: n dots from best (right) to worst (left), the r-th one highlighted, with an
       optional bar behind ranks lo..hi (where the rank likely is);
-    - ``("diverge", values, labels)``: bars either side of zero, blue up / orange down;
+    - ``("diverge", values, labels[, flags])``: bars either side of zero, blue up / orange down (gray where a
+      flag is False);
     - ``("swing", before, after, swing)``: a ring at ``before`` inside a band of +/- ``swing``, a dot at ``after``.
     """
     color = getattr(c, TONES.get(tone, "gray"))
@@ -439,15 +440,17 @@ def mini(viz: tuple, tone: str = "info", c: Ink = DARK) -> str:
         out.append(_text(2, 44, "worst", 12, c.muted, anchor="start"))
     elif kind == "diverge":
         values, labels = list(a[0]), list(a[1])
+        # optional flags: a bar takes blue/orange only when its call is decided; otherwise it's gray
+        flags = list(a[2]) if len(a) > 2 else [True] * len(values)
         lim = max([abs(v) for v in values] + [1e-9])
         slot = w / len(values)
         out.append(f'<line x1="0" y1="20" x2="{w}" y2="20" stroke="{c.muted}" stroke-width="1"/>')
-        for i, (v, label) in enumerate(zip(values, labels)):
+        for i, (v, label, flag) in enumerate(zip(values, labels, flags)):
             x = i * slot + slot * 0.3
             hgt = max(2.0, 17 * abs(v) / lim)
             y = 20 - hgt if v >= 0 else 20
             out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{slot * 0.4:.1f}" height="{hgt:.1f}" rx="2" '
-                       f'fill="{c.good if v > 0 else c.bad if v < 0 else c.gray}"/>')
+                       f'fill="{(c.good if v > 0 else c.bad if v < 0 else c.gray) if flag else c.gray}"/>')
             out.append(_text(x + slot * 0.2, 45 if v >= 0 else 8, label, 11, c.muted))
     elif kind == "swing":
         va, vb, sw = float(a[0]), float(a[1]), float(a[2])
