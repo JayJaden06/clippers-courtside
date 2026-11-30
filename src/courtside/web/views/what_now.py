@@ -93,11 +93,11 @@ def page_whatnow() -> None:
         worse_ = [short(x) for x in r.loc[r["struggling"], "player_name"]]  # the same flags the colors use
         better_ = [short(x) for x in r.loc[r["earned"], "player_name"]]
         rest_ = len(r) - len(worse_) - len(better_)
-        bits_ = ([f"clearly worse with {W._names(worse_)} on"] if worse_ else []) + (
-            [f"clearly better with {W._names(better_)} on"] if better_ else [])
+        bits_ = ([f"worse with {W._names(worse_)} on"] if worse_ else []) + (
+            [f"better with {W._names(better_)} on"] if better_ else [])
         section("Who plays after halftime, and how it goes", "minutes",
-                ("After halftime the team is " + " and ".join(bits_) + f"; the other <b>{rest_} of {len(r)}</b> are "
-                 "inside the normal swing." if bits_ else
+                ("After halftime the team is " + " and ".join(bits_) + f", beyond the normal swing; the other "
+                 f"<b>{rest_} of {len(r)}</b> are inside it." if bits_ else
                  f"All <b>{len(r)}</b> regulars are inside the normal swing after halftime."))
         tag = np.where(r["struggling"], BAD, np.where(r["earned"], GOOD, MUTED_BAR))
         too_few = ~r["struggling"] & ~r["earned"] & (r["h2_min_on"] < W.EARNED_MIN)
@@ -464,10 +464,10 @@ def page_whatnow() -> None:
                                   + t["efg_h2"].clip(0.01, 0.99) * (1 - t["efg_h2"].clip(0.01, 0.99)) / t["fga_h2"])
         down_, up_ = int((t["change"] <= -sw_).sum()), int((t["change"] >= sw_).sum())
         section("Who stopped shooting after halftime?", "shooting",
-                (f"<b>{down_} of {len(t)}</b> regulars shoot worse after halftime beyond their normal swing"
-                 + (f", {up_} better" if up_ else "") + "." if down_ or up_ else
-                 f"None of the {len(t)} regulars shoots worse after halftime beyond his normal swing; "
-                 f"{sd.n_worse} dip inside it."), toc=False)
+                ((f"<b>{down_} of {len(t)}</b> regulars shoot worse after halftime beyond their normal swing."
+                  if down_ else f"None of the {len(t)} regulars shoots worse after halftime beyond his normal swing; "
+                  f"{sd.n_worse} dip inside it.")
+                 + (f" {up_} shoot{'s' if up_ == 1 else ''} better beyond it." if up_ else "")), toc=False)
         fig = go.Figure()
         after = [BAD if v <= -s else GOOD if v >= s else GRAY for v, s in zip(t["change"], sw_)]
         for (_, r_), col_ in zip(t.iterrows(), after):

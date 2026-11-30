@@ -97,7 +97,8 @@ def times(r: float, cut: float) -> str:
     return f"{r:.1f}x"
 
 # one name per rule, used by the tiles, the chart legend and the text version alike
-BETTER_ON, WORSE_ON, INSIDE = "Team clearly better with him on", "Team clearly worse with him on", "Inside the normal swing"
+BETTER_ON, WORSE_ON, INSIDE = ("Team better with him on, beyond the swing", "Team worse with him on, beyond the swing",
+                              "Inside the normal swing")
 
 COUNTS = ["minutes", "fgm", "fga", "fg3m", "fg3a", "fta", "oreb", "dreb", "tov", "pts", "plus_minus", "ast"]
 
