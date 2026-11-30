@@ -14,10 +14,28 @@ from courtside.viz import dashboard_data as D
 from courtside.viz import graphics as G
 from courtside.viz import whatnow as W
 from courtside.web.context import current
-from courtside.web.theme import BAD, BG, FOCUS, GOOD, GRAY, H1C, H2C, INK_MARK, LIGHT, MUTED_BAR, signed
+from courtside.web.theme import BAD, BAD_TEXT, BG, FOCUS, GOOD, GOOD_TEXT, GRAY, H1C, H2C, INK_MARK, LIGHT, MUTED_BAR, signed
 from courtside.web.ui import PHOTO_COL, answer_cards, axis_faces, face, fill_toc, heading, legend_only, next_step, page_top, picture, section, show, toc_slot, with_photos
 
 REPO = "https://github.com/JayJaden06/clippers-courtside"
+
+
+def _signed(v, d: int = 1) -> str:
+    return "" if v != v else f"{v:+.{d}f}".replace("-", "\u2212")
+
+
+def tidy(df: pd.DataFrame, fmt: dict, tint: dict | None = None):
+    """A data table's look: real minus signs and whole percents (fmt: column -> formatter), and blue or orange
+    text only where a row's call is decided (tint: column -> Series of BAD_TEXT / GOOD_TEXT / "")."""
+    st_ = df.style.format(fmt, na_rep="")
+    for col, colors in (tint or {}).items():
+        st_ = st_.apply(lambda s, c=colors: [f"color: {x}; font-weight: 700" if x else "" for x in c], subset=[col])
+    return st_
+
+
+def fit(n: int) -> int:
+    """Tall enough to show every row: no scrolling inside a 14-row table."""
+    return 38 + 35 * n
 
 
 def collapse_swing(k1: dict) -> tuple[float, float]:
@@ -137,18 +155,19 @@ def page_whatnow() -> None:
                         "on and off).\n"
                         "- Small samples swing on a few possessions, and on-court numbers depend on who else is "
                         "out there.")
+            mt = rot.assign(player_name=rot["player_name"] + np.where(rot["rookie"], " (R)", ""))
+            mt = with_photos(mt[["player_name", "gp", "mpg", "h2_mpg", "q4_mpg", "h2_pm_pg", "h2_on_off", "h2_reb36"]],
+                             "player_name").reset_index(drop=True)
+            mt["photo"] = [face(x) for x in rot["player_name"]]
+            onoff_tint = pd.Series(np.where(rot["struggling"], BAD_TEXT, np.where(rot["earned"], GOOD_TEXT, "")))
             st.dataframe(
-                with_photos(rot[["player_name", "rookie", "gp", "mpg", "h2_mpg", "q4_mpg", "h2_pm_pg", "h2_on_off",
-                                 "h2_reb36"]]),
-                hide_index=True, width="stretch",
+                tidy(mt, {"mpg": "{:.1f}", "h2_mpg": "{:.1f}", "q4_mpg": "{:.1f}", "h2_reb36": "{:.1f}",
+                          "h2_pm_pg": _signed, "h2_on_off": _signed}, {"h2_on_off": onoff_tint}),
+                hide_index=True, width="stretch", height=fit(len(mt)),
                 column_config=PHOTO_COL | {
-                    "player_name": "Player", "rookie": st.column_config.CheckboxColumn("Rookie"),
-                    "gp": "Games", "mpg": st.column_config.NumberColumn("Min/game", format="%.1f"),
-                    "h2_mpg": st.column_config.NumberColumn("2nd-half min/game", format="%.1f"),
-                    "q4_mpg": st.column_config.NumberColumn("4th-qtr min/game", format="%.1f"),
-                    "h2_pm_pg": st.column_config.NumberColumn("2nd-half +/- a game", format="%+.1f"),
-                    "h2_on_off": st.column_config.NumberColumn("On minus off (per 100)", format="%+.1f"),
-                    "h2_reb36": st.column_config.NumberColumn("2nd-half rebounds/36", format="%.1f"),
+                    "player_name": "Player", "gp": "Games", "mpg": "Min/game", "h2_mpg": "2nd-half min/game",
+                    "q4_mpg": "4th-qtr min/game", "h2_pm_pg": "2nd-half +/- a game",
+                    "h2_on_off": "On minus off (per 100)", "h2_reb36": "2nd-half rebounds/36",
                 })
 
     # ------------------------------------------------------------ Garland
@@ -304,19 +323,21 @@ def page_whatnow() -> None:
                 st.markdown(f"- **{r_.player_name}** ({W._ft_in(r_.own_ht)}, {r_.own_wt:.0f} lb"
                             f"{', rookie' if r_.rookie else ''}): guards players averaging {r_.opp_wt:.0f} lb; "
                             f"{r_.def_box_outs:.0f} defensive box-outs in {r_.hustle_min:.0f} minutes.")
+            dt = dfn.table.sort_values("hustle_min", ascending=False).reset_index(drop=True)
+            fg_tint = pd.Series(np.where(dt["attacked"], BAD_TEXT, ""))
+            dt = dt.assign(photo=[face(x) for x in dt["player_name"]],
+                           player_name=dt["player_name"] + np.where(dt["rookie"], " (R)", ""))[
+                ["photo", "player_name", "hustle_min", "contested_shots_36", "deflections_36", "def_box_outs_36",
+                 "fg_pct", "shooting_fouls"]]
             st.dataframe(
-                with_photos(dfn.table[["player_name", "rookie", "hustle_min", "contested_shots_36", "deflections_36",
-                                       "def_box_outs_36", "fg_pct", "shooting_fouls"]].sort_values(
-                    "hustle_min", ascending=False)),
-                hide_index=True, width="stretch",
+                tidy(dt, {"hustle_min": "{:.0f}", "contested_shots_36": "{:.1f}", "deflections_36": "{:.1f}",
+                          "def_box_outs_36": "{:.1f}", "fg_pct": "{:.0%}", "shooting_fouls": "{:.0f}"},
+                     {"fg_pct": fg_tint}),
+                hide_index=True, width="stretch", height=fit(len(dt)),
                 column_config=PHOTO_COL | {
-                    "player_name": "Player", "rookie": st.column_config.CheckboxColumn("Rookie"),
-                    "hustle_min": st.column_config.NumberColumn("Minutes tracked", format="%.0f"),
-                    "contested_shots_36": st.column_config.NumberColumn("Contests/36", format="%.1f"),
-                    "deflections_36": st.column_config.NumberColumn("Deflections/36", format="%.1f"),
-                    "def_box_outs_36": st.column_config.NumberColumn("Def. box-outs/36", format="%.1f"),
-                    "fg_pct": st.column_config.NumberColumn("Opp. FG%", format="percent"),
-                    "shooting_fouls": st.column_config.NumberColumn("Shooting fouls", format="%.0f"),
+                    "player_name": "Player", "hustle_min": "Minutes tracked", "contested_shots_36": "Contests/36",
+                    "deflections_36": "Deflections/36", "def_box_outs_36": "Def. box-outs/36",
+                    "fg_pct": "Opp. FG%", "shooting_fouls": "Shooting fouls",
                 })
             st.caption(f"Player tracking, whole games, {dfn.games} games so far. Rebound shares: "
                        f"{gl.opp_2nd_h2:.1f} opponent second-chance points a game after halftime "
@@ -396,18 +417,14 @@ def page_whatnow() -> None:
                     "player sat (injury, rest or coach's decision), so it includes all three.\n"
                     "- Numbers for players who haven't played much this season come from their most recent season "
                     f"with {W.SMALL_SAMPLE_MIN}+ second-half minutes, on whatever team they played for.")
-        st.dataframe(with_photos(pd.DataFrame([{
+        rt = with_photos(pd.DataFrame([{
             "Player": c.name, "Sample": c.sample, "2nd-half min": c.h2_minutes, "Shooting (eFG%)": c.efg,
             "3P%": c.fg3_pct, "3PA": c.fg3a, "Turnover rate": c.tov_pct, "Rebounds/36": c.reb36} for c in cands],
             columns=["Player", "Sample", "2nd-half min", "Shooting (eFG%)", "3P%", "3PA", "Turnover rate",
-                     "Rebounds/36"]), "Player"),
-            hide_index=True, width="stretch",
-            column_config=PHOTO_COL | {"2nd-half min": st.column_config.NumberColumn(format="%.0f"),
-                           "Shooting (eFG%)": st.column_config.NumberColumn(format="percent"),
-                           "3P%": st.column_config.NumberColumn(format="percent"),
-                           "3PA": st.column_config.NumberColumn(format="%.0f"),
-                           "Turnover rate": st.column_config.NumberColumn(format="percent"),
-                           "Rebounds/36": st.column_config.NumberColumn(format="%.1f")})
+                     "Rebounds/36"]), "Player")
+        st.dataframe(tidy(rt, {"2nd-half min": "{:.0f}", "Shooting (eFG%)": "{:.0%}", "3P%": "{:.0%}",
+                               "3PA": "{:.0f}", "Turnover rate": "{:.0%}", "Rebounds/36": "{:.1f}"}),
+                     hide_index=True, width="stretch", height=fit(len(rt)), column_config=PHOTO_COL)
 
     # ------------------------------------------------------------ starting five
     if sf is not None:
