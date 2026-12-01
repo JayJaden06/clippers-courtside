@@ -99,3 +99,4 @@ season,game_id,game_date,opponent_abbreviation,is_home,result,overtime_periods,m
 2026-27,0022600294,2026-11-23,HOU,False,L,0,5,1604.0,5,13,-4,False,-10,-12,2.18,42.23,10,blown_lead,never_led_big,never_led_big,never_led_big
 2026-27,0022600059,2026-11-25,MEM,False,L,0,0,,0,22,-7,False,-13,-18,0.0,47.78,11,never_led_big,never_led_big,never_led_big,never_led_big
 2026-27,0022600073,2026-11-27,NOP,True,L,0,12,418.0,12,7,-4,False,-3,-1,16.8,26.77,6,blown_lead,blown_lead,blown_lead,blown_lead
+2026-27,0022600310,2026-11-29,GSW,False,L,0,16,983.0,16,2,9,True,4,-2,45.66,0.37,9,blown_lead,blown_lead,blown_lead,blown_lead

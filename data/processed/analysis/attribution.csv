@@ -1,8 +1,8 @@
 factor,label,points,per_game,share_of_swing
-opp_shooting,Opponent shooting (eFG%),-87.4033,-4.8557,1.0283
-turnovers,Turnovers (shots lost / gained),-16.3115,-0.9062,0.1919
-rebounding,Offensive rebounding,14.0903,0.7828,-0.1658
-shooting,Clippers shooting (eFG%),2.287,0.1271,-0.0269
-pace,Pace (possessions),2.2736,0.1263,-0.0267
-residual,Unattributed (possession-accounting residual),2.0306,0.1128,-0.0239
-free_throws,"Free throws (made FTs, net of trips)",-1.9667,-0.1093,0.0231
+opp_shooting,Opponent shooting (eFG%),-94.7433,-4.9865,0.9023
+turnovers,Turnovers (shots lost / gained),-16.2026,-0.8528,0.1543
+rebounding,Offensive rebounding,12.0214,0.6327,-0.1145
+shooting,Clippers shooting (eFG%),-6.2999,-0.3316,0.06
+pace,Pace (possessions),4.4718,0.2354,-0.0426
+residual,Unattributed (possession-accounting residual),-3.4547,-0.1818,0.0329
+free_throws,"Free throws (made FTs, net of trips)",-0.7927,-0.0417,0.0075
