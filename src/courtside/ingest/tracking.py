@@ -136,6 +136,20 @@ def load_bio(client: NBAClient, season: str, season_type: str) -> pd.DataFrame:
     return out
 
 
+def drop_overcounted(matchups: pd.DataFrame, player_box: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
+    """Set aside any player-game whose matchup points exceed his box score by 4+ (a tracking-feed glitch, e.g.
+    27 matchup points for a 19-point game) instead of failing the whole refresh. Returns the matchups without
+    those player-games, and the overcounts that were dropped (game_id, off_player_id -> points over)."""
+    got = matchups.groupby(["game_id", "off_player_id"])["pts"].sum()
+    box = player_box[player_box["split"].astype(str) == "FULL"].set_index(["game_id", "player_id"])["pts"]
+    over = (got - box.reindex(got.index)).dropna()
+    bad = over[over > 3]
+    if bad.empty:
+        return matchups, bad
+    keys = pd.MultiIndex.from_frame(matchups[["game_id", "off_player_id"]])
+    return matchups[~keys.isin(bad.index)].reset_index(drop=True), bad
+
+
 def check_matchups(matchups: pd.DataFrame, player_box: pd.DataFrame) -> float:
     """Matchup points should be at most box-score points; returns the share of box points they cover.
 

@@ -243,6 +243,9 @@ def build(season: SeasonOpt = None) -> None:
     )
 
     matchups, hustle, skipped = tracking.load_tracking(client, df)
+    matchups, overcount = tracking.drop_overcounted(matchups, player_box)
+    for (gid, pid), pts in overcount.items():  # a feed glitch on one player-game shouldn't stop the refresh
+        console.print(f"[yellow]matchups: set aside game {gid}, player {pid}: {pts:.0f} points over his box score")
     coverage = tracking.check_matchups(matchups, player_box)
     bio = pd.concat([tracking.load_bio(client, s, settings.season_type) for s in seasons], ignore_index=True)
     for name, frame in (("matchups", matchups), ("hustle", hustle), ("player_bio", bio)):
