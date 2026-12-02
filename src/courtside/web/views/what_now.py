@@ -9,13 +9,16 @@ with after halftime.
 from __future__ import annotations
 
 import pandas as pd
+import plotly.graph_objects as go
 import streamlit as st
 
+from courtside.viz import graphics as G
 from courtside.viz import halftime as H
 from courtside.viz import whatnow as W
 from courtside.web.context import current
-from courtside.web.theme import BAD, GOOD, MUTED_BAR, signed
-from courtside.web.ui import answer_cards, face, fill_toc, next_step, page_top, section, toc_slot, track
+from courtside.web.theme import BAD, GOOD, H1C, INK_MARK, MUTED_BAR, signed
+from courtside.web.ui import (answer_cards, face, fill_toc, next_step, page_top, picture, section, show, toc_slot,
+                              track)
 
 REPO = "https://github.com/JayJaden06/clippers-courtside"
 
@@ -99,6 +102,107 @@ def target_panel(stats: list[H.Stat]) -> str:
     return "".join(out) + "</div>"
 
 
+QTR = ["1st", "2nd", "3rd", "4th"]
+
+
+def _alarm(s: H.Stat) -> bool:
+    """Orange only for a stat that's worse than its target beyond the normal swing."""
+    return s.better is False
+
+
+def worth_chart(areas: list[H.Area]) -> None:
+    """Where the points are: one lollipop per area, the points a game hitting its target is worth."""
+    ys = [a.name for a in areas]
+    color = [stat_color(a.stat) if a.stat.better is not None else INK_MARK for a in areas]
+    ws = [a.worth for a in areas]
+    fig = go.Figure(go.Bar(x=ws, y=ys, orientation="h", width=0.1, marker_color=color, hoverinfo="skip"))
+    fig.add_trace(go.Scatter(
+        x=ws, y=ys, mode="markers+text",
+        marker=dict(size=20, color=color, line=dict(color="#ffffff", width=2)),
+        text=["on target" if abs(w) < 0.05 else f"{signed(w)} a game" for w in ws],
+        textposition=["middle left" if w < -0.05 else "middle right" for w in ws],
+        textfont=dict(size=14, color=INK_MARK), cliponaxis=False, customdata=[a.status for a in areas],
+        hovertemplate="%{y}: %{x:+.1f} points a game if it hit its target (%{customdata})<extra></extra>"))
+    fig.add_vline(x=0, line=dict(color=MUTED_BAR, width=1))
+    hi = max([a.worth for a in areas] + [1]) * 1.35
+    lo = min([a.worth for a in areas] + [0]) * 1.5 - 1.2  # room for a label left of a negative dot
+    fig.update_xaxes(range=[lo, hi], title="Points a game if this one number hit its target")
+    fig.update_yaxes(autorange="reversed", tickfont=dict(size=14))
+    show(fig, 90 + 46 * len(areas), showlegend=False)
+
+
+def _stat(a: H.Area, key: str) -> H.Stat | None:
+    return next((s for s in [a.stat] + a.support if s.key == key), None)
+
+
+def _bullets(stats: list[tuple[H.Stat, str]]) -> None:
+    """Bullet gauges: the bar is after halftime, the dark line the target, the pale band its normal swing."""
+    fig = go.Figure()
+    n = len(stats)
+    for i, (s, title) in enumerate(stats):
+        k = 100 if s.spec.kind == "pct" else 1
+        lo = min(s.target - 2 * s.swing, s.h2) * k
+        hi = max(s.target + 2 * s.swing, s.h2) * k
+        pad = 0.1 * (hi - lo)
+        top = 1 - i / n
+        ink = stat_color(s) if s.better is not None else INK_MARK
+        fig.add_trace(go.Indicator(
+            mode="number+gauge", value=s.h2 * k, title=dict(text=title, font=dict(size=14)),
+            number=dict(suffix="%" if k == 100 else "", valueformat=".0f" if k == 100 else ".1f",
+                        font=dict(size=30, color=ink)),
+            domain=dict(x=[0.32, 0.9], y=[top - 1 / n + 0.12, top - 0.12]),
+            gauge=dict(shape="bullet", axis=dict(range=[lo - pad, hi + pad], tickfont=dict(size=12)),
+                       bar=dict(color=ink, thickness=0.4), bgcolor="rgba(0,0,0,0)", borderwidth=0,
+                       steps=[dict(range=[(s.target - s.swing) * k, (s.target + s.swing) * k], color="#e3e0d8")],
+                       threshold=dict(line=dict(color=INK_MARK, width=4), thickness=0.85, value=s.target * k))))
+    show(fig, 120 + 95 * n, margin=dict(l=8, r=40, t=20, b=8))
+    st.caption("Bar = after halftime now · dark line = target · pale band = its normal swing.")
+
+
+def area_graphic(a: H.Area, q: pd.DataFrame) -> None:
+    """A different picture for each area of the game, drawn from its own numbers."""
+    if a.key == "defense":
+        paint, fast, three = _stat(a, "opp_paint"), _stat(a, "opp_fast"), _stat(a, "opp_fg3")
+        picture(G.paint_points(paint.h1, paint.h2, fast.h1, fast.h2, three.h1, three.h2,
+                               alarm_paint=_alarm(paint), alarm_fast=_alarm(fast), alarm_three=_alarm(three)),
+                max_width="660px")
+    elif a.key == "turnovers":
+        cost = _stat(a, "pts_per_tov")
+        picture(G.points_per_ten(cost.h1, cost.h2, alarm=_alarm(cost)), max_width="680px")
+    elif a.key == "dreb":
+        _bullets([(a.stat, "Defensive rebounds<br><span style='font-size:12px'>share of their misses</span>"),
+                  (_stat(a, "opp_2nd"), "Second-chance points<br><span style='font-size:12px'>allowed a game</span>")])
+    elif a.key == "oreb" and len(q):
+        fig = go.Figure()
+        fig.add_vrect(x0=1.5, x1=3.5, fillcolor="#e9eef7", line_width=0, layer="below",
+                      annotation_text="after halftime", annotation_position="top left",
+                      annotation_font=dict(size=13, color=INK_MARK))
+        for col, name, color, dash in (("oreb", "Their own misses grabbed back", INK_MARK, "solid"),
+                                       ("dreb", "The other team's misses grabbed", MUTED_BAR, "dot")):
+            fig.add_trace(go.Scatter(
+                x=QTR, y=q[col], mode="lines+markers+text", name=name, line=dict(color=color, width=3, dash=dash),
+                marker=dict(size=11, color=color), text=[f"{v:.0%}" for v in q[col]], textposition="top center",
+                textfont=dict(size=13, color=color),
+                hovertemplate="%{x} quarter: %{y:.1%}<extra>" + name + "</extra>"))
+        fig.update_yaxes(tickformat=".0%", range=[0, 1], title="Rebounds grabbed, by quarter")
+        fig.update_xaxes(ticksuffix=" qtr")
+        show(fig, 330)
+    elif a.key == "shooting":
+        fg3, ft = _stat(a, "fg3"), _stat(a, "ft")
+        picture(G.makes_of_ten([("Threes, before halftime", fg3.h1, False), ("Threes, after", fg3.h2, _alarm(fg3)),
+                                ("Free throws, before", ft.h1, False), ("Free throws, after", ft.h2, _alarm(ft))]),
+                max_width="700px")
+    elif a.key == "fouls" and len(q):
+        fig = go.Figure(go.Bar(
+            x=[f"{x} quarter" for x in QTR], y=q["opp_fta"], marker_color=[H1C, H1C, INK_MARK, INK_MARK],
+            text=[f"{v:.1f}" for v in q["opp_fta"]], textposition="outside", cliponaxis=False,
+            hovertemplate="%{x}: opponents shoot %{y:.1f} free throws a game<extra></extra>"))
+        fig.update_yaxes(range=[0, float(q["opp_fta"].max()) * 1.3], title="Opponents' free throws a game")
+        show(fig, 320, showlegend=False)
+        st.caption("Gray = first half, dark = second half. Free throws rise for every team late in games, once "
+                   "the bonus starts; the target allows for that.")
+
+
 def worth_line(a: H.Area) -> str:
     if a.worth >= 0.05:
         return f"Hitting the target is worth about <b>{a.worth:.1f} points a game</b> after halftime."
@@ -170,18 +274,24 @@ def page_whatnow() -> None:
              + (f"; {sum(a.status == W.BEYOND for a in fix)} of them beyond the normal swing." if fix else ".")
              + " The target is the team's own first-half number, moved by however much the average team's moves "
              "after halftime."))
+    st.markdown("**Where the points are**")
+    worth_chart(areas)
+    st.caption("Each worth assumes that one number hits its target and nothing else changes. The areas overlap (a "
+               "turnover can become a fast-break layup), so the worths don't add up to the whole drop. Orange or "
+               "blue only when the gap is beyond the normal swing.")
+    q = H.quarters(data.game_halves, season_now)
     for i, a in enumerate(areas, 1):
-        st.markdown(f'<div class="fix-head" id="fix-{a.key}"><span class="fix-n">{i}</span><span class="fix-name">{a.name}</span>'
-                    f'{status_pill(a)}</div>', unsafe_allow_html=True)
-        left, right = st.columns([1.1, 1], gap="large", vertical_alignment="center")
-        left.markdown(f'<div class="takeaway">{a.need}</div><div class="fix-worth">{worth_line(a)}</div>',
-                      unsafe_allow_html=True)
-        right.markdown(target_panel([a.stat] + [s for s in a.support if s.key != a.stat.key]),
-                       unsafe_allow_html=True)
-    st.caption("Ring = target, pale band = its normal swing (two standard errors, from resampling the season's "
-               "games), dot = after halftime now. Orange or blue only when the dot is outside the band. Each worth "
-               "assumes that one number hits its target and nothing else changes; the areas overlap (a turnover can "
-               "become a fast-break layup), so the worths don't add up to the whole drop.")
+        st.markdown(f'<div class="fix-head" id="fix-{a.key}"><span class="fix-n">{i}</span>'
+                    f'<span class="fix-name">{a.name}</span>{status_pill(a)}</div>', unsafe_allow_html=True)
+        text_first = i % 2 == 1  # the picture swaps sides from one area to the next
+        cols = st.columns([1, 1.15] if text_first else [1.15, 1], gap="large", vertical_alignment="center")
+        words, pic = (cols[0], cols[1]) if text_first else (cols[1], cols[0])
+        words.markdown(f'<div class="takeaway">{a.need}</div><div class="fix-worth">{worth_line(a)}</div>'
+                       + target_panel([a.stat]), unsafe_allow_html=True)
+        with pic:
+            area_graphic(a, q)
+    st.caption("In each panel: ring = target, pale band = its normal swing (two standard errors, from resampling "
+               "the season's games), dot = after halftime now.")
 
     # ------------------------------------------------------------ who plays well after halftime
     well = H.playing_well(W.rotation(data.player_box, data.onoff, data.bio, season_now, settings.team_abbreviation)

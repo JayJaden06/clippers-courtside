@@ -522,3 +522,97 @@ def scoreboard(team: str, opp: str, team_q: list[int], opp_q: list[int], won: bo
                 f"{'Won' if won else 'Lost'}.")
 
 
+
+
+# ------------------------------------------------------------------ What now?: one picture per area of the game
+
+def paint_points(paint_before: float, paint_after: float, fast_before: float, fast_after: float,
+                 three_before: float, three_after: float, c: Ink = PAGE, alarm_paint: bool = False,
+                 alarm_fast: bool = False, alarm_three: bool = False) -> str:
+    """A half court with the opponents' scoring marked where it happens: paint points in the key, fast breaks
+    as an arrow up the floor, three-point shooting beyond the arc. Each number turns orange only when its rise
+    is beyond the normal swing (``alarm_*``)."""
+    col = lambda alarm: c.bad if alarm else c.ink  # noqa: E731
+    paint_fill = c.bad if alarm_paint else c.paint
+    g = [_half_court(c),
+         f'<rect x="-80" y="-52.5" width="160" height="190" fill="{paint_fill}" fill-opacity="'
+         f'{0.28 if alarm_paint else 0.9}" stroke="{c.courtline}" stroke-width="2.5"/>',
+         _text(0, 112, f"{paint_after:.1f}", 50, col(alarm_paint), 800),
+         f'<rect x="-115" y="150" width="230" height="62" rx="10" fill="{c.floor}" fill-opacity=".95"/>',
+         _text(0, 176, "paint points a game", 18, c.ink, 700),
+         _text(0, 200, f"before halftime {paint_before:.1f}", 18, c.muted),
+         # the fast break: an arrow from the far end of the floor up to the basket
+         f'<line x1="200" y1="405" x2="105" y2="150" stroke="{col(alarm_fast)}" stroke-width="5" '
+         'stroke-linecap="round" stroke-dasharray="2 12"/>',
+         f'<path d="M100 136 L115 149 L97 156 Z" fill="{col(alarm_fast)}"/>',
+         # each label sits on a floor-colored card, so the arrow and court lines pass behind it
+         f'<rect x="60" y="262" width="190" height="96" rx="10" fill="{c.floor}" fill-opacity=".95"/>',
+         _text(155, 298, f"{fast_after:.1f}", 34, col(alarm_fast), 800),
+         _text(155, 322, "fast-break points", 18, c.ink, 700),
+         _text(155, 344, f"before halftime {fast_before:.1f}", 18, c.muted),
+         f'<rect x="-245" y="262" width="190" height="96" rx="10" fill="{c.floor}" fill-opacity=".95"/>',
+         _text(-150, 298, f"{three_after:.0%}", 34, col(alarm_three), 800),
+         _text(-150, 322, "on threes", 18, c.ink, 700),
+         _text(-150, 344, f"before halftime {three_before:.0%}", 18, c.muted)]
+    body = [_text(320, 32, "WHERE OPPONENTS SCORE AFTER HALFTIME", 18, c.muted, 700, spacing=2),
+            f'<g transform="translate(320,{58 + 52.5})">{"".join(g)}</g>']
+    return _svg(640, 58 + 470 + 8, "".join(body),
+                f"Half court. After halftime opponents score {paint_after:.1f} paint points a game "
+                f"({paint_before:.1f} before), {fast_after:.1f} fast-break points ({fast_before:.1f} before), and "
+                f"make {three_after:.0%} of their threes ({three_before:.0%} before).")
+
+
+def points_per_ten(before: float, after: float, c: Ink = PAGE, alarm: bool = False) -> str:
+    """Every 10 turnovers, the points the other team scores off them: one block per point, before and after
+    halftime. The after row is orange only when the rise is beyond the normal swing."""
+    cell, gap, x0 = 24, 6, 190
+    body = [_text(380, 30, "EVERY 10 TURNOVERS GIVE THE OTHER TEAM", 18, c.muted, 700, spacing=2)]
+    for i, (label, v, color) in enumerate((("Before halftime", before, c.gray),
+                                           ("After halftime", after, c.bad if alarm else c.ink))):
+        y = 62 + i * 76
+        pts = max(0.0, min(10 * v, 18.0))
+        body.append(_text(0, y + 18, label, 19, c.ink, 700, anchor="start"))
+        for k in range(int(pts) + 1):
+            part = min(pts - k, 1.0)
+            if part <= 0.05:
+                break
+            x = x0 + k * (cell + gap)
+            body.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="5" fill="{c.empty}"/>')
+            body.append(f'<rect x="{x}" y="{y}" width="{cell * part:.1f}" height="{cell}" rx="5" fill="{color}"/>')
+        end = x0 + (int(pts) + (1 if pts % 1 > 0.05 else 0)) * (cell + gap) + 6
+        body.append(_text(end, y + 20, f"{10 * v:.0f} points", 22, color, 800, anchor="start"))
+    body.append(_text(380, 222, "one block = one point", 17, c.muted))
+    return _svg(760, 234, "".join(body),
+                f"Every 10 turnovers give the other team {10 * before:.0f} points before halftime and "
+                f"{10 * after:.0f} after.")
+
+
+def _ball(cx: float, cy: float, r: float, fill: str, c: Ink, part: float = 1.0, key: str = "") -> str:
+    """A basketball: filled up to ``part`` of its width (left to right), an outline for the rest."""
+    seams = (f'<path d="M{cx - r} {cy} H{cx + r} M{cx} {cy - r} V{cy + r} M{cx - r * .7} {cy - r * .7} '
+             f'Q{cx} {cy} {cx - r * .7} {cy + r * .7} M{cx + r * .7} {cy - r * .7} Q{cx} {cy} {cx + r * .7} '
+             f'{cy + r * .7}" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.5"/>')
+    out = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c.empty}"/>']
+    if part > 0.02:
+        cid = "b" + hashlib.md5(f"{key}{cx}{cy}{part}".encode()).hexdigest()[:8]
+        out.append(f'<clipPath id="{cid}"><rect x="{cx - r}" y="{cy - r}" width="{2 * r * min(part, 1):.1f}" '
+                   f'height="{2 * r}"/></clipPath><g clip-path="url(#{cid})"><circle cx="{cx}" cy="{cy}" r="{r}" '
+                   f'fill="{fill}"/>{seams}</g>')
+    return "".join(out)
+
+
+def makes_of_ten(rows: list[tuple[str, float, bool]], c: Ink = PAGE) -> str:
+    """Rows of ten basketballs, filled for the share made: ``rows`` are (label, share made, alarm). A row is
+    orange only with ``alarm`` (a drop beyond the normal swing); otherwise navy ink."""
+    body = [_text(380, 30, "OUT OF EVERY 10 SHOTS, HOW MANY GO IN", 18, c.muted, 700, spacing=2)]
+    for i, (label, p, alarm) in enumerate(rows):
+        y = 70 + i * 56 + (14 if i >= 2 else 0)  # a little air between the shot types
+        color = c.bad if alarm else (c.gray if i % 2 == 0 else c.ink)
+        body.append(_text(0, y + 7, label, 18, c.ink, 700, anchor="start"))
+        made = 10 * p
+        for k in range(10):
+            body.append(_ball(250 + k * 40, y, 16, color, c, max(0.0, min(made - k, 1.0)), f"{label}{k}"))
+        body.append(_text(660, y + 8, f"{made:.1f} of 10", 22, color, 800, anchor="start"))
+    h = 70 + len(rows) * 56 + 10
+    return _svg(780, h, "".join(body),
+                "Shots made out of every 10: " + "; ".join(f"{label} {10 * p:.1f}" for label, p, _ in rows) + ".")

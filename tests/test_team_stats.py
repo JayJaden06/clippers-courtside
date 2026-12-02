@@ -107,3 +107,18 @@ def test_neither_page_singles_out_a_player():
         text = " ".join(m.value for m in at.markdown) + " ".join(s.value for s in at.subheader)
         assert f"Is it {last}" not in text and f"{last}'s turnovers" not in text, name
         assert "his turnovers" not in text.lower(), name
+
+
+def test_what_now_draws_a_different_picture_for_each_area():
+    from courtside.viz import graphics as G
+    court = G.paint_points(23.9, 28.5, 6.3, 8.8, 0.35, 0.37, alarm_paint=True)
+    calm = G.paint_points(23.9, 28.5, 6.3, 8.8, 0.35, 0.37)
+    assert "28.5" in court
+    assert court.count(G.PAGE.bad) > calm.count(G.PAGE.bad)  # orange only beyond the swing (the hoop is always)
+    blocks = G.points_per_ten(1.06, 1.49, alarm=True)
+    assert "11 points" in blocks and "15 points" in blocks
+    balls = G.makes_of_ten([("Threes, before halftime", 0.39, False), ("Threes, after", 0.34, False)])
+    assert "3.9 of 10" in balls and "3.4 of 10" in balls
+    src = (ROOT / "src" / "courtside" / "web" / "views" / "what_now.py").read_text(encoding="utf-8")
+    for kind in ("G.paint_points", "G.points_per_ten", "go.Indicator", "G.makes_of_ten", "add_vrect", "worth_chart"):
+        assert kind in src, kind
