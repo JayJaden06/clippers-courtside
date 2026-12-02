@@ -24,6 +24,5 @@ def test_outline_chips_read_on_the_dark_card():
 
 
 def test_no_skipped_heading_and_drawings_keep_their_size():
-    assert "<h4>Who forces them</h4>" not in SRC and "<h3>Who forces them</h3>" in SRC
     assert ".gfx svg {min-width: 600px}" in CSS
     assert re.search(r"\.v-title \{[^}]*line-height: 1\.35", CSS)

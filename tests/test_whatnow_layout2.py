@@ -1,4 +1,4 @@
-"""What now? layout: no side-bar panel, balanced wraps, a flat chemistry stat, swing whiskers on the minutes bars."""
+"""What now? layout: no side-bar panel, balanced wraps."""
 
 from __future__ import annotations
 
@@ -15,8 +15,3 @@ def test_how_sure_panel_has_no_side_bar_and_text_wraps_balanced():
     assert "border-left" not in rule and "border:" in rule
     assert re.search(r"text-wrap: pretty", CSS)
 
-
-def test_chemistry_stat_is_flat_and_minutes_bars_show_their_swing():
-    chem = SRC.split("How much of the team is new", 1)[1].split("with right:", 1)[0]
-    assert "answer_cards" not in chem and "flat-stat" in chem
-    assert "error_x=dict(" in SRC

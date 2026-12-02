@@ -81,26 +81,25 @@ def test_answer_page_runs_and_what_if_toggles_work():
     at = _app("answer")
     # which parts get a switch follows the data (only what costs more than last season), so use whatever is there
     keys = [t.key for t in at.toggle if t.key and t.key.startswith("fix_")]
-    assert "fix_garland" in keys
+    assert "fix_garland" not in keys  # team numbers only: no switch for one player
     for key in keys:
         if not at.toggle(key=key).disabled:
             at.toggle(key=key).set_value(True).run()
             assert not at.exception, (key, at.exception[0].value)
     assert any(m.label == "Second halves, per game" for m in at.metric)
-    assert "Is it The Wall?" in [s.value for s in at.subheader]
+    subs = [s.value for s in at.subheader]
+    assert "Is it The Wall?" in subs
+    assert "Turnovers: what's causing them" in subs and "Rebounding at both ends" in subs
 
 
 def test_what_now_page_runs():
     at = _app("whatnow")
-    # four main sections, then the rest in one "More evidence" dropdown
+    # team numbers first: the fix list, then who plays well, then what to watch
     assert [h.value for h in at.header] == [
-        "Who plays after halftime, and how it goes", "Should Garland handle the ball less?",
-        "Defense, rebounding and size", "Will the returning players help?", "The starting five after halftime",
-        "More evidence", "Chemistry: which duos work?", "Who stopped shooting after halftime?",
-        "What to watch next"]
+        "The fix list, biggest first", "Who plays well after halftime", "What to watch next"]
     page_html = " ".join(m.value for m in at.markdown)
-    assert page_html.count('class="vcard"') >= 5  # the answer cards
-    assert "Is he being double-teamed into them?" in page_html
+    assert page_html.count('class="fix-head"') == 6  # one per area of the game
+    assert "double-teamed" not in page_html and "handle the ball" not in page_html
 
 
 @pytest.mark.parametrize("page, key", [("replay", "game_season"), ("players", "player_season"),

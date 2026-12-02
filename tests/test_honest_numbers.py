@@ -20,7 +20,7 @@ def test_the_answer_page_says_how_sure_it_is():
     at.run()
     assert not at.exception
     text = " ".join(m.value for m in at.markdown)
-    assert "at most about" in text  # Garland's share is the generous upper bound, and says so
+    assert "at most about" not in text  # no one player's share of the drop: the page sticks to team numbers
     assert "−0.0" not in text and "-0.0" not in text
     games = pd.read_parquet(PROCESSED / "games.parquet")
     played = int((games["season"] == games["season"].max()).sum())
