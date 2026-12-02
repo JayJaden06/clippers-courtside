@@ -49,13 +49,13 @@ Probably: net rating goes from -1.1 in first halves to -12.8 in second halves, a
 | half | clippers_efg | league_avg_efg | clippers_minus_league | clippers_prior_season_efg |
 |---|---|---|---|---|
 | H1 | 0.537 | 0.539 | -0.001 | 0.549 |
-| H2 | 0.533 | 0.535 | -0.001 | 0.569 |
+| H2 | 0.533 | 0.534 | -0.001 | 0.569 |
 
 ## H2. Turnovers drive it
 
 **Answer: Contributes (15% of the swing); costlier, not more frequent.**
 
-The turnover factor contributes to the collapse, but not in the way it looks. The Clippers turn it over about as often after halftime (162 vs 151 turnovers including team turnovers; TOV% 27th and 23rd of 30 in the two halves, so the rate is a whole-game problem, 12th on the change). What changes is the cost: opponents score 172 points off them in first halves and 225 in second halves (1.06 vs 1.49 per turnover), with live-ball share 51% -> 56% and opponent fast-break points 119 -> 168. In the exact decomposition, lost shots from turnovers account for -16.2 of the -105-point swing (15%); the extra transition scoring shows up inside opponent shooting, which overall got *worse* after halftime. Across games, second-half points off turnovers and second-half margin correlate at r = -0.28, and the change in turnovers vs the change in margin at r = -0.56 (n = 19). Sample: 19 games (38 halves), so treat every number here as a lead, not a settled rate.
+The turnover factor contributes to the collapse, but not in the way it looks. The Clippers turn it over about as often after halftime (162 vs 151 turnovers including team turnovers; TOV% 27th and 22nd of 30 in the two halves, so the rate is a whole-game problem, 13th on the change). What changes is the cost: opponents score 172 points off them in first halves and 225 in second halves (1.06 vs 1.49 per turnover), with live-ball share 51% -> 56% and opponent fast-break points 119 -> 168. In the exact decomposition, lost shots from turnovers account for -16.2 of the -105-point swing (15%); the extra transition scoring shows up inside opponent shooting, which overall got *worse* after halftime. Across games, second-half points off turnovers and second-half margin correlate at r = -0.28, and the change in turnovers vs the change in margin at r = -0.56 (n = 19). Sample: 19 games (38 halves), so treat every number here as a lead, not a settled rate.
 
 ![half_team_stats.png](figures/half_team_stats.png)
 
@@ -68,7 +68,7 @@ The turnover factor contributes to the collapse, but not in the way it looks. Th
 | Opponent points off turnovers (official) | 172 | 225 |
 | Opponent points per turnover | 1.062 | 1.490 |
 | Opponent fast-break points | 119 | 168 |
-| TOV% (league rank) | 17.0 (27) | 16.2 (23) |
+| TOV% (league rank) | 17.0 (27) | 16.2 (22) |
 
 <sub>`h2_by_lead_class.csv`</sub>
 
@@ -150,7 +150,7 @@ Fouling is a minor part of the collapse on the scoreboard, and it is a chronic h
 
 **Answer: Mostly yes, but it is the Clippers' shooting, not the opponents'.**
 
-Mostly yes, but it is the Clippers' shooting, not the opponents'. Clippers eFG% falls from 0.537 to 0.533 (-0.004; 90% interval -0.051 to +0.039), the 18th-largest drop in the league, and 3P% from 0.389 to 0.345. Opponents shoot better after halftime (0.531 -> 0.588; interval +0.006 to +0.106), so the answer to 'do opponents just shoot better after halftime?' is yes. In the decomposition, Clippers shooting accounts for -6.3 of the -105-point swing; the other factors roughly cancel (opponent shooting -94.7, turnovers -16.2, rebounding +12.0, free throws -0.8, unattributed -3.5). Offensive rebounds allowed rise (0.276 -> 0.306, change ranked 21st), worth +12.0 points net; pace barely moves (100.4 -> 97.8). Last season the same shooting factor was +1.6 points per game; this season it is -0.3. Sample: 19 games (38 halves), so treat every number here as a lead, not a settled rate.
+Mostly yes, but it is the Clippers' shooting, not the opponents'. Clippers eFG% falls from 0.537 to 0.533 (-0.004; 90% interval -0.051 to +0.039), the 19th-largest drop in the league, and 3P% from 0.389 to 0.345. Opponents shoot better after halftime (0.531 -> 0.588; interval +0.006 to +0.106), so the answer to 'do opponents just shoot better after halftime?' is yes. In the decomposition, Clippers shooting accounts for -6.3 of the -105-point swing; the other factors roughly cancel (opponent shooting -94.7, turnovers -16.2, rebounding +12.0, free throws -0.8, unattributed -3.5). Offensive rebounds allowed rise (0.276 -> 0.306, change ranked 22nd), worth +12.0 points net; pace barely moves (100.4 -> 97.8). Last season the same shooting factor was +1.6 points per game; this season it is -0.3. Sample: 19 games (38 halves), so treat every number here as a lead, not a settled rate.
 
 ![half_team_stats.png](figures/half_team_stats.png)
 

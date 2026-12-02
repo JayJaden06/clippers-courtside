@@ -583,7 +583,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2025-26,1642389,Zyon Pullin,MIN,25.0,76,206.0,Undrafted,False
 2026-27,1643407,AJ Dybantsa,WAS,19.0,81,210.0,2026,True
 2026-27,1631260,AJ Green,MIL,27.0,76,190.0,Undrafted,False
-2026-27,1642358,AJ Johnson,NOP,21.0,78,175.0,2024,False
+2026-27,1642358,AJ Johnson,NOP,22.0,78,175.0,2024,False
 2026-27,203932,Aaron Gordon,DEN,31.0,80,235.0,2014,False
 2026-27,1630174,Aaron Nesmith,IND,27.0,77,215.0,2020,False
 2026-27,1630598,Aaron Wiggins,ATL,27.0,77,190.0,2021,False
@@ -735,7 +735,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1627832,Fred VanVleet,HOU,32.0,72,213.0,Undrafted,False
 2026-27,1641713,GG Jackson,MEM,21.0,81,210.0,2023,False
 2026-27,1629216,Gabe Vincent,SAC,30.0,74,200.0,Undrafted,False
-2026-27,1627780,Gary Payton II,GSW,33.0,74,192.0,Undrafted,False
+2026-27,1627780,Gary Payton II,GSW,34.0,74,192.0,Undrafted,False
 2026-27,1629018,Gary Trent Jr.,MIL,27.0,76,204.0,2018,False
 2026-27,1627777,Georges Niang,GSW,33.0,79,245.0,2016,False
 2026-27,203507,Giannis Antetokounmpo,MIA,31.0,83,250.0,2013,False
@@ -808,7 +808,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1642377,Jaylen Wells,MEM,23.0,79,,2024,False
 2026-27,1643637,Jaylin Sellers,CHI,23.0,76,205.0,Undrafted,False
 2026-27,1631119,Jaylin Williams,OKC,24.0,81,240.0,2022,False
-2026-27,1642281,Jaylon Tyson,CLE,23.0,78,224.0,2024,False
+2026-27,1642281,Jaylon Tyson,CLE,24.0,78,224.0,2024,False
 2026-27,1643257,Jayson Kent,POR,24.0,80,215.0,Undrafted,False
 2026-27,1628369,Jayson Tatum,BOS,28.0,80,229.0,2017,False
 2026-27,203924,Jerami Grant,MEM,32.0,79,213.0,2014,False
@@ -857,7 +857,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1642276,Kel'el Ware,MIL,22.0,84,230.0,2024,False
 2026-27,1629640,Keldon Johnson,SAS,27.0,77,220.0,2019,False
 2026-27,1626162,Kelly Oubre Jr.,IND,30.0,79,210.0,2015,False
-2026-27,1629026,Kenrich Williams,OKC,31.0,79,210.0,Undrafted,False
+2026-27,1629026,Kenrich Williams,OKC,32.0,79,210.0,Undrafted,False
 2026-27,203484,Kentavious Caldwell-Pope,PHI,33.0,77,204.0,2013,False
 2026-27,1631165,Keon Ellis,BKN,26.0,76,180.0,Undrafted,False
 2026-27,1642352,Keshad Johnson,MIA,25.0,78,230.0,Undrafted,False
