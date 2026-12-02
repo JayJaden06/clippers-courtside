@@ -404,3 +404,10 @@ h1, .hero {font-weight: 800 !important}
 .takeaway, [data-testid="stExpanderDetails"] [data-testid="stMarkdownContainer"] p {max-width: 62ch}
 /* section badges: a hairline edge so the gray ones ("Too early", "Close call") read as verdicts, not captions */
 [data-testid="stMarkdownBadge"], .stMarkdownBadge {box-shadow: inset 0 0 0 1px rgba(104, 98, 85, .35)}
+
+/* What now?'s fix list: a numbered heading per area of the game, its status pill alongside */
+.fix-head {display: flex; align-items: center; gap: .6rem; margin: 1.6rem 0 .5rem 0; scroll-margin-top: 7rem}
+.fix-head .fix-name {font-family: 'Barlow Condensed', sans-serif; font-size: 1.45rem; font-weight: 800; color: #13213f}
+.fix-head .fix-n {display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+                  background: #1d428a; color: #ffffff; font-weight: 700; font-size: .95rem}
+.fix-worth {font-size: .95rem; color: #3d4352; margin-top: .5rem}
