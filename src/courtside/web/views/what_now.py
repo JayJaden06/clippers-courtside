@@ -103,6 +103,7 @@ def target_panel(stats: list[H.Stat]) -> str:
 
 
 QTR = ["1st", "2nd", "3rd", "4th"]
+THIN_MINUTES = 10  # second-half minutes a game: below this an on/off number is a lean at most
 
 
 def _alarm(s: H.Stat) -> bool:
@@ -119,7 +120,8 @@ def worth_chart(areas: list[H.Area]) -> None:
     fig.add_trace(go.Scatter(
         x=ws, y=ys, mode="markers+text",
         marker=dict(size=20, color=color, line=dict(color="#ffffff", width=2)),
-        text=["on target" if abs(w) < 0.05 else f"{signed(w)} a game" for w in ws],
+        text=["on target" if abs(w) < 0.05 else f"already {-w:.1f} better" if w < 0 else f"{signed(w)} a game"
+              for w in ws],
         textposition=["middle left" if w < -0.05 else "middle right" for w in ws],
         textfont=dict(size=14, color=INK_MARK), cliponaxis=False, customdata=[a.status for a in areas],
         hovertemplate="%{y}: %{x:+.1f} points a game if it hit its target (%{customdata})<extra></extra>"))
@@ -149,7 +151,7 @@ def _bullets(stats: list[tuple[H.Stat, str]]) -> None:
         fig.add_trace(go.Indicator(
             mode="number+gauge", value=s.h2 * k, title=dict(text=title, font=dict(size=14)),
             number=dict(suffix="%" if k == 100 else "", valueformat=".0f" if k == 100 else ".1f",
-                        font=dict(size=30, color=ink)),
+                        font=dict(size=34, color=ink, family="Barlow Condensed, sans-serif", weight=800)),
             domain=dict(x=[0.32, 0.9], y=[top - 1 / n + 0.12, top - 0.12]),
             gauge=dict(shape="bullet", axis=dict(range=[lo - pad, hi + pad], tickfont=dict(size=12)),
                        bar=dict(color=ink, thickness=0.4), bgcolor="rgba(0,0,0,0)", borderwidth=0,
@@ -316,9 +318,12 @@ def page_whatnow() -> None:
     # ------------------------------------------------------------ who plays well after halftime
     well = H.playing_well(W.rotation(data.player_box, data.onoff, data.bio, season_now, settings.team_abbreviation)
                           if len(data.onoff) else None)
+    thin = int((well["h2_mpg"].round() < THIN_MINUTES).sum()) if len(well) else 0  # as the cards show it
     section("Who plays well after halftime", "well",
             ("The team does best after halftime with these players on the floor (points per 100 trips with him on, "
-             "minus with him off). More of their minutes in second halves is the simplest lever."
+             "minus with him off). Worth watching whether their second-half minutes grow"
+             + (f"; {thin} of them play under {THIN_MINUTES} minutes a game after halftime, so this is a lean, "
+                "not a plan." if thin else ".")
              if len(well) else "No player's second-half minutes stand out yet."))
     if len(well):
         roster = (data.roster.set_index("player_name") if len(data.roster)
@@ -334,7 +339,7 @@ def page_whatnow() -> None:
                 f'<span class="pc-pos">{info["position"] if info is not None else ""}</span>'
                 f'<img src="{face(r.player_name) or ""}" alt="" loading="lazy"></div><div class="pc-body">'
                 f'<div class="pc-name">{r.player_name}</div><div class="pc-status"><b>{signed(r.h2_on_off, 0)}</b> '
-                f'per 100 with him on · {r.h2_mpg:.0f} second-half min a game</div>'
+                f'per 100 with him on<br>{r.h2_mpg:.0f} min a game after halftime</div>'
                 f'<div class="chips">{chip}</div></div></div>')
         st.markdown(f'<div class="rcards" style="--cols:{min(len(cards), 5)}">{"".join(cards)}</div>',
                     unsafe_allow_html=True)

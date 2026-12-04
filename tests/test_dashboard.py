@@ -107,6 +107,8 @@ def test_what_now_page_runs():
     assert page_html.count('<h3 class="fix-name">') == page_html.count('class="fix-head"')
     assert "<h4>Before" not in page_html and page_html.count('<div class="cmp-title">') >= 1
     assert "double-teamed" not in page_html and "handle the ball" not in page_html
+    # who plays well is a lean to watch, not a prescription
+    assert "simplest lever" not in page_html
 
 
 @pytest.mark.parametrize("page, key", [("replay", "game_season"), ("players", "player_season"),
