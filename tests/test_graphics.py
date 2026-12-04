@@ -27,6 +27,9 @@ def test_court_halves_shows_both_margins_and_tints_by_sign():
 def test_wall_court_percentages():
     texts = _texts(G.wall_court(0.764, 0.812))
     assert "76%" in texts and "81%" in texts and "THE WALL" in texts
+    # the percentages carry no orange or blue: a theory that's a "No" shouldn't look like an alarm
+    nums = re.findall(r'<text[^>]*fill="([^"]+)"[^>]*>(\d+%)</text>', G.wall_court(0.764, 0.812))
+    assert nums and all(fill == G.PAGE.ink for fill, _ in nums)
 
 
 def test_people_are_drawn_to_scale():

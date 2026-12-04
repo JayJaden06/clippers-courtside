@@ -116,8 +116,9 @@ def wall_court(ft_before: float, ft_after: float, c: Ink = PAGE) -> str:
             _text(105, 396, "51 rows of fans", 22, c.muted),
             f'<g transform="translate(200,60)">{_court(c, left_paint=c.paint)}</g>',
             f'<circle cx="350" cy="210" r="8" fill="{c.focus}"/>']
-    for x, label, v, color in ((470, "BEFORE HALFTIME", ft_before, c.good),
-                               (770, "AFTER HALFTIME", ft_after, c.focus)):
+    # both numbers in ink: the free throws are the question here, not a verdict (orange stays "worse")
+    for x, label, v, color in ((470, "BEFORE HALFTIME", ft_before, c.ink),
+                               (770, "AFTER HALFTIME", ft_after, c.ink)):
         body += [_text(x, 118, label, 18, c.muted, 700, spacing=2),
                  _text(x, 186, f"{v:.0%}", 64, color, 800),
                  _text(x, 220, "free throws made", 19, c.muted)]

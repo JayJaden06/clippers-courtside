@@ -424,7 +424,8 @@ def page_answer() -> None:
     section(f"{next(num)}. The popular theories, checked", "theories")
     cards = [c for c in S.answer_cards(data.analysis) if c.id != "H3"]  # team theories only
     d_card = S.defense_card(reasons)
-    answer_cards(([d_card] if d_card else []) + S.theory_cards(cards), link=False, big_size="1.3rem", cols=3)
+    theories = ([d_card] if d_card else []) + S.theory_cards(cards)
+    answer_cards(theories, link=False, big_size="1.3rem", cols=len(theories))  # one row: no empty slot
     with st.expander("The full answer to each theory"):
         for card in cards:
             st.markdown(f"**{card.question}** {card.answer}. {card.text}")
@@ -518,17 +519,25 @@ def page_answer() -> None:
         heading(f"{next(num)}. What if they fixed it?", "whatif")
         st.write("Switch a problem back to last season's level and see what their second halves would look like.")
         fixable = [r for r in hurts if r.prev_per_game - r.per_game >= 0.1]
+        best = max(fixable, key=lambda r: r.prev_per_game - r.per_game, default=None)
         left, right = st.columns([1, 1.2], gap="large")
         with left:
+            # the biggest fix starts switched on, so the chart opens on a difference rather than two equal bars
             fixed = {r.factor for r in fixable
                      if st.toggle(f"{r.name.split(',')[0]} back to last season: {signed(r.prev_per_game)} instead of "
-                                  f"{signed(r.per_game)} a game", key=f"fix_{r.factor}", help=r.name)}
+                                  f"{signed(r.per_game)} a game", key=f"fix_{r.factor}", help=r.name,
+                                  value=r is best)}
+            if best is not None:
+                st.caption(f"{best.name.split(',')[0]} starts switched on: it's the biggest fix. Flip any switch.")
+            else:
+                st.markdown('<div class="takeaway">Nothing to switch: every part that costs points costs about what '
+                            "it did last season, or less.</div>", unsafe_allow_html=True)
             # why a part that costs points has no switch: putting it back to last season changes nothing.
             # Names like "Turnovers, Clippers vs opponents" are cut to "turnovers" so the list reads cleanly.
             short = lambda r: r.name.split(",")[0] if r.name.startswith("Clippers") else (  # noqa: E731
                 r.name.split(",")[0][0].lower() + r.name.split(",")[0][1:])
             listed = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]  # noqa: E731
-            no_switch = [r for r in hurts if r not in fixable]
+            no_switch = [r for r in hurts if r not in fixable and abs(r.per_game) >= NOISE]
             cheaper = [short(r) for r in no_switch if r.per_game - r.prev_per_game >= 0.1]
             same = [short(r) for r in no_switch if r.per_game - r.prev_per_game < 0.1]
             if same:
@@ -538,20 +547,21 @@ def page_answer() -> None:
                 st.caption(f"No switch for {listed(cheaper)}: {'it costs' if len(cheaper) == 1 else 'they cost'} less "
                            "than last season, so going back would make things worse.")
         new_h2 = S.what_if(hl["h2_per_game"], reasons, fixed)
-        with right:
-            st.metric("Second halves, per game", signed(new_h2), border=True,
-                      delta=f"{new_h2 - hl['h2_per_game']:+.1f} vs today" if new_h2 != hl["h2_per_game"] else None)
-            fig = go.Figure(go.Bar(
-                y=["Today", "With your fixes", "1st halves (for reference)"],
-                x=[hl["h2_per_game"], new_h2, hl["h1_per_game"]], orientation="h",
-                marker_color=[BAD if hl["h2_per_game"] < 0 else GOOD, BAD if new_h2 < 0 else GOOD, GRAY],
-                text=[signed(v) for v in (hl["h2_per_game"], new_h2, hl["h1_per_game"])], textposition="outside",
-                hovertemplate="%{y}: %{x:+.1f} per game<extra></extra>"))
-            fig.add_vline(x=0, line=dict(color=GRAY, width=1))
-            lim = max(abs(hl["h2_per_game"]), abs(new_h2), abs(hl["h1_per_game"]), 2) * 1.35
-            fig.update_xaxes(range=[-lim, lim], title="Score margin per game")
-            fig.update_yaxes(autorange="reversed")
-            show(fig, 220, showlegend=False)
+        if fixable:
+            with right:
+                st.metric("Second halves, per game", signed(new_h2), border=True,
+                          delta=f"{new_h2 - hl['h2_per_game']:+.1f} vs today" if new_h2 != hl["h2_per_game"] else None)
+                fig = go.Figure(go.Bar(
+                    y=["Today", "With your fixes", "1st halves (for reference)"],
+                    x=[hl["h2_per_game"], new_h2, hl["h1_per_game"]], orientation="h",
+                    marker_color=[BAD if hl["h2_per_game"] < 0 else GOOD, BAD if new_h2 < 0 else GOOD, GRAY],
+                    text=[signed(v) for v in (hl["h2_per_game"], new_h2, hl["h1_per_game"])], textposition="outside",
+                    hovertemplate="%{y}: %{x:+.1f} per game<extra></extra>"))
+                fig.add_vline(x=0, line=dict(color=GRAY, width=1))
+                lim = max(abs(hl["h2_per_game"]), abs(new_h2), abs(hl["h1_per_game"]), 2) * 1.35
+                fig.update_xaxes(range=[-lim, lim], title="Score margin per game")
+                fig.update_yaxes(autorange="reversed")
+                show(fig, 220, showlegend=False)
         st.caption("Bookkeeping, not a prediction: real games don't change one thing at a time.")
 
     # ---------------------------------------------------------- 6. every stat
@@ -567,14 +577,12 @@ def page_answer() -> None:
                "findings.md), rewritten after every game.")
     if hl and reasons:  # the ways on, once the argument has been made
         st.markdown('<div class="takeaway"><b>Where to go from here</b></div>', unsafe_allow_html=True)
-        b1, b2, b3 = st.columns(3)
+        b1, b3 = st.columns(2)
         worst = S.worst_collapse(data.game_leads, season_now)
         if worst is not None and b1.button(f"Watch the worst collapse ({worst['label']})", icon=":material/play_arrow:",
                                             type="primary", width="stretch"):
             st.session_state["jump_game"] = worst["game_id"]
             st.switch_page(PAGE_REPLAY)
-        if b2.button("What needs to happen now →", icon=":material/checklist:", width="stretch"):
-            st.switch_page(PAGE_WHATNOW)
         if b3.button("Compare with all 30 teams →", icon=":material/leaderboard:", width="stretch"):
             st.switch_page(PAGE_LEAGUE)
     fill_toc(nav_)
