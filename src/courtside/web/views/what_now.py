@@ -152,7 +152,7 @@ def _bullets(stats: list[tuple[H.Stat, str]]) -> None:
             mode="number+gauge", value=s.h2 * k, title=dict(text=title, font=dict(size=14)),
             number=dict(suffix="%" if k == 100 else "", valueformat=".0f" if k == 100 else ".1f",
                         font=dict(size=34, color=ink, family="Barlow Condensed, sans-serif", weight=800)),
-            domain=dict(x=[0.32, 0.9], y=[top - 1 / n + 0.12, top - 0.12]),
+            domain=dict(x=[0.4, 0.88], y=[top - 1 / n + 0.12, top - 0.12]),
             gauge=dict(shape="bullet", axis=dict(range=[lo - pad, hi + pad], tickfont=dict(size=12)),
                        bar=dict(color=ink, thickness=0.4), bgcolor="rgba(0,0,0,0)", borderwidth=0,
                        steps=[dict(range=[(s.target - s.swing) * k, (s.target + s.swing) * k], color="#e3e0d8")],
@@ -297,12 +297,13 @@ def page_whatnow() -> None:
         st.markdown(f'<div class="fix-head" id="fix-{a.key}"><span class="fix-n">{i}</span>'
                     f'<h3 class="fix-name">{a.name}</h3>{status_pill(a)}</div>', unsafe_allow_html=True)
         text_first = i % 2 == 1  # the picture swaps sides from one area to the next
-        cols = st.columns([1, 1.15] if text_first else [1.15, 1], gap="large", vertical_alignment="top")
-        words, pic = (cols[0], cols[1]) if text_first else (cols[1], cols[0])
-        words.markdown(f'<div class="takeaway">{a.need}</div><div class="fix-worth">{worth_line(a)}</div>'
-                       + target_panel([a.stat]), unsafe_allow_html=True)
-        with pic:
-            area_graphic(a, q)
+        with st.container(key=f"fixblock_{a.key}"):
+            cols = st.columns([1, 1.15] if text_first else [1.15, 1], gap="large", vertical_alignment="top")
+            words, pic = (cols[0], cols[1]) if text_first else (cols[1], cols[0])
+            words.markdown(f'<div class="takeaway">{a.need}</div><div class="fix-worth">{worth_line(a)}</div>'
+                           + target_panel([a.stat]), unsafe_allow_html=True)
+            with pic:
+                area_graphic(a, q)
     hold = [a for a in areas if not a.fixable]
     if hold:  # at or better than target: one short card each, no fix to draw
         st.markdown('<h3 class="hold-head">Holding up after halftime</h3>', unsafe_allow_html=True)

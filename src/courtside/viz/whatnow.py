@@ -954,7 +954,7 @@ def closing_line(cs: list[Call]) -> str:
     k = sum(c.status == BEYOND for c in cs)
     collapse = next((c for c in cs if c.watch.startswith("The second-half change")), None)
     tail = ("" if collapse is None else " The second-half change itself " +
-            ("is beyond the swing too." if collapse.status == BEYOND else "is not, yet."))
+            ("is one of them." if collapse.status == BEYOND else "is not, yet."))
     return f"Of {n} calls, {k} {'is' if k == 1 else 'are'} beyond the normal swing today.{tail}"
 
 

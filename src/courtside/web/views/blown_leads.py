@@ -96,7 +96,8 @@ def _shot_section(tbl: pd.DataFrame, side: str, cost: float | None = None) -> No
     n_g = max(tbl["game_id"].nunique(), 1)
     # for opponents, a higher make rate is worse for the Clippers
     calls = H.zone_calls(tbl, season, higher_better=side != "opp")
-    map_col, zone_col = st.columns([2.35, 1], gap="medium", vertical_alignment="center")
+    map_col, zone_col = st.container(key=f"stack_shots_{side}").columns([2.35, 1], gap="medium",
+                                                                       vertical_alignment="center")
     with map_col:
         picture(G.shot_map(pts("H1"), pts("H2"), zones, higher_is_better=side != "opp", calls=calls))
     zone_col.markdown(compare_panel("Zone by zone", [
@@ -238,7 +239,7 @@ def _boards_section(gh: pd.DataFrame, season: str, prev: str) -> None:
                 f'{H.fmt("oreb", o.h2)}</b> of their own misses; on defense <b>{H.fmt("dreb", d.h1)} → '
                 f'{H.fmt("dreb", d.h2)}</b> of the other team\'s. Second-chance points: {o2.h1:.1f} → {o2.h2:.1f} a '
                 f"game for, {d2.h1:.1f} → {d2.h2:.1f} against.</div>", unsafe_allow_html=True)
-    left, right = st.columns([1.25, 1], gap="large", vertical_alignment="center")
+    left, right = st.container(key="stack_boards").columns([1.25, 1], gap="large", vertical_alignment="center")
     with left:
         st.markdown("**Of every 100 shots the other team misses, how many the Clippers grab**")
         picture(G.missed_shots(d.h1, d.h2, d.prev_h2 if d.prev_h2 == d.prev_h2 else d.h1, alarm=d.better is False))
@@ -549,7 +550,7 @@ def page_answer() -> None:
         new_h2 = S.what_if(hl["h2_per_game"], reasons, fixed)
         if fixable:
             with right:
-                st.metric("Second halves, per game", signed(new_h2), border=True,
+                st.metric("Second halves, per game", signed(new_h2), border=True, delta_color="off",
                           delta=f"{new_h2 - hl['h2_per_game']:+.1f} vs today" if new_h2 != hl["h2_per_game"] else None)
                 fig = go.Figure(go.Bar(
                     y=["Today", "With your fixes", "1st halves (for reference)"],
