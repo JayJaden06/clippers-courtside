@@ -82,6 +82,9 @@ def test_answer_page_runs_and_what_if_toggles_work():
     # which parts get a switch follows the data (only what costs more than last season), so use whatever is there
     keys = [t.key for t in at.toggle if t.key and t.key.startswith("fix_")]
     assert "fix_garland" not in keys  # team numbers only: no switch for one player
+    # the biggest fix starts on, so What if? never opens on two equal bars; What now? is the next step, not a button
+    assert sum(at.toggle(key=k).value for k in keys) == (1 if keys else 0)
+    assert not any("What needs to happen now" in b.label for b in at.button)
     for key in keys:
         if not at.toggle(key=key).disabled:
             at.toggle(key=key).set_value(True).run()
