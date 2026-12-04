@@ -12,14 +12,14 @@
     {
       "id": "H1",
       "title": "The second-half collapse is real",
-      "verdict": "Yes: net rating goes from +1.9 in first halves to -14.3 in second halves, a change of -16.0 per 100 possessions. That ranks 29th of 30 (league average change -0.1, so most teams barely move), and second halves were worse in 13 of 21 games. Some of it is regression: first-half eFG% was 0.544 (13th in the league, +0.005 vs the league's first-half average). But the second half (0.529, 18th) is -0.005 below the league's second-half average, so the drop overshoots a return to normal. Opponents were cold early (0.525 vs 0.539), so part of the second-half defense numbers is opponents returning to normal. Sample: 21 games (42 halves), so treat every number here as a lead, not a settled rate. The 90% bootstrap interval for the net-rating change (resampling games) is -28.9 to -4.1, which excludes zero.",
+      "verdict": "Yes: net rating goes from +1.9 in first halves to -14.3 in second halves, a change of -16.0 per 100 possessions. That ranks 29th of 30 (league average change -0.1, so most teams barely move), and second halves were worse in 13 of 21 games. Some of it is regression: first-half eFG% was 0.544 (13th in the league, +0.006 vs the league's first-half average). But the second half (0.529, 19th) is -0.005 below the league's second-half average, so the drop overshoots a return to normal. Opponents were cold early (0.525 vs 0.538), so part of the second-half defense numbers is opponents returning to normal. Sample: 21 games (42 halves), so treat every number here as a lead, not a settled rate. The 90% bootstrap interval for the net-rating change (resampling games) is -28.9 to -4.1, which excludes zero.",
       "chart": "league_rank_dots.png",
       "key": {
         "net_h1": 1.8778,
         "net_h2": -14.2886,
         "net_change": -16.0054,
         "net_change_rank": 29,
-        "league_mean_change": -0.0728,
+        "league_mean_change": -0.0688,
         "boot_lo": -28.9273,
         "boot_hi": -4.0736,
         "games_worse": 13,
@@ -80,7 +80,7 @@
     {
       "id": "H4",
       "title": "Fouls and free throws drive it",
-      "verdict": "Fouling is a minor part of the collapse on the scoreboard, and it is a chronic habit rather than a new one. Team fouls go from 173 to 214 and opponent free-throw rate from 0.233 to 0.297 (change ranked 16th of 30; last season 28th). But 21 of the second-half fouls were late fouls by a team already behind (37 opponent FTA) - a consequence of losing, not a cause. Without those and without the TOR game, the rise is +0.008, close to last season's +0.068 (same adjustments). The Clippers also get to the line more after halftime (171 -> 213 made), so in the decomposition free throws net -6.6 points of the -165 (4%), -0.3 per game vs -0.8 per game last season. Sample: 21 games (42 halves), so treat every number here as a lead, not a settled rate.",
+      "verdict": "Fouling is a minor part of the collapse on the scoreboard, and it is a chronic habit rather than a new one. Team fouls go from 173 to 214 and opponent free-throw rate from 0.233 to 0.297 (change ranked 15th of 30; last season 28th). But 21 of the second-half fouls were late fouls by a team already behind (37 opponent FTA) - a consequence of losing, not a cause. Without those and without the TOR game, the rise is +0.008, close to last season's +0.068 (same adjustments). The Clippers also get to the line more after halftime (171 -> 213 made), so in the decomposition free throws net -6.6 points of the -165 (4%), -0.3 per game vs -0.8 per game last season. Sample: 21 games (42 halves), so treat every number here as a lead, not a settled rate.",
       "chart": "half_team_stats.png",
       "key": {
         "opp_ft_rate_h1": 0.2325,
@@ -90,7 +90,7 @@
         "rise_prior_ex_late": 0.0681,
         "ft_points": -6.6307,
         "ft_share": 0.0402,
-        "change_rank": 16,
+        "change_rank": 15,
         "change_rank_prior": 28
       },
       "tables": [
@@ -102,7 +102,7 @@
     {
       "id": "H5",
       "title": "It's shooting regression, not turnovers",
-      "verdict": "Mostly yes, but it is the Clippers' shooting, not the opponents'. Clippers eFG% falls from 0.544 to 0.529 (-0.014; 90% interval -0.056 to +0.029), the 12th-largest drop in the league, and 3P% from 0.401 to 0.354. Opponents shoot better after halftime (0.525 -> 0.589; interval +0.017 to +0.112), so the answer to 'do opponents just shoot better after halftime?' is yes. In the decomposition, Clippers shooting accounts for -25.4 of the -165-point swing; the other factors roughly cancel (opponent shooting -117.9, turnovers -29.3, rebounding +10.9, free throws -6.6, unattributed +1.0). Offensive rebounds allowed rise (0.271 -> 0.304, change ranked 22nd), worth +10.9 points net; pace barely moves (100.6 -> 97.7). Last season the same shooting factor was +1.6 points per game; this season it is -1.2. Sample: 21 games (42 halves), so treat every number here as a lead, not a settled rate.",
+      "verdict": "Mostly yes, but it is the Clippers' shooting, not the opponents'. Clippers eFG% falls from 0.544 to 0.529 (-0.014; 90% interval -0.056 to +0.029), the 11th-largest drop in the league, and 3P% from 0.401 to 0.354. Opponents shoot better after halftime (0.525 -> 0.589; interval +0.017 to +0.112), so the answer to 'do opponents just shoot better after halftime?' is yes. In the decomposition, Clippers shooting accounts for -25.4 of the -165-point swing; the other factors roughly cancel (opponent shooting -117.9, turnovers -29.3, rebounding +10.9, free throws -6.6, unattributed +1.0). Offensive rebounds allowed rise (0.271 -> 0.304, change ranked 22nd), worth +10.9 points net; pace barely moves (100.6 -> 97.7). Last season the same shooting factor was +1.6 points per game; this season it is -1.2. Sample: 21 games (42 halves), so treat every number here as a lead, not a settled rate.",
       "chart": "half_team_stats.png",
       "key": {
         "efg_change": -0.0143,
@@ -113,7 +113,7 @@
         "opp_efg_hi": 0.1116,
         "shooting_points": -25.3782,
         "opp_shooting_points": -117.9308,
-        "efg_change_rank": 19
+        "efg_change_rank": 20
       },
       "tables": [
         "h5_shooting"
