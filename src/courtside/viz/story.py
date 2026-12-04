@@ -126,7 +126,7 @@ def answer_cards(analysis: dict) -> list[Card]:
         f"They rank {ordinal(int(k1['net_change_rank']))} of 30 in how much they drop after halftime "
         f"({signed_pts(k1['net_h1'])} → {signed_pts(k1['net_h2'])} per 100 possessions); "
         + ("only " if worse_teams <= 5 else "") + f"{worse_teams} team{'s' if worse_teams != 1 else ''} "
-        f"fall off more. 'Yes' needs a bottom-five drop and a range that excludes zero."
+        f"fall{'s' if worse_teams == 1 else ''} off more. 'Yes' needs a bottom-five drop and a range that excludes zero."
         + (" With only a handful of games, some of that could still be bad luck." if not sure else ""),
     ))
 

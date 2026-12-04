@@ -217,9 +217,14 @@ table.watch .num {text-align: right; white-space: nowrap}
 .gfx svg {min-width: 600px}  /* the widest drawing's 18px labels stay 12px+ at this width */
 /* What now?'s fix blocks: below 1200px the drawing can't keep its 600px beside the text, so the block
    stacks (text first) and the drawing takes the full width instead of scrolling sideways */
+/* the same for Blown leads' drawing-beside-panel blocks: the opening court, the shot maps, the rebound grid */
 @media (max-width: 1200px) {
-  [class*="st-key-fixblock_"] [data-testid="stHorizontalBlock"] {flex-direction: column}
-  [class*="st-key-fixblock_"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+  [class*="st-key-fixblock_"] [data-testid="stHorizontalBlock"],
+  [class*="st-key-stack_"] [data-testid="stHorizontalBlock"],
+  .st-key-band_navy_answer [data-testid="stHorizontalBlock"] {flex-direction: column}
+  [class*="st-key-fixblock_"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"],
+  [class*="st-key-stack_"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"],
+  .st-key-band_navy_answer [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
     width: 100% !important; flex: 1 1 auto !important; min-width: 100%}
   [class*="st-key-fixblock_"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:has(.takeaway) {order: -1}
 }
