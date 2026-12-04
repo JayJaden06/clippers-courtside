@@ -123,7 +123,7 @@ def compare_panel(title: str, rows: list[tuple]) -> str:
     ``call`` is True when the change is better beyond the normal swing, False when worse beyond it, and None
     inside it. Orange and blue only for a call; a change inside the swing stays gray, whichever way it moved.
     """
-    out = [f'<div class="cmp"><h4>{title}</h4>']
+    out = [f'<div class="cmp"><div class="cmp-title">{title}</div>']  # a label, not a heading: the outline stays clean
     for label, bt, at, bv, av, lo, hi, sub, call in rows:
         color = MUTED_BAR if call is None else GOOD if call else BAD
         out.append(f'<div class="cmp-row"><div class="cmp-top"><span class="cmp-label">{label}</span>'

@@ -396,6 +396,7 @@ def quarters(gh: pd.DataFrame, season: str) -> pd.DataFrame:
             "tov": _tov(g).sum() / n, "opp_off_tov": g["opp_pts_off_tov"].sum() / n,
             "opp_paint": g["opp_pts_paint"].sum() / n, "opp_fast": g["opp_pts_fast_break"].sum() / n,
             "dreb": _value(*_parts(g, SPECS["dreb"])), "opp_fta": g["opp_fta"].sum() / n,
+            "opp_fta100": _value(*_parts(g, SPECS["opp_fta100"])),
             "oreb": _value(*_parts(g, SPECS["oreb"])), "own_2nd": g["pts_2nd_chance"].sum() / n,
         }
     return pd.DataFrame(rows).T
