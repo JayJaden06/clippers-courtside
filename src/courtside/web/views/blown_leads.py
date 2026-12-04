@@ -52,7 +52,7 @@ def _shots_title(tbl: pd.DataFrame, side: str) -> str:
     return "Where the shots stop falling" if ch.min() < -SHOT_SAME else "Their own shots, half by half"
 
 
-def _shot_section(tbl: pd.DataFrame, side: str) -> None:
+def _shot_section(tbl: pd.DataFrame, side: str, cost: float | None = None) -> None:
     """A half-by-half shot map with its zone panel and a takeaway written from the zones."""
     season = str(tbl["season"].iloc[0])
     z = D.shot_zones(tbl, season)
@@ -69,9 +69,18 @@ def _shot_section(tbl: pd.DataFrame, side: str) -> None:
         def said(zn: str) -> str:
             return (f"<b>{SHOTS_SAID[zn]}</b> go from {z.loc[zn, 'mean_h1']:.0%} before halftime to "
                     f"<b>{z.loc[zn, 'mean_h2']:.0%}</b> after")
+        # ``cost``: what this side's shooting costs in section 1's ranking, so the zone and the total read as one
+        whose = "opponents' shooting" if side == "opp" else "their own shooting"
+        of_all = (f" of the {cost:.1f} that {whose} costs in all" if cost and cost >= abs(worth[costly]) + 0.05
+                  else "")
+        # the rest of that total: the other zones, plus a shift toward the rim when there is one
+        rim = z.loc["At the rim"] if "At the rim" in z.index else None
+        if of_all and rim is not None and rim["size_h2"] >= 1.15 * rim["size_h1"]:
+            of_all += (f"; the rest comes from the other zones and from more shots at the rim "
+                       f"({rim['size_h1'] / n_g_:.1f} → {rim['size_h2'] / n_g_:.1f} a game), where shots go in most")
         if costly != moved and abs(worth[costly]) >= 0.3:
             lead = (f"{who} {said(costly)}, on {z.loc[costly, 'size_h2'] / n_g_:.1f} shots a game: the biggest "
-                    f"cost, about {abs(worth[costly]):.1f} points a game. The biggest jump is {SHOTS_SAID[moved]} "
+                    f"cost, about {abs(worth[costly]):.1f} points a game{of_all}. The biggest jump is {SHOTS_SAID[moved]} "
                     f"({z.loc[moved, 'mean_h1']:.0%} → {z.loc[moved, 'mean_h2']:.0%}) on fewer shots "
                     f"({z.loc[moved, 'size_h2'] / n_g_:.1f} a game).")
         else:
@@ -327,28 +336,61 @@ def page_answer() -> None:
         section(f"{next(num)}. When it slips, quarter by quarter", "quarters")
         _quarter_section(q)
 
-    # ---------------------------------------------------------- the team numbers behind it
+    # ---------------------------------------------------------- the team numbers behind it, in the ranking's order
     heading(f"{next(num)}. The team numbers behind it", "behind", toc=False)
-    st.subheader("Turnovers: what's causing them", anchor="turnovers")
-    TOC.append((TOC_LABELS["turnovers"], "turnovers"))
-    _turnover_section(data.game_halves, data.turnovers, season_now, n_games or 1)
+    chart_order = [r for r in hurts + sorted(helps, key=lambda r: -r.per_game) if abs(r.per_game) >= NOISE]
+    rank = {r.factor: i for i, r in enumerate(chart_order, 1)}
+    by_factor = {r.factor: r for r in reasons}
 
-    # ---------------------------------------------------------- the shot map: whoever's shooting moved the most
+    def rank_chip(factor: str) -> None:
+        """Where this part of the game sits in section 1's ranking, right under its heading."""
+        r = by_factor.get(factor)
+        if r is None:
+            return
+        if factor in rank:
+            kind, said = (("worse", "costs") if r.per_game < 0 else ("better", "helps"))
+            text = f"#{rank[factor]} in the ranking · {said} {abs(r.per_game):.1f} points a game after halftime"
+        else:
+            kind, text = "plain", f"Too small to call · {signed(r.per_game)} a game after halftime"
+        st.markdown(f'<div class="rank-chip"><span class="wpill {kind}">{text}</span></div>',
+                    unsafe_allow_html=True)
+
+    def turnovers_part() -> None:
+        st.subheader("Turnovers: what's causing them", anchor="turnovers")
+        TOC.append((TOC_LABELS["turnovers"], "turnovers"))
+        rank_chip("turnovers")
+        _turnover_section(data.game_halves, data.turnovers, season_now, n_games or 1)
+
+    # the shot map: whoever's shooting moved the most
     cur_opp = data.opp_shots[data.opp_shots["season"] == season_now] if len(data.opp_shots) else data.opp_shots
     cur_own = data.shots[data.shots["season"] == season_now] if len(data.shots) else data.shots
     opp_first = top == "opp_shooting" and len(cur_opp) > 0
-    if opp_first or len(cur_own):
+    shot_factor = "opp_shooting" if opp_first else "shooting"
+
+    def shots_part() -> None:
         main_, side_ = (cur_opp, "opp") if opp_first else (cur_own, "own")
         st.subheader(_shots_title(main_, side_), anchor="shots")
         TOC.append((TOC_LABELS["shots"], "shots"))
-        _shot_section(main_, side_)
+        rank_chip(shot_factor)
+        r_ = by_factor.get(shot_factor)
+        _shot_section(main_, side_, cost=-r_.per_game if r_ and r_.per_game < 0 else None)
         if opp_first and len(cur_own):
             with st.expander("The Clippers' own shots, before and after halftime"):
                 _shot_section(cur_own, "own")
 
-    st.subheader("Rebounding at both ends", anchor="boards")
-    TOC.append((TOC_LABELS["boards"], "boards"))
-    _boards_section(data.game_halves, season_now, season_prev)
+    def boards_part() -> None:
+        st.subheader("Rebounding at both ends", anchor="boards")
+        TOC.append((TOC_LABELS["boards"], "boards"))
+        rank_chip("rebounding")
+        _boards_section(data.game_halves, season_now, season_prev)
+
+    parts = [("turnovers", turnovers_part), ("rebounding", boards_part)]
+    if opp_first or len(cur_own):
+        parts.append((shot_factor, shots_part))
+    # the biggest cost first, then the rest the way section 1 lists them (unranked parts last)
+    listed = [r.factor for r in chart_order] + [r.factor for r in reasons if r.factor not in rank]
+    for _, draw in sorted(parts, key=lambda p: listed.index(p[0]) if p[0] in listed else len(listed)):
+        draw()
 
     # ---------------------------------------------------------- theories
     section(f"{next(num)}. The popular theories, checked", "theories")

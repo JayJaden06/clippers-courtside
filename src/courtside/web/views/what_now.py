@@ -287,8 +287,11 @@ def page_whatnow() -> None:
     st.caption("Each worth assumes that one number hits its target and nothing else changes. The areas overlap (a "
                "turnover can become a fast-break layup), so the worths don't add up to the whole drop. Orange or "
                "blue only when the gap is beyond the normal swing.")
+    if fix:  # the key to every panel below, before the first one
+        st.caption("In each fix below: ring = target, pale band = its normal swing (two standard errors, from "
+                   "resampling the season's games), dot = after halftime now.")
     q = H.quarters(data.game_halves, season_now)
-    for i, a in enumerate(areas, 1):
+    for i, a in enumerate(fix, 1):
         st.markdown(f'<div class="fix-head" id="fix-{a.key}"><span class="fix-n">{i}</span>'
                     f'<span class="fix-name">{a.name}</span>{status_pill(a)}</div>', unsafe_allow_html=True)
         text_first = i % 2 == 1  # the picture swaps sides from one area to the next
@@ -298,8 +301,17 @@ def page_whatnow() -> None:
                        + target_panel([a.stat]), unsafe_allow_html=True)
         with pic:
             area_graphic(a, q)
-    st.caption("In each panel: ring = target, pale band = its normal swing (two standard errors, from resampling "
-               "the season's games), dot = after halftime now.")
+    hold = [a for a in areas if not a.fixable]
+    if hold:  # at or better than target: one short card each, no fix to draw
+        st.markdown('<div class="hold-head">Holding up after halftime</div>', unsafe_allow_html=True)
+        for start in range(0, len(hold), 3):
+            for col, a in zip(st.columns(3, gap="medium"), hold[start:start + 3]):
+                s = a.stat
+                col.markdown(
+                    f'<div class="hold-card" id="fix-{a.key}"><div class="hold-top"><span class="fix-name">{a.name}'
+                    f'</span>{status_pill(a)}</div><div class="hold-vals">{s.label}: <b>{H.fmt(s.key, s.h1)} → '
+                    f'{H.fmt(s.key, s.h2)}</b> · target {H.fmt(s.key, s.target)}</div>'
+                    f'<div class="hold-need">{a.need}</div></div>', unsafe_allow_html=True)
 
     # ------------------------------------------------------------ who plays well after halftime
     well = H.playing_well(W.rotation(data.player_box, data.onoff, data.bio, season_now, settings.team_abbreviation)

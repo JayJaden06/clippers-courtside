@@ -411,3 +411,14 @@ h1, .hero {font-weight: 800 !important}
 .fix-head .fix-n {display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%;
                   background: #1d428a; color: #ffffff; font-weight: 700; font-size: .95rem}
 .fix-worth {font-size: .95rem; color: #3d4352; margin-top: .5rem}
+/* the areas already at target: a short card each after the fix list */
+.hold-head {font-family: 'Barlow Condensed', sans-serif; font-size: 1.45rem; font-weight: 800; color: #13213f;
+            margin: 2.4rem 0 .6rem 0}
+.hold-card {background: #ffffff; border-radius: 16px; padding: 1rem 1.2rem; box-shadow: 0 4px 16px rgba(19,33,63,.07);
+            height: 100%; margin-bottom: 2rem; scroll-margin-top: 7rem}
+.hold-top {display: flex; align-items: center; flex-wrap: wrap; gap: .5rem}
+.hold-card .fix-name {font-family: 'Barlow Condensed', sans-serif; font-size: 1.25rem; font-weight: 800; color: #13213f}
+.hold-vals {margin-top: .5rem; font-size: .95rem; color: #13213f}
+.hold-need {margin-top: .35rem; font-size: .9rem; color: #3d4352}
+/* Blown leads: where each part of the game sits in the ranking, under its heading */
+.rank-chip {margin: -.4rem 0 .6rem 0}
