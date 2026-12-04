@@ -58,6 +58,11 @@ SPECS: dict[str, Spec] = {
                    "tov_pct"),
     "pts_per_tov": Spec("Points allowed per turnover", lambda d: d["opp_pts_off_tov"], _tov, False, "ratio"),
     "live_share": Spec("Turnovers that are steals (live ball)", lambda d: d["tov_live"], _tov, False, "pct"),
+    "tov": Spec("Turnovers, a game", _tov, None, False, "pg"),
+    "live_pts": Spec("Points allowed per steal", lambda d: d["opp_pts_off_live_tov"], lambda d: d["tov_live"],
+                     False, "ratio"),
+    "dead_pts": Spec("Points allowed per dead-ball turnover", lambda d: d["opp_pts_off_dead_tov"],
+                     lambda d: _tov(d) - d["tov_live"], False, "ratio"),
     "opp_off_tov": Spec("Points allowed off turnovers, a game", lambda d: d["opp_pts_off_tov"], None, False, "pg"),
     "oreb": Spec("Offensive rebounds (share of own misses)", lambda d: d["oreb"], lambda d: d["oreb"] + d["opp_dreb"],
                  True, "pct", "oreb_pct"),
@@ -176,6 +181,32 @@ def stat(gh: pd.DataFrame, season: str, key: str, ranks: pd.DataFrame | None = N
         if len(q1) and len(q2):
             p1, p2 = _value(*_parts(q1, spec)), _value(*_parts(q2, spec))
     return Stat(key, v1, v2, swing, shift, p1, p2)
+
+
+def zone_calls(shots: pd.DataFrame, season: str, higher_better: bool) -> dict[str, bool | None]:
+    """For each shot zone, whether the after-halftime make rate moved beyond its normal swing.
+
+    True: better beyond the swing, False: worse beyond it, None: inside it. The swing comes from resampling
+    the season's games, the same way as every other stat on the site."""
+    s = shots[(shots["season"] == season) & shots["half"].isin(["H1", "H2"])]
+    out: dict[str, bool | None] = {}
+    if s.empty:
+        return out
+    ids = pd.Index(sorted(s["game_id"].unique()))
+    idx = np.random.default_rng(0).integers(0, len(ids), (BOOT, len(ids)))
+    for zone, z in s.groupby("zone"):
+        t = z.groupby(["game_id", "half"])["made"].agg(["sum", "size"]).unstack("half").reindex(ids).fillna(0)
+        m1, n1 = t[("sum", "H1")].to_numpy(float), t[("size", "H1")].to_numpy(float)
+        m2, n2 = t[("sum", "H2")].to_numpy(float), t[("size", "H2")].to_numpy(float)
+        if not n1.sum() or not n2.sum():
+            out[zone] = None
+            continue
+        change = m2.sum() / n2.sum() - m1.sum() / n1.sum()
+        with np.errstate(invalid="ignore", divide="ignore"):
+            boot = m2[idx].sum(1) / n2[idx].sum(1) - m1[idx].sum(1) / n1[idx].sum(1)
+        swing = SWING_Z * float(np.nanstd(boot))
+        out[zone] = None if abs(change) <= swing else bool((change > 0) == higher_better)
+    return out
 
 
 # ------------------------------------------------------------- the areas of the game, and what would fix each

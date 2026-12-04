@@ -242,16 +242,18 @@ def _half_court(c: Ink) -> str:
 
 
 def shot_map(before: list[tuple[int, int, bool]], after: list[tuple[int, int, bool]],
-             zones: list[tuple[str, float, float, int, int]], c: Ink = PAGE, higher_is_better: bool = True) -> str:
+             zones: list[tuple[str, float, float, int, int]], c: Ink = PAGE, higher_is_better: bool = True,
+             calls: dict[str, bool | None] | None = None) -> str:
     """Every shot before and after halftime on two half courts: made = filled dot, missed = small ring.
 
     ``before``/``after`` are (loc_x, loc_y, made); ``zones`` are (zone, pct_before, pct_after, n_before,
-    n_after). Each court labels each zone with its percentage; the second court adds the change, orange
-    when it fell and blue when it rose.
+    n_after). Each court labels each zone with its percentage; the second court adds the change. ``calls``
+    (zone -> True better / False worse beyond the normal swing / None inside it) colors that change: orange or
+    blue only for a call, ink otherwise. Without ``calls`` every change takes its direction's color.
     """
     body = []
     for i, (title, shots, color) in enumerate((("Before halftime", before, c.muted),
-                                               ("After halftime", after, c.focus))):
+                                               ("After halftime", after, c.ink))):
         ox = 250 + i * 560
         body.append(_text(ox, 34, title, 26, c.ink, 700))
         g = [_half_court(c)]
@@ -268,7 +270,8 @@ def shot_map(before: list[tuple[int, int, bool]], after: list[tuple[int, int, bo
             sub = (f"{zone.lower()} · {'▼' if change < 0 else '▲'} {abs(change) * 100:.0f}"
                    if i and abs(change) >= 0.005 else zone.lower())
             # blue when the change helps the Clippers: for opponents' shots a rise is bad news
-            sub_color = ((c.good if (change > 0) == higher_is_better else c.bad) if i and abs(change) >= 0.005
+            call = ((change > 0) == higher_is_better) if calls is None else calls.get(zone)
+            sub_color = ((c.ink if call is None else c.good if call else c.bad) if i and abs(change) >= 0.005
                          else c.ink)
             g += [f'<rect x="{zx - 98}" y="{zy - 31}" width="196" height="62" rx="10" fill="{c.floor}" '
                   'fill-opacity="0.88"/>',
@@ -276,9 +279,9 @@ def shot_map(before: list[tuple[int, int, bool]], after: list[tuple[int, int, bo
                   _text(zx, zy + 23, sub, 22, sub_color, 700)]  # 22: about 11px when the map shrinks to half at 1024
         body.append(f'<g transform="translate({ox},{80 + 52.5})">{"".join(g)}</g>')
     legend_y = 80 + 470 + 34
-    # made: gray before halftime, orange after (as on the courts); missed: a ring
+    # made: gray before halftime, dark after (as on the courts); missed: a ring
     body += [f'<circle cx="300" cy="{legend_y - 6}" r="6.5" fill="{c.muted}"/>',
-             f'<circle cx="317" cy="{legend_y - 6}" r="6.5" fill="{c.focus}"/>',
+             f'<circle cx="317" cy="{legend_y - 6}" r="6.5" fill="{c.ink}"/>',
              _text(331, legend_y, "made", 22, c.muted, anchor="start"),
              f'<circle cx="420" cy="{legend_y - 6}" r="5" fill="none" stroke="{c.muted}" stroke-width="1.6"/>',
              _text(434, legend_y, "missed", 22, c.muted, anchor="start"),
@@ -302,9 +305,9 @@ def _waffle(x0: float, y0: float, n: int, color: str, c: Ink, cell: int = 22, ga
 
 
 def missed_shots(before: float, after: float, last_season: float, c: Ink = PAGE, alarm: bool = True) -> str:
-    """Two 10x10 grids: of every 100 shots the opponents miss, how many they rebound themselves.
+    """Two 10x10 grids: of every 100 shots the opponents miss, how many the Clippers rebound.
 
-    ``alarm``: the after-halftime grid is orange only when the rise is confirmed (beyond the normal swing)."""
+    ``alarm``: the after-halftime grid is orange only when the drop is confirmed (beyond the normal swing)."""
     nb, na = round(before * 100), round(after * 100)
     after_c = c.bad if alarm else c.ink
     body = [_text(130, 30, "BEFORE HALFTIME", 18, c.muted, 700, spacing=2),
@@ -315,7 +318,7 @@ def missed_shots(before: float, after: float, last_season: float, c: Ink = PAGE,
             _text(470, 336, f"{na} of 100", 32, after_c, 800),
             _text(300, 376, f"Last season after halftime: {round(last_season * 100)} of 100", 19, c.muted)]
     return _svg(600, 390, "".join(body),
-                f"Of every 100 shots opponents miss, they grab back {nb} before halftime and {na} after.")
+                f"Of every 100 shots opponents miss, the Clippers grab {nb} before halftime and {na} after.")
 
 
 # ------------------------------------------------------------------ how the turnovers happened

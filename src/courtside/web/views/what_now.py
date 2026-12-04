@@ -113,7 +113,7 @@ def _alarm(s: H.Stat) -> bool:
 def worth_chart(areas: list[H.Area]) -> None:
     """Where the points are: one lollipop per area, the points a game hitting its target is worth."""
     ys = [a.name for a in areas]
-    color = [stat_color(a.stat) if a.stat.better is not None else INK_MARK for a in areas]
+    color = [stat_color(a.stat) for a in areas]  # gray until a gap is beyond the normal swing
     ws = [a.worth for a in areas]
     fig = go.Figure(go.Bar(x=ws, y=ys, orientation="h", width=0.1, marker_color=color, hoverinfo="skip"))
     fig.add_trace(go.Scatter(
@@ -145,7 +145,7 @@ def _bullets(stats: list[tuple[H.Stat, str]]) -> None:
         hi = max(s.target + 2 * s.swing, s.h2) * k
         pad = 0.1 * (hi - lo)
         top = 1 - i / n
-        ink = stat_color(s) if s.better is not None else INK_MARK
+        ink = stat_color(s)
         fig.add_trace(go.Indicator(
             mode="number+gauge", value=s.h2 * k, title=dict(text=title, font=dict(size=14)),
             number=dict(suffix="%" if k == 100 else "", valueformat=".0f" if k == 100 else ".1f",
@@ -201,6 +201,14 @@ def area_graphic(a: H.Area, q: pd.DataFrame) -> None:
         show(fig, 320, showlegend=False)
         st.caption("Gray = first half, dark = second half. Free throws rise for every team late in games, once "
                    "the bonus starts; the target allows for that.")
+    # a piece of the picture can be beyond its own swing while the area's main number isn't yet: say so
+    drawn = {"defense": ("opp_paint", "opp_fast", "opp_fg3"), "turnovers": ("pts_per_tov",), "shooting": ("fg3", "ft")}
+    alarmed = [s for k in drawn.get(a.key, ()) if (s := _stat(a, k)) is not None and _alarm(s) and s is not a.stat]
+    if alarmed and a.stat.better is None:
+        names = " and ".join(s.label.split(",")[0].lower() for s in alarmed)
+        st.caption(f"Orange marks {names}: worse after halftime beyond {'their' if len(alarmed) > 1 else 'its'} own "
+                   f"normal swing. The area's main number, {a.stat.label.split(' (')[0].lower()}, isn't there yet "
+                   f"({a.status.lower()}).")
 
 
 def worth_line(a: H.Area) -> str:
@@ -257,8 +265,8 @@ def page_whatnow() -> None:
                         unsafe_allow_html=True)
         if fix:
             answer_cards([W.Verdict(
-                a.name, f"{H.fmt(a.stat.key, a.stat.h2)} → {H.fmt(a.stat.key, a.stat.target)}",
-                f"{a.stat.label}, after halftime now → target. Worth about {a.worth:.1f} points a game. "
+                a.name, f"{H.fmt(a.stat.key, a.stat.h2)} · target {H.fmt(a.stat.key, a.stat.target)}",
+                f"{a.stat.label} after halftime now, and its target. Worth about {a.worth:.1f} points a game. "
                 f"{a.status}.", "bad" if a.better is False else "info", f"fix-{a.key}",
                 ("swing", a.stat.target, a.stat.h2, a.stat.swing)) for a in fix[:3]], cols=3)
         else:

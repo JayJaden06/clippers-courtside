@@ -122,3 +122,30 @@ def test_what_now_draws_a_different_picture_for_each_area():
     src = (ROOT / "src" / "courtside" / "web" / "views" / "what_now.py").read_text(encoding="utf-8")
     for kind in ("G.paint_points", "G.points_per_ten", "go.Indicator", "G.makes_of_ten", "add_vrect", "worth_chart"):
         assert kind in src, kind
+
+
+def test_side_panel_colors_only_a_change_beyond_the_swing():
+    from courtside.web.theme import BAD, GOOD
+    from courtside.web.ui import compare_panel
+    noise = compare_panel("t", [("eFG", "54%", "53%", 0.54, 0.53, 0.4, 0.65, "", None)])
+    assert BAD not in noise and GOOD not in noise  # a small move inside the swing stays gray
+    assert BAD in compare_panel("t", [("eFG", "53%", "59%", 0.53, 0.59, 0.4, 0.65, "", False)])
+    assert GOOD in compare_panel("t", [("eFG", "53%", "59%", 0.53, 0.59, 0.4, 0.65, "", True)])
+
+
+def test_shot_zone_calls_need_a_move_beyond_the_swing():
+    rng = np.random.default_rng(3)
+    rows = []
+    for g in range(30):
+        for half, rim_p in (("H1", 0.55), ("H2", 0.85)):  # the rim swings far; threes barely move
+            rows += [dict(season="2026-27", game_id=g, half=half, zone="At the rim", made=int(rng.random() < rim_p))
+                     for _ in range(10)]
+            rows += [dict(season="2026-27", game_id=g, half=half, zone="Three", made=int(rng.random() < 0.35))
+                     for _ in range(10)]
+    calls = H.zone_calls(pd.DataFrame(rows), "2026-27", higher_better=False)  # opponents' shots: more is worse
+    assert calls["At the rim"] is False and calls["Three"] is None
+
+
+def test_rebounding_grid_counts_the_clippers_boards():
+    from courtside.viz import graphics as G
+    assert "the Clippers grab 72 before halftime and 69 after" in G.missed_shots(0.72, 0.69, 0.71)

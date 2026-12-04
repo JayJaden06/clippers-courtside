@@ -13,7 +13,7 @@ from courtside.viz import halftime as H
 from courtside.viz import story as S
 from courtside.viz import whatnow as W
 from courtside.web.context import current
-from courtside.web.theme import BAD, GOOD, GRAY, H1C, H2C, INK_MARK, MUTED_BAR, signed
+from courtside.web.theme import BAD, GOOD, GRAY, H1C, INK_MARK, MUTED_BAR, signed
 from courtside.web.ui import TOC_LABELS, answer_cards, compare_panel, fill_toc, glossary_button, heading, next_step, picture, section, show, toc_slot
 
 
@@ -85,13 +85,14 @@ def _shot_section(tbl: pd.DataFrame, side: str) -> None:
                              tbl.loc[tbl["half"] == h, "made"]))
     zones = [(zn, r.mean_h1, r.mean_h2, int(r.size_h1), int(r.size_h2)) for zn, r in z.iterrows()]
     n_g = max(tbl["game_id"].nunique(), 1)
+    # for opponents, a higher make rate is worse for the Clippers
+    calls = H.zone_calls(tbl, season, higher_better=side != "opp")
     map_col, zone_col = st.columns([2.35, 1], gap="medium", vertical_alignment="center")
     with map_col:
-        picture(G.shot_map(pts("H1"), pts("H2"), zones, higher_is_better=side != "opp"))
-    # for opponents, a higher make rate is worse for the Clippers
+        picture(G.shot_map(pts("H1"), pts("H2"), zones, higher_is_better=side != "opp", calls=calls))
     zone_col.markdown(compare_panel("Zone by zone", [
-        (zn, f"{r.mean_h1:.0%}", f"{r.mean_h2:.0%}", r.mean_h1, r.mean_h2, side != "opp", 0.2, 0.75,
-         f"{r.size_h1 / n_g:.1f} → {r.size_h2 / n_g:.1f} shots a game") for zn, r in z.iterrows()]),
+        (zn, f"{r.mean_h1:.0%}", f"{r.mean_h2:.0%}", r.mean_h1, r.mean_h2, 0.2, 0.75,
+         f"{r.size_h1 / n_g:.1f} → {r.size_h2 / n_g:.1f} shots a game", calls.get(zn)) for zn, r in z.iterrows()]),
         unsafe_allow_html=True)
     with st.expander("Details" if side == "opp" else "Details on their own shots"):
         st.markdown(
@@ -118,7 +119,7 @@ def _quarter_section(q: pd.DataFrame) -> None:
     with left:
         fig = go.Figure(go.Bar(
             x=[f"{QTR[k]} quarter" for k in q.index], y=q["margin"],
-            marker_color=[H1C if k in ("Q1", "Q2") else H2C for k in q.index],
+            marker_color=[H1C if k in ("Q1", "Q2") else INK_MARK for k in q.index],
             text=[signed(v) for v in q["margin"]], textposition="outside", cliponaxis=False,
             hovertemplate="%{x}: %{y:+.1f} points a game<extra></extra>"))
         fig.add_hline(y=0, line=dict(color=INK_MARK, width=1))
@@ -133,7 +134,8 @@ def _quarter_section(q: pd.DataFrame) -> None:
     table = pd.DataFrame([{"": label, **{f"{QTR[k]} qtr": f.format(q.loc[k, col]).replace("-", "\u2212")
                                         for k in q.index}} for label, col, f in rows])
     right.dataframe(table, hide_index=True, width="stretch", height=38 + 35 * len(table))
-    st.caption(f"Per game, over the {int(q['games'].iloc[0])} games logged quarter by quarter; overtime left out.")
+    st.caption(f"Gray = first half, dark = second half. Per game, over the {int(q['games'].iloc[0])} games logged "
+               "quarter by quarter; overtime left out.")
 
 
 def _turnover_section(gh: pd.DataFrame, events: pd.DataFrame, season: str, n_games: int) -> None:
@@ -158,7 +160,7 @@ def _turnover_section(gh: pd.DataFrame, events: pd.DataFrame, season: str, n_gam
         if len(kinds):
             fig = go.Figure()
             for col, pts_col, color, label in (("h1", "pts_h1", H1C, "Before halftime"),
-                                               ("h2", "pts_h2", H2C, "After halftime")):
+                                               ("h2", "pts_h2", INK_MARK, "After halftime")):
                 fig.add_trace(go.Bar(
                     y=kinds.index, x=kinds[col], orientation="h", name=label, marker_color=color,
                     text=[f"{v:.1f}" for v in kinds[col]], textposition="outside", cliponaxis=False,
@@ -170,18 +172,16 @@ def _turnover_section(gh: pd.DataFrame, events: pd.DataFrame, season: str, n_gam
             fig.update_xaxes(title="Turnovers a game, by kind", range=[0, float(kinds[["h1", "h2"]].max().max()) * 1.3])
             st.markdown("**What kind of turnovers, each half**")
             show(fig, 120 + 48 * len(kinds))
+    live, dead, off = (H.stat(gh, season, k) for k in ("live_pts", "dead_pts", "opp_off_tov"))
     right.markdown(compare_panel("What a turnover costs", [
-        ("Steals (live ball), points allowed each", f"{ld.loc['H1', 'live_pts']:.2f}", f"{ld.loc['H2', 'live_pts']:.2f}",
-         ld.loc["H1", "live_pts"], ld.loc["H2", "live_pts"], False, 0.5, 2.0,
-         f"{ld.loc['H1', 'live']:.1f} → {ld.loc['H2', 'live']:.1f} a game"),
-        ("Dead balls, points allowed each", f"{ld.loc['H1', 'dead_pts']:.2f}", f"{ld.loc['H2', 'dead_pts']:.2f}",
-         ld.loc["H1", "dead_pts"], ld.loc["H2", "dead_pts"], False, 0.5, 2.0,
-         f"{ld.loc['H1', 'dead']:.1f} → {ld.loc['H2', 'dead']:.1f} a game"),
-        ("Points allowed off turnovers, a game", f"{H.stat(gh, season, 'opp_off_tov').h1:.1f}",
-         f"{H.stat(gh, season, 'opp_off_tov').h2:.1f}", H.stat(gh, season, "opp_off_tov").h1,
-         H.stat(gh, season, "opp_off_tov").h2, False, 4, 16, ""),
-        ("Turnovers per 100 plays", H.fmt("tov100", rate.h1), H.fmt("tov100", rate.h2), rate.h1, rate.h2, False, 8, 22,
-         ""),
+        ("Steals (live ball), points allowed each", f"{live.h1:.2f}", f"{live.h2:.2f}", live.h1, live.h2, 0.5, 2.0,
+         f"{ld.loc['H1', 'live']:.1f} → {ld.loc['H2', 'live']:.1f} a game", live.better),
+        ("Dead balls, points allowed each", f"{dead.h1:.2f}", f"{dead.h2:.2f}", dead.h1, dead.h2, 0.5, 2.0,
+         f"{ld.loc['H1', 'dead']:.1f} → {ld.loc['H2', 'dead']:.1f} a game", dead.better),
+        ("Points allowed off turnovers, a game", f"{off.h1:.1f}", f"{off.h2:.1f}", off.h1, off.h2, 4, 16, "",
+         off.better),
+        ("Turnovers per 100 plays", H.fmt("tov100", rate.h1), H.fmt("tov100", rate.h2), rate.h1, rate.h2, 8, 22, "",
+         rate.better),
     ]), unsafe_allow_html=True)
     st.caption("Kinds come from the play-by-play; a steal is a live-ball turnover, the rest stop play. Points allowed "
                "are what the other team scores on the trip right after. Overtime left out.")
@@ -197,14 +197,13 @@ def _boards_section(gh: pd.DataFrame, season: str, prev: str) -> None:
                 f"game for, {d2.h1:.1f} → {d2.h2:.1f} against.</div>", unsafe_allow_html=True)
     left, right = st.columns([1.25, 1], gap="large", vertical_alignment="center")
     with left:
-        st.markdown("**Of every 100 shots the other team misses, how many they grab back**")
-        picture(G.missed_shots(1 - d.h1, 1 - d.h2, 1 - d.prev_h2 if d.prev_h2 == d.prev_h2 else 1 - d.h1,
-                               alarm=d.status == W.BEYOND and d.better is False))
+        st.markdown("**Of every 100 shots the other team misses, how many the Clippers grab**")
+        picture(G.missed_shots(d.h1, d.h2, d.prev_h2 if d.prev_h2 == d.prev_h2 else d.h1, alarm=d.better is False))
     right.markdown(compare_panel("Both ends of the floor", [
-        (o.label, H.fmt("oreb", o.h1), H.fmt("oreb", o.h2), o.h1, o.h2, True, 0.1, 0.45, ""),
-        (d.label, H.fmt("dreb", d.h1), H.fmt("dreb", d.h2), d.h1, d.h2, True, 0.55, 0.9, ""),
-        (o2.label, f"{o2.h1:.1f}", f"{o2.h2:.1f}", o2.h1, o2.h2, True, 0, 14, ""),
-        (d2.label, f"{d2.h1:.1f}", f"{d2.h2:.1f}", d2.h1, d2.h2, False, 0, 14, ""),
+        (o.label, H.fmt("oreb", o.h1), H.fmt("oreb", o.h2), o.h1, o.h2, 0.1, 0.45, "", o.better),
+        (d.label, H.fmt("dreb", d.h1), H.fmt("dreb", d.h2), d.h1, d.h2, 0.55, 0.9, "", d.better),
+        (o2.label, f"{o2.h1:.1f}", f"{o2.h2:.1f}", o2.h1, o2.h2, 0, 14, "", o2.better),
+        (d2.label, f"{d2.h1:.1f}", f"{d2.h2:.1f}", d2.h1, d2.h2, 0, 14, "", d2.better),
     ]), unsafe_allow_html=True)
 
 
@@ -246,17 +245,19 @@ def page_answer() -> None:
             court_col, num_col = st.columns([1.55, 1], gap="medium", vertical_alignment="center")
             with court_col:
                 picture(G.court_halves(hl["h1_per_game"], hl["h2_per_game"]))
+            call = {k: H.stat(data.game_halves, season_now, k, data.ranks).better
+                    for k in ("margin", "efg", "fg3", "tov")}
             num_col.markdown(compare_panel("Half by half", [
                 ("Score margin, a game", signed(hl["h1_per_game"]), signed(hl["h2_per_game"]),
-                 hl["h1_per_game"], hl["h2_per_game"], True, -10, 10, "first half → second half"),
+                 hl["h1_per_game"], hl["h2_per_game"], -10, 10, "first half → second half", call["margin"]),
                 ("Shooting accuracy (eFG%)", f'{h_.loc["H1", "efg_pct"]:.0%}', f'{h_.loc["H2", "efg_pct"]:.0%}',
-                 h_.loc["H1", "efg_pct"], h_.loc["H2", "efg_pct"], True, 0.40, 0.65, ""),
+                 h_.loc["H1", "efg_pct"], h_.loc["H2", "efg_pct"], 0.40, 0.65, "", call["efg"]),
                 ("Three-point shooting", f'{h_.loc["H1", "fg3_pct"]:.0%}', f'{h_.loc["H2", "fg3_pct"]:.0%}',
-                 h_.loc["H1", "fg3_pct"], h_.loc["H2", "fg3_pct"], True, 0.25, 0.50, ""),
+                 h_.loc["H1", "fg3_pct"], h_.loc["H2", "fg3_pct"], 0.25, 0.50, "", call["fg3"]),
                 ("Turnovers, a game", f'{h_.loc["H1", "tov_all"] / n_g:.1f}', f'{h_.loc["H2", "tov_all"] / n_g:.1f}',
-                 h_.loc["H1", "tov_all"] / n_g, h_.loc["H2", "tov_all"] / n_g, False, 4, 14,
+                 h_.loc["H1", "tov_all"] / n_g, h_.loc["H2", "tov_all"] / n_g, 4, 14,
                  f'opponents score {h_.loc["H1", "opp_pts_off_tov"] / n_g:.1f} → '
-                 f'{h_.loc["H2", "opp_pts_off_tov"] / n_g:.1f} a game off them'),
+                 f'{h_.loc["H2", "opp_pts_off_tov"] / n_g:.1f} a game off them', call["tov"]),
             ]), unsafe_allow_html=True)
 
     hurts = [r for r in reasons if r.per_game < 0]
@@ -276,8 +277,9 @@ def page_answer() -> None:
               "too small to call." if hl and n_games < SETTLED_GAMES else "")
     num = iter(range(1, 20))
     section(f"{next(num)}. Why they blow leads, ranked", "reasons",
-            "Each part of the game, after halftime: <b>orange = this season</b>, gray = last season. Left of zero "
-            "costs them points; right of zero helps." + caveat if reasons else "")
+            "Each part of the game, after halftime: <b>dark = this season</b>, gray = last season. Left of zero "
+            "costs them points, right of zero helps. Orange marks a cost and blue a help big enough to call." + caveat
+            if reasons else "")
     if reasons:
         ordered = hurts + sorted(helps, key=lambda r: -r.per_game)
         # parts too small to tell from noise keep their bar but lose their rank
@@ -285,11 +287,12 @@ def page_answer() -> None:
         ordered = ranked_ + small_
         names = [f"{i}. {r.name}" for i, r in enumerate(ranked_, 1)] + [f"{r.name} (too small to call)" for r in small_]
         fig = go.Figure()
-        for label, vals, color in ((f"This season ({season_now})", [r.per_game for r in ordered], BAD),
+        now_color = [BAD if r.per_game <= -NOISE else GOOD if r.per_game >= NOISE else INK_MARK for r in ordered]
+        for label, vals, color in ((f"This season ({season_now})", [r.per_game for r in ordered], now_color),
                                    (f"Last season ({season_prev})", [r.prev_per_game for r in ordered], MUTED_BAR)):
             fig.add_trace(go.Bar(
-                y=names, x=vals, orientation="h", name=label, marker_color=color,
-                # the top row names its series right on the bar (the legend stays too)
+                y=names, x=vals, orientation="h", name=label, marker_color=color, showlegend=False,
+                # the top row names its series right on the bar (no legend: its swatch would take the first bar's color)
                 text=[f"{signed(v)} a game" + (f" · {label.split(' (')[0].lower()}" if i == 0 else "")
                       for i, v in enumerate(vals)], textposition="outside", cliponaxis=False,
                 customdata=[r.detail for r in ordered],
@@ -372,7 +375,7 @@ def page_answer() -> None:
             x = [f"{s_}<br>{'At Intuit Dome' if w_ == 'home' else 'On the road'}" for s_ in order
                  for w_ in ("home", "road")]
             fig = go.Figure()
-            for split, color, label in (("H1", H1C, "Before halftime"), ("H2", H2C, "After halftime")):
+            for split, color, label in (("H1", H1C, "Before halftime"), ("H2", INK_MARK, "After halftime")):
                 rows = [ft[(ft["season"] == s_) & (ft["where"] == w_) & (ft["split"] == split)]
                         for s_ in order for w_ in ("home", "road")]
                 vals = [float(r_["ft_pct"].iloc[0]) if len(r_) else None for r_ in rows]

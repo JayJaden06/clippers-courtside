@@ -119,16 +119,19 @@ def track(before: float, after: float, lo: float, hi: float, after_color: str, b
 def compare_panel(title: str, rows: list[tuple]) -> str:
     """A white side panel of before -> after rows.
 
-    ``rows``: (label, before text, after text, before value, after value, higher is better, lo, hi, small print).
+    ``rows``: (label, before text, after text, before value, after value, lo, hi, small print, call), where
+    ``call`` is True when the change is better beyond the normal swing, False when worse beyond it, and None
+    inside it. Orange and blue only for a call; a change inside the swing stays gray, whichever way it moved.
     """
     out = [f'<div class="cmp"><h4>{title}</h4>']
-    for label, bt, at, bv, av, up, lo, hi, sub in rows:
-        better = (av > bv) if up else (av < bv)
-        color = GOOD if better and abs(av - bv) > 1e-9 else BAD if abs(av - bv) > 1e-9 else MUTED_BAR
+    for label, bt, at, bv, av, lo, hi, sub, call in rows:
+        color = MUTED_BAR if call is None else GOOD if call else BAD
         out.append(f'<div class="cmp-row"><div class="cmp-top"><span class="cmp-label">{label}</span>'
                    f'<span class="cmp-vals"><span class="b">{_minus(bt)}</span> → '
-                   f'<span style="color:{color}">{_minus(at)}</span></span></div>'
+                   f'<span style="color:{"inherit" if call is None else color}">{_minus(at)}</span></span></div>'
                    + track(bv, av, lo, hi, color) + (f'<div class="cmp-sub">{sub}</div>' if sub else "") + "</div>")
+    out.append('<div class="cmp-sub cmp-key">Orange = worse, blue = better, beyond the normal swing. '
+               "Gray = inside it.</div>")
     return "".join(out) + "</div>"
 
 
