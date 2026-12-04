@@ -98,7 +98,8 @@ def test_what_now_page_runs():
     assert [h.value for h in at.header] == [
         "The fix list, biggest first", "Who plays well after halftime", "What to watch next"]
     page_html = " ".join(m.value for m in at.markdown)
-    assert page_html.count('class="fix-head"') == 6  # one per area of the game
+    # a numbered block per area that needs a fix, a short card for each one already at target: six in all
+    assert page_html.count('class="fix-head"') + page_html.count('class="hold-card"') == 6
     assert "double-teamed" not in page_html and "handle the ball" not in page_html
 
 
