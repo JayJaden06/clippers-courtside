@@ -119,7 +119,9 @@ def wall_court(ft_before: float, ft_after: float, c: Ink = PAGE) -> str:
     # both numbers in ink: the free throws are the question here, not a verdict (orange stays "worse")
     for x, label, v, color in ((470, "BEFORE HALFTIME", ft_before, c.ink),
                                (770, "AFTER HALFTIME", ft_after, c.ink)):
-        body += [_text(x, 118, label, 18, c.muted, 700, spacing=2),
+        # a solid floor-colored panel, so the court lines don't run through the labels
+        body += [f'<rect x="{x - 120}" y="92" width="240" height="144" rx="14" fill="{c.floor}"/>',
+                 _text(x, 118, label, 18, c.muted, 700, spacing=2),
                  _text(x, 186, f"{v:.0%}", 64, color, 800),
                  _text(x, 220, "free throws made", 19, c.muted)]
     body.append(_text(580, 396, "Opponents at the line, at Intuit Dome", 22, c.muted))
