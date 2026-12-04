@@ -237,7 +237,7 @@ def page_answer() -> None:
     title = _headline(hl["h1_per_game"] if hl else 0.0, top)
     with st.container(key="band_light_answer"):
         st.markdown(f'<div class="kicker">LA Clippers · {season_now} season · through {last_game:%b} '
-                    f'{last_game.day}</div><div class="hero">{title}</div>', unsafe_allow_html=True)
+                    f'{last_game.day}</div><h1 class="hero">{title}</h1>', unsafe_allow_html=True)
         if hl:
             first = reasons[0] if reasons else None
             st.markdown(

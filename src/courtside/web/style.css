@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap');
 
 .kicker {text-transform: uppercase; letter-spacing: .09em; font-size: .78rem; opacity: .65; margin-bottom: .2rem}
-.hero {font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 800; line-height: 1.08; margin: 0 0 .6rem 0}
+.hero {font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 800; line-height: 1.08; margin: 0 0 .6rem 0; padding: 0}
 .lede {font-size: 1.15rem; opacity: .85; max-width: 40rem; margin-bottom: 1.2rem}  /* about 70 characters a line */
 .intro-line {font-size: 1rem; color: #3b3f4c}
 .intro-line b {color: #13213f}
@@ -218,7 +218,7 @@ table.watch .num {text-align: right; white-space: nowrap}
 /* ---- side panels: the numbers that go with a drawing, beside it */
 .cmp {background: #ffffff; border-radius: 16px; padding: 1rem 1.2rem .6rem 1.2rem;
       box-shadow: 0 4px 16px rgba(19,33,63,.07)}
-.cmp h4, .cmp h3 {font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.35rem; margin: 0 0 .25rem 0;
+.cmp h4, .cmp h3, .cmp .cmp-title {font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.35rem; margin: 0 0 .25rem 0;
          color: #13213f; padding: 0}
 .cmp-row {padding: .6rem 0 .45rem 0; border-top: 1px solid #f0ede6}
 /* every data table sits in a white, rounded frame with a soft shadow, like the charts */
@@ -231,7 +231,7 @@ table.watch .num {text-align: right; white-space: nowrap}
 .cmp-top {display: flex; justify-content: space-between; align-items: baseline; gap: .6rem}
 .cmp-label {font-weight: 650; font-size: .92rem}
 .cmp-vals {font-family: 'Barlow Condensed', sans-serif; font-size: 1.35rem; font-weight: 800; white-space: nowrap}
-.cmp-vals .b {color: #7f7d77; font-weight: 600}
+.cmp-vals .b {color: #6b6964; font-weight: 600}  /* 5.5:1 on white: the "before" number passes AA */
 .cmp-sub {font-size: .78rem; opacity: .7; margin-top: .1rem}
 .trk {position: relative; height: 14px; margin: .35rem 0 .1rem 0}
 .trk::before {content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: #ebe8e1;
@@ -407,17 +407,19 @@ h1, .hero {font-weight: 800 !important}
 
 /* What now?'s fix list: a numbered heading per area of the game, its status pill alongside */
 .fix-head {display: flex; align-items: center; gap: .6rem; margin: 1.6rem 0 .5rem 0; scroll-margin-top: 7rem}
-.fix-head .fix-name {font-family: 'Barlow Condensed', sans-serif; font-size: 1.45rem; font-weight: 800; color: #13213f}
+.fix-head .fix-name {font-family: 'Barlow Condensed', sans-serif; font-size: 1.45rem; font-weight: 800; color: #13213f;
+                     margin: 0; padding: 0; line-height: 1.2}
 .fix-head .fix-n {display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%;
                   background: #1d428a; color: #ffffff; font-weight: 700; font-size: .95rem}
 .fix-worth {font-size: .95rem; color: #3d4352; margin-top: .5rem}
 /* the areas already at target: a short card each after the fix list */
 .hold-head {font-family: 'Barlow Condensed', sans-serif; font-size: 1.45rem; font-weight: 800; color: #13213f;
-            margin: 2.4rem 0 .6rem 0}
+            margin: 2.4rem 0 .6rem 0; padding: 0; line-height: 1.2}
 .hold-card {background: #ffffff; border-radius: 16px; padding: 1rem 1.2rem; box-shadow: 0 4px 16px rgba(19,33,63,.07);
             height: 100%; margin-bottom: 2rem; scroll-margin-top: 7rem}
 .hold-top {display: flex; align-items: center; flex-wrap: wrap; gap: .5rem}
-.hold-card .fix-name {font-family: 'Barlow Condensed', sans-serif; font-size: 1.25rem; font-weight: 800; color: #13213f}
+.hold-card .fix-name {font-family: 'Barlow Condensed', sans-serif; font-size: 1.25rem; font-weight: 800; color: #13213f;
+                      margin: 0; padding: 0; line-height: 1.2}
 .hold-vals {margin-top: .5rem; font-size: .95rem; color: #13213f}
 .hold-need {margin-top: .35rem; font-size: .9rem; color: #3d4352}
 /* Blown leads: where each part of the game sits in the ranking, under its heading */

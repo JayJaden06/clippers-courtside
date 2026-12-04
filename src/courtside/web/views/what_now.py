@@ -87,7 +87,7 @@ def stat_color(s: H.Stat) -> str:
 
 def target_panel(stats: list[H.Stat]) -> str:
     """Before -> after halftime for each stat, on a track whose ring sits at the target inside its normal swing."""
-    out = ['<div class="cmp"><h4>Before → after halftime</h4>']
+    out = ['<div class="cmp"><div class="cmp-title">Before → after halftime</div>']
     for s in stats:
         lo = min(s.target - s.swing, s.h2, s.h1)
         hi = max(s.target + s.swing, s.h2, s.h1)
@@ -194,10 +194,10 @@ def area_graphic(a: H.Area, q: pd.DataFrame) -> None:
                 max_width="700px")
     elif a.key == "fouls" and len(q):
         fig = go.Figure(go.Bar(
-            x=[f"{x} quarter" for x in QTR], y=q["opp_fta"], marker_color=[H1C, H1C, INK_MARK, INK_MARK],
-            text=[f"{v:.1f}" for v in q["opp_fta"]], textposition="outside", cliponaxis=False,
-            hovertemplate="%{x}: opponents shoot %{y:.1f} free throws a game<extra></extra>"))
-        fig.update_yaxes(range=[0, float(q["opp_fta"].max()) * 1.3], title="Opponents' free throws a game")
+            x=[f"{x} quarter" for x in QTR], y=q["opp_fta100"], marker_color=[H1C, H1C, INK_MARK, INK_MARK],
+            text=[f"{v:.0f}" for v in q["opp_fta100"]], textposition="outside", cliponaxis=False,
+            hovertemplate="%{x}: opponents shoot %{y:.0f} free throws per 100 shots<extra></extra>"))
+        fig.update_yaxes(range=[0, float(q["opp_fta100"].max()) * 1.3], title="Opponents' free throws per 100 shots")
         show(fig, 320, showlegend=False)
         st.caption("Gray = first half, dark = second half. Free throws rise for every team late in games, once "
                    "the bonus starts; the target allows for that.")
@@ -293,9 +293,9 @@ def page_whatnow() -> None:
     q = H.quarters(data.game_halves, season_now)
     for i, a in enumerate(fix, 1):
         st.markdown(f'<div class="fix-head" id="fix-{a.key}"><span class="fix-n">{i}</span>'
-                    f'<span class="fix-name">{a.name}</span>{status_pill(a)}</div>', unsafe_allow_html=True)
+                    f'<h3 class="fix-name">{a.name}</h3>{status_pill(a)}</div>', unsafe_allow_html=True)
         text_first = i % 2 == 1  # the picture swaps sides from one area to the next
-        cols = st.columns([1, 1.15] if text_first else [1.15, 1], gap="large", vertical_alignment="center")
+        cols = st.columns([1, 1.15] if text_first else [1.15, 1], gap="large", vertical_alignment="top")
         words, pic = (cols[0], cols[1]) if text_first else (cols[1], cols[0])
         words.markdown(f'<div class="takeaway">{a.need}</div><div class="fix-worth">{worth_line(a)}</div>'
                        + target_panel([a.stat]), unsafe_allow_html=True)
@@ -303,13 +303,13 @@ def page_whatnow() -> None:
             area_graphic(a, q)
     hold = [a for a in areas if not a.fixable]
     if hold:  # at or better than target: one short card each, no fix to draw
-        st.markdown('<div class="hold-head">Holding up after halftime</div>', unsafe_allow_html=True)
+        st.markdown('<h3 class="hold-head">Holding up after halftime</h3>', unsafe_allow_html=True)
         for start in range(0, len(hold), 3):
             for col, a in zip(st.columns(3, gap="medium"), hold[start:start + 3]):
                 s = a.stat
                 col.markdown(
-                    f'<div class="hold-card" id="fix-{a.key}"><div class="hold-top"><span class="fix-name">{a.name}'
-                    f'</span>{status_pill(a)}</div><div class="hold-vals">{s.label}: <b>{H.fmt(s.key, s.h1)} → '
+                    f'<div class="hold-card" id="fix-{a.key}"><div class="hold-top"><h4 class="fix-name">{a.name}'
+                    f'</h4>{status_pill(a)}</div><div class="hold-vals">{s.label}: <b>{H.fmt(s.key, s.h1)} → '
                     f'{H.fmt(s.key, s.h2)}</b> · target {H.fmt(s.key, s.target)}</div>'
                     f'<div class="hold-need">{a.need}</div></div>', unsafe_allow_html=True)
 
