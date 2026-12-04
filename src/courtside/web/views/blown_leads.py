@@ -7,14 +7,13 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from courtside.analysis.hypotheses import CONTRIBUTES
-from courtside.analysis.hypotheses import DRIVES
 from courtside.viz import dashboard_data as D
 from courtside.viz import graphics as G
+from courtside.viz import halftime as H
 from courtside.viz import story as S
 from courtside.viz import whatnow as W
 from courtside.web.context import current
-from courtside.web.theme import BAD, FOCUS, GOOD, GRAY, H1C, H2C, INK_MARK, MUTED_BAR, signed
+from courtside.web.theme import BAD, GOOD, GRAY, H1C, INK_MARK, MUTED_BAR, signed
 from courtside.web.ui import TOC_LABELS, answer_cards, compare_panel, fill_toc, glossary_button, heading, next_step, picture, section, show, toc_slot
 
 
@@ -86,13 +85,14 @@ def _shot_section(tbl: pd.DataFrame, side: str) -> None:
                              tbl.loc[tbl["half"] == h, "made"]))
     zones = [(zn, r.mean_h1, r.mean_h2, int(r.size_h1), int(r.size_h2)) for zn, r in z.iterrows()]
     n_g = max(tbl["game_id"].nunique(), 1)
+    # for opponents, a higher make rate is worse for the Clippers
+    calls = H.zone_calls(tbl, season, higher_better=side != "opp")
     map_col, zone_col = st.columns([2.35, 1], gap="medium", vertical_alignment="center")
     with map_col:
-        picture(G.shot_map(pts("H1"), pts("H2"), zones, higher_is_better=side != "opp"))
-    # for opponents, a higher make rate is worse for the Clippers
+        picture(G.shot_map(pts("H1"), pts("H2"), zones, higher_is_better=side != "opp", calls=calls))
     zone_col.markdown(compare_panel("Zone by zone", [
-        (zn, f"{r.mean_h1:.0%}", f"{r.mean_h2:.0%}", r.mean_h1, r.mean_h2, side != "opp", 0.2, 0.75,
-         f"{r.size_h1 / n_g:.1f} → {r.size_h2 / n_g:.1f} shots a game") for zn, r in z.iterrows()]),
+        (zn, f"{r.mean_h1:.0%}", f"{r.mean_h2:.0%}", r.mean_h1, r.mean_h2, 0.2, 0.75,
+         f"{r.size_h1 / n_g:.1f} → {r.size_h2 / n_g:.1f} shots a game", calls.get(zn)) for zn, r in z.iterrows()]),
         unsafe_allow_html=True)
     with st.expander("Details" if side == "opp" else "Details on their own shots"):
         st.markdown(
@@ -105,17 +105,116 @@ def _shot_section(tbl: pd.DataFrame, side: str) -> None:
                         for zn, r in z.iterrows()) + ".")
 
 
+QTR = {"Q1": "1st", "Q2": "2nd", "Q3": "3rd", "Q4": "4th"}
+
+
+def _quarter_section(q: pd.DataFrame) -> None:
+    """The score margin quarter by quarter, and the team numbers behind each quarter."""
+    worst = q["margin"].idxmin()
+    h1 = q.loc[["Q1", "Q2"], "margin"].sum()
+    st.markdown(f'<div class="takeaway">First halves: <b>{signed(h1)}</b> a game. Third quarters '
+                f'<b>{signed(q.loc["Q3", "margin"])}</b>, fourth quarters <b>{signed(q.loc["Q4", "margin"])}</b>. '
+                f"The worst stretch is the {QTR[worst]} quarter.</div>", unsafe_allow_html=True)
+    left, right = st.columns([1, 1.35], gap="large", vertical_alignment="center")
+    with left:
+        fig = go.Figure(go.Bar(
+            x=[f"{QTR[k]} quarter" for k in q.index], y=q["margin"],
+            marker_color=[H1C if k in ("Q1", "Q2") else INK_MARK for k in q.index],
+            text=[signed(v) for v in q["margin"]], textposition="outside", cliponaxis=False,
+            hovertemplate="%{x}: %{y:+.1f} points a game<extra></extra>"))
+        fig.add_hline(y=0, line=dict(color=INK_MARK, width=1))
+        lim = float(q["margin"].abs().max()) * 1.4 + 0.5
+        fig.update_yaxes(range=[-lim, lim], title="Score margin, a game")
+        show(fig, 300, showlegend=False)
+    rows = [("Score margin, a game", "margin", "{:+.1f}"), ("Opponents' shooting (eFG%)", "opp_efg", "{:.0%}"),
+            ("Paint points allowed", "opp_paint", "{:.1f}"), ("Fast-break points allowed", "opp_fast", "{:.1f}"),
+            ("Points allowed off turnovers", "opp_off_tov", "{:.1f}"), ("Turnovers", "tov", "{:.1f}"),
+            ("Defensive rebounds (share of their misses)", "dreb", "{:.0%}"),
+            ("Opponents' free throws", "opp_fta", "{:.1f}"), ("Clippers' shooting (eFG%)", "efg", "{:.0%}")]
+    table = pd.DataFrame([{"": label, **{f"{QTR[k]} qtr": f.format(q.loc[k, col]).replace("-", "\u2212")
+                                        for k in q.index}} for label, col, f in rows])
+    right.dataframe(table, hide_index=True, width="stretch", height=38 + 35 * len(table))
+    st.caption(f"Gray = first half, dark = second half. Per game, over the {int(q['games'].iloc[0])} games logged "
+               "quarter by quarter; overtime left out.")
+
+
+def _turnover_section(gh: pd.DataFrame, events: pd.DataFrame, season: str, n_games: int) -> None:
+    """What kind of turnovers they make in each half, and what each one costs."""
+    rate, cost = H.stat(gh, season, "tov100"), H.stat(gh, season, "pts_per_tov")
+    kinds = H.turnover_kinds(events, season, n_games) if len(events) else pd.DataFrame()
+    ld = H.live_dead(gh, season)
+    more = rate.h2 - rate.h1
+    count = ("more often" if more >= 0.5 else "less often" if more <= -0.5 else "about as often")
+    pricier = cost.h2 - cost.h1 >= H.TOV_COST_UP
+    lead = (f"They turn it over {count} after halftime ({H.fmt('tov100', rate.h1)} → "
+            f"{H.fmt('tov100', rate.h2)} per 100 plays), {'but' if more < 0.5 and pricier else 'and'} "
+            f"opponents score <b>{H.fmt('pts_per_tov', cost.h1)} → {H.fmt('pts_per_tov', cost.h2)}</b> points off "
+            "each one.")
+    if len(kinds):
+        top = kinds.index[0]
+        lead += (f" The costliest kind after halftime: <b>{top.split(' (')[0].lower()}</b>, "
+                 f"{kinds.loc[top, 'pts_h2']:.1f} points a game for the other team.")
+    st.markdown(f'<div class="takeaway">{lead}</div>', unsafe_allow_html=True)
+    left, right = st.columns([1.35, 1], gap="large", vertical_alignment="center")
+    with left:
+        if len(kinds):
+            fig = go.Figure()
+            for col, pts_col, color, label in (("h1", "pts_h1", H1C, "Before halftime"),
+                                               ("h2", "pts_h2", INK_MARK, "After halftime")):
+                fig.add_trace(go.Bar(
+                    y=kinds.index, x=kinds[col], orientation="h", name=label, marker_color=color,
+                    text=[f"{v:.1f}" for v in kinds[col]], textposition="outside", cliponaxis=False,
+                    customdata=kinds[pts_col],
+                    hovertemplate="%{y}: %{x:.1f} a game " + label.lower()
+                                  + ", %{customdata:.1f} points off them<extra></extra>"))
+            fig.update_layout(barmode="group", bargap=0.28, bargroupgap=0.06)
+            fig.update_yaxes(autorange="reversed")
+            fig.update_xaxes(title="Turnovers a game, by kind", range=[0, float(kinds[["h1", "h2"]].max().max()) * 1.3])
+            st.markdown("**What kind of turnovers, each half**")
+            show(fig, 120 + 48 * len(kinds))
+    live, dead, off = (H.stat(gh, season, k) for k in ("live_pts", "dead_pts", "opp_off_tov"))
+    right.markdown(compare_panel("What a turnover costs", [
+        ("Steals (live ball), points allowed each", f"{live.h1:.2f}", f"{live.h2:.2f}", live.h1, live.h2, 0.5, 2.0,
+         f"{ld.loc['H1', 'live']:.1f} → {ld.loc['H2', 'live']:.1f} a game", live.better),
+        ("Dead balls, points allowed each", f"{dead.h1:.2f}", f"{dead.h2:.2f}", dead.h1, dead.h2, 0.5, 2.0,
+         f"{ld.loc['H1', 'dead']:.1f} → {ld.loc['H2', 'dead']:.1f} a game", dead.better),
+        ("Points allowed off turnovers, a game", f"{off.h1:.1f}", f"{off.h2:.1f}", off.h1, off.h2, 4, 16, "",
+         off.better),
+        ("Turnovers per 100 plays", H.fmt("tov100", rate.h1), H.fmt("tov100", rate.h2), rate.h1, rate.h2, 8, 22, "",
+         rate.better),
+    ]), unsafe_allow_html=True)
+    st.caption("Kinds come from the play-by-play; a steal is a live-ball turnover, the rest stop play. Points allowed "
+               "are what the other team scores on the trip right after. Overtime left out.")
+
+
+def _boards_section(gh: pd.DataFrame, season: str, prev: str) -> None:
+    """Rebounding at both ends: second chances for and against, before and after halftime."""
+    o, d = H.stat(gh, season, "oreb", prev=prev), H.stat(gh, season, "dreb", prev=prev)
+    o2, d2 = H.stat(gh, season, "own_2nd"), H.stat(gh, season, "opp_2nd")
+    st.markdown(f'<div class="takeaway">On offense they grab back <b>{H.fmt("oreb", o.h1)} → '
+                f'{H.fmt("oreb", o.h2)}</b> of their own misses; on defense <b>{H.fmt("dreb", d.h1)} → '
+                f'{H.fmt("dreb", d.h2)}</b> of the other team\'s. Second-chance points: {o2.h1:.1f} → {o2.h2:.1f} a '
+                f"game for, {d2.h1:.1f} → {d2.h2:.1f} against.</div>", unsafe_allow_html=True)
+    left, right = st.columns([1.25, 1], gap="large", vertical_alignment="center")
+    with left:
+        st.markdown("**Of every 100 shots the other team misses, how many the Clippers grab**")
+        picture(G.missed_shots(d.h1, d.h2, d.prev_h2 if d.prev_h2 == d.prev_h2 else d.h1, alarm=d.better is False))
+    right.markdown(compare_panel("Both ends of the floor", [
+        (o.label, H.fmt("oreb", o.h1), H.fmt("oreb", o.h2), o.h1, o.h2, 0.1, 0.45, "", o.better),
+        (d.label, H.fmt("dreb", d.h1), H.fmt("dreb", d.h2), d.h1, d.h2, 0.55, 0.9, "", d.better),
+        (o2.label, f"{o2.h1:.1f}", f"{o2.h2:.1f}", o2.h1, o2.h2, 0, 14, "", o2.better),
+        (d2.label, f"{d2.h1:.1f}", f"{d2.h2:.1f}", d2.h1, d2.h2, 0, 14, "", d2.better),
+    ]), unsafe_allow_html=True)
+
+
 def page_answer() -> None:
     ctx = current()
     TOC = ctx.toc
     data = ctx.data
-    focus = ctx.focus
-    focus_last = ctx.focus_last
     season_now = ctx.season_now
     season_prev = ctx.season_prev
     settings = ctx.settings
     PAGE_LEAGUE = ctx.pages["league"]
-    PAGE_PLAYERS = ctx.pages["players"]
     PAGE_REPLAY = ctx.pages["replay"]
     PAGE_WHATNOW = ctx.pages["whatnow"]
     hl = S.headline(data.analysis, data.comparison, data.games, season_now) if not data.comparison.empty else None
@@ -131,15 +230,13 @@ def page_answer() -> None:
         st.markdown(f'<div class="kicker">LA Clippers · {season_now} season · through {last_game:%b} '
                     f'{last_game.day}</div><div class="hero">{title}</div>', unsafe_allow_html=True)
         if hl:
-            garland_main = "H3" in res and res["H3"]["key"]["share_of_swing"] >= DRIVES
             first = reasons[0] if reasons else None
             st.markdown(
                 f'<div class="lede">{hl["wins"]}-{hl["losses"]}, and {hl["blown"]} of {hl["leads"]} early leads '
                 "blown. "
                 + (f"The biggest reason: <b>{first.name.split(',')[0].lower()}</b>, {-first.per_game:.1f} points a game "
                    f"after halftime, {S.share_text(first.share)}. " if first and first.per_game < 0 else "")
-                + f"Is it {focus}'s turnovers? " + ("Mostly, yes." if garland_main else "Partly, but not mainly.")
-                + " Click any card to see the chart behind it.</div>", unsafe_allow_html=True)
+                + "Below: when it slips, and the team numbers behind it.</div>", unsafe_allow_html=True)
             glossary_button()
     if hl:
         with st.container(key="band_navy_answer"):
@@ -148,17 +245,19 @@ def page_answer() -> None:
             court_col, num_col = st.columns([1.55, 1], gap="medium", vertical_alignment="center")
             with court_col:
                 picture(G.court_halves(hl["h1_per_game"], hl["h2_per_game"]))
+            call = {k: H.stat(data.game_halves, season_now, k, data.ranks).better
+                    for k in ("margin", "efg", "fg3", "tov")}
             num_col.markdown(compare_panel("Half by half", [
                 ("Score margin, a game", signed(hl["h1_per_game"]), signed(hl["h2_per_game"]),
-                 hl["h1_per_game"], hl["h2_per_game"], True, -10, 10, "first half → second half"),
+                 hl["h1_per_game"], hl["h2_per_game"], -10, 10, "first half → second half", call["margin"]),
                 ("Shooting accuracy (eFG%)", f'{h_.loc["H1", "efg_pct"]:.0%}', f'{h_.loc["H2", "efg_pct"]:.0%}',
-                 h_.loc["H1", "efg_pct"], h_.loc["H2", "efg_pct"], True, 0.40, 0.65, ""),
+                 h_.loc["H1", "efg_pct"], h_.loc["H2", "efg_pct"], 0.40, 0.65, "", call["efg"]),
                 ("Three-point shooting", f'{h_.loc["H1", "fg3_pct"]:.0%}', f'{h_.loc["H2", "fg3_pct"]:.0%}',
-                 h_.loc["H1", "fg3_pct"], h_.loc["H2", "fg3_pct"], True, 0.25, 0.50, ""),
+                 h_.loc["H1", "fg3_pct"], h_.loc["H2", "fg3_pct"], 0.25, 0.50, "", call["fg3"]),
                 ("Turnovers, a game", f'{h_.loc["H1", "tov_all"] / n_g:.1f}', f'{h_.loc["H2", "tov_all"] / n_g:.1f}',
-                 h_.loc["H1", "tov_all"] / n_g, h_.loc["H2", "tov_all"] / n_g, False, 4, 14,
+                 h_.loc["H1", "tov_all"] / n_g, h_.loc["H2", "tov_all"] / n_g, 4, 14,
                  f'opponents score {h_.loc["H1", "opp_pts_off_tov"] / n_g:.1f} → '
-                 f'{h_.loc["H2", "opp_pts_off_tov"] / n_g:.1f} a game off them'),
+                 f'{h_.loc["H2", "opp_pts_off_tov"] / n_g:.1f} a game off them', call["tov"]),
             ]), unsafe_allow_html=True)
 
     hurts = [r for r in reasons if r.per_game < 0]
@@ -167,7 +266,7 @@ def page_answer() -> None:
     # ---------------------------------------------------------- the 60-second version
     if hl and reasons:
         with st.expander("Read the 60-second version as text"):
-            st.markdown("\n".join(f"- {line}" for line in S.sixty_seconds(reasons, res, hl, season_prev)),
+            st.markdown("\n".join(f"- {line}" for line in S.sixty_seconds(reasons, {k: v for k, v in res.items() if k != "H3"}, hl, season_prev)),
                         unsafe_allow_html=True)
     nav_ = toc_slot("answer")
 
@@ -176,9 +275,11 @@ def page_answer() -> None:
     n_games = int(hl["games"]) if hl else 0
     caveat = (f" {n_games} games in, so read this as a lead, not a verdict: anything within ±{NOISE:.1f} a game is "
               "too small to call." if hl and n_games < SETTLED_GAMES else "")
-    section("1. Why they blow leads, ranked", "reasons",
-            "Each part of the game, after halftime: <b>orange = this season</b>, gray = last season. Left of zero "
-            "costs them points; right of zero helps." + caveat if reasons else "")
+    num = iter(range(1, 20))
+    section(f"{next(num)}. Why they blow leads, ranked", "reasons",
+            "Each part of the game, after halftime: <b>dark = this season</b>, gray = last season. Left of zero "
+            "costs them points, right of zero helps. Orange marks a cost and blue a help big enough to call." + caveat
+            if reasons else "")
     if reasons:
         ordered = hurts + sorted(helps, key=lambda r: -r.per_game)
         # parts too small to tell from noise keep their bar but lose their rank
@@ -186,11 +287,12 @@ def page_answer() -> None:
         ordered = ranked_ + small_
         names = [f"{i}. {r.name}" for i, r in enumerate(ranked_, 1)] + [f"{r.name} (too small to call)" for r in small_]
         fig = go.Figure()
-        for label, vals, color in ((f"This season ({season_now})", [r.per_game for r in ordered], BAD),
+        now_color = [BAD if r.per_game <= -NOISE else GOOD if r.per_game >= NOISE else INK_MARK for r in ordered]
+        for label, vals, color in ((f"This season ({season_now})", [r.per_game for r in ordered], now_color),
                                    (f"Last season ({season_prev})", [r.prev_per_game for r in ordered], MUTED_BAR)):
             fig.add_trace(go.Bar(
-                y=names, x=vals, orientation="h", name=label, marker_color=color,
-                # the top row names its series right on the bar (the legend stays too)
+                y=names, x=vals, orientation="h", name=label, marker_color=color, showlegend=False,
+                # the top row names its series right on the bar (no legend: its swatch would take the first bar's color)
                 text=[f"{signed(v)} a game" + (f" · {label.split(' (')[0].lower()}" if i == 0 else "")
                       for i, v in enumerate(vals)], textposition="outside", cliponaxis=False,
                 customdata=[r.detail for r in ordered],
@@ -219,6 +321,18 @@ def page_answer() -> None:
                 st.markdown("Less than 0.1 a game can't be placed in any one part." if abs(residual) < 0.05
                             else f"A further {signed(residual)} a game can't be placed in any one part.")
 
+    # ---------------------------------------------------------- when it slips, quarter by quarter
+    q = H.quarters(data.game_halves, season_now)
+    if len(q):
+        section(f"{next(num)}. When it slips, quarter by quarter", "quarters")
+        _quarter_section(q)
+
+    # ---------------------------------------------------------- the team numbers behind it
+    heading(f"{next(num)}. The team numbers behind it", "behind", toc=False)
+    st.subheader("Turnovers: what's causing them", anchor="turnovers")
+    TOC.append((TOC_LABELS["turnovers"], "turnovers"))
+    _turnover_section(data.game_halves, data.turnovers, season_now, n_games or 1)
+
     # ---------------------------------------------------------- the shot map: whoever's shooting moved the most
     cur_opp = data.opp_shots[data.opp_shots["season"] == season_now] if len(data.opp_shots) else data.opp_shots
     cur_own = data.shots[data.shots["season"] == season_now] if len(data.shots) else data.shots
@@ -232,41 +346,18 @@ def page_answer() -> None:
             with st.expander("The Clippers' own shots, before and after halftime"):
                 _shot_section(cur_own, "own")
 
-    # ---------------------------------------------------------- 3. theories
-    section("2. The popular theories, checked", "theories")
-    left, right = st.columns([1, 1.25], gap="large")
-    with left:
-        st.subheader(f"Is it {focus_last}?")
-        if "H3" in res:
-            k3 = res["H3"]["key"]
-            share = k3["share_of_swing"]
-            fig = go.Figure()
-            for x0, x1, label, shade in ((0, CONTRIBUTES, "minor", 0.08), (CONTRIBUTES, DRIVES, "part of it", 0.18),
-                                         (DRIVES, 1.0, "the main cause", 0.32)):
-                fig.add_shape(type="rect", x0=x0, x1=x1, y0=-0.5, y1=0.5, line_width=0,
-                              fillcolor=f"rgba(217,89,38,{shade})", layer="below")
-                fig.add_annotation(x=(x0 + x1) / 2, y=0.72, text=label, showarrow=False, font=dict(size=12))
-            fig.add_trace(go.Bar(x=[min(share, 1)], y=[0], orientation="h", width=0.34, marker_color=FOCUS,
-                                 hovertemplate=f"{focus_last}'s extra turnovers explain at most {share:.0%} "
-                                               f"of the second-half drop<extra></extra>"))
-            fig.add_annotation(x=min(share, 1), y=-0.62, text=f"<b>{share:.0%}</b>", showarrow=False,
-                               font=dict(size=20))
-            fig.update_xaxes(range=[0, 1], tickformat=".0%", tickvals=[0, CONTRIBUTES, DRIVES, 1])
-            fig.update_yaxes(visible=False, range=[-0.95, 0.95])
-            show(fig, 190, showlegend=False)
-            st.markdown(f"His extra turnovers explain **at most about {share:.0%}** of the drop, counted the most "
-                        "generous way: each one on its own, at full cost, against whichever baseline gives the theory "
-                        "the most credit. "
-                        + (f"That's real, but short of the **{DRIVES:.0%}** we set in advance for calling something "
-                           "*the* cause." if share < DRIVES else "That's enough to call him the main cause."))
-    with right:
-        cards = S.answer_cards(data.analysis)
-        d_card = S.defense_card(reasons)
-        answer_cards(([d_card] if d_card else []) + S.theory_cards([c for c in cards if c.id != "H3"]),
-                     link=False, big_size="1.3rem", cols=2)
-        with st.expander("The full answer to each theory"):
-            for card in cards:
-                st.markdown(f"**{card.question}** {card.answer}. {card.text}")
+    st.subheader("Rebounding at both ends", anchor="boards")
+    TOC.append((TOC_LABELS["boards"], "boards"))
+    _boards_section(data.game_halves, season_now, season_prev)
+
+    # ---------------------------------------------------------- theories
+    section(f"{next(num)}. The popular theories, checked", "theories")
+    cards = [c for c in S.answer_cards(data.analysis) if c.id != "H3"]  # team theories only
+    d_card = S.defense_card(reasons)
+    answer_cards(([d_card] if d_card else []) + S.theory_cards(cards), link=False, big_size="1.3rem", cols=3)
+    with st.expander("The full answer to each theory"):
+        for card in cards:
+            st.markdown(f"**{card.question}** {card.answer}. {card.text}")
 
     # ---------------------------------------------------------- The Wall
     ft = D.opp_ft_by_half(data.game_halves)
@@ -284,7 +375,7 @@ def page_answer() -> None:
             x = [f"{s_}<br>{'At Intuit Dome' if w_ == 'home' else 'On the road'}" for s_ in order
                  for w_ in ("home", "road")]
             fig = go.Figure()
-            for split, color, label in (("H1", H1C, "Before halftime"), ("H2", H2C, "After halftime")):
+            for split, color, label in (("H1", H1C, "Before halftime"), ("H2", INK_MARK, "After halftime")):
                 rows = [ft[(ft["season"] == s_) & (ft["where"] == w_) & (ft["split"] == split)]
                         for s_ in order for w_ in ("home", "road")]
                 vals = [float(r_["ft_pct"].iloc[0]) if len(r_) else None for r_ in rows]
@@ -307,10 +398,9 @@ def page_answer() -> None:
                 "- The home-court study looks at every arena since 2013-14: visitors' free-throw shooting at "
                 "Intuit Dome isn't consistently worse than at other arenas.")
 
-    # ---------------------------------------------------------- 3. since last season
-    section_n = 3
+    # ---------------------------------------------------------- since last season
     if not data.comparison.empty and season_prev in data.attribution:
-        heading(f"{section_n}. What changed since last season", "changes")
+        heading(f"{next(num)}. What changed since last season", "changes")
         comp = data.comparison.set_index("season")
         cur, prev = comp.loc[season_now], comp.loc[season_prev]
         cur_leads = int(cur["blown_leads"] + cur["held_leads"])
@@ -352,11 +442,10 @@ def page_answer() -> None:
             st.caption("The last column compares how much each stat changes from 1st to 2nd half this season with "
                        "the same change last season. Opponent free throws include late fouls by a team already "
                        "behind.")
-        section_n += 1
 
     # ---------------------------------------------------------- 5. what if
     if hl and reasons:
-        heading(f"{section_n}. What if they fixed it?", "whatif")
+        heading(f"{next(num)}. What if they fixed it?", "whatif")
         st.write("Switch a problem back to last season's level and see what their second halves would look like.")
         fixable = [r for r in hurts if r.prev_per_game - r.per_game >= 0.1]
         left, right = st.columns([1, 1.2], gap="large")
@@ -364,12 +453,6 @@ def page_answer() -> None:
             fixed = {r.factor for r in fixable
                      if st.toggle(f"{r.name.split(',')[0]} back to last season: {signed(r.prev_per_game)} instead of "
                                   f"{signed(r.per_game)} a game", key=f"fix_{r.factor}", help=r.name)}
-            g_pts = res["H3"]["key"]["excess_pts"] / max(hl["games"], 1) if "H3" in res else 0.0
-            fix_g = st.toggle(f"{focus_last}'s turnovers back to his last-season rate (at most {signed(g_pts)})",
-                              key="fix_garland", disabled="turnovers" in fixed,
-                              help="Counted generously: his extra turnovers on their own, each at full cost. The team's "
-                                   "turnover line nets out the turnovers opponents commit too, so it can be smaller than "
-                                   "his alone. Switched off while all turnovers are fixed, so nothing counts twice.")
             # why a part that costs points has no switch: putting it back to last season changes nothing.
             # Names like "Turnovers, Clippers vs opponents" are cut to "turnovers" so the list reads cleanly.
             short = lambda r: r.name.split(",")[0] if r.name.startswith("Clippers") else (  # noqa: E731
@@ -384,7 +467,7 @@ def page_answer() -> None:
             if cheaper:
                 st.caption(f"No switch for {listed(cheaper)}: {'it costs' if len(cheaper) == 1 else 'they cost'} less "
                            "than last season, so going back would make things worse.")
-        new_h2 = S.what_if(hl["h2_per_game"], reasons, fixed, g_pts, fix_g)
+        new_h2 = S.what_if(hl["h2_per_game"], reasons, fixed)
         with right:
             st.metric("Second halves, per game", signed(new_h2), border=True,
                       delta=f"{new_h2 - hl['h2_per_game']:+.1f} vs today" if new_h2 != hl["h2_per_game"] else None)
@@ -400,10 +483,9 @@ def page_answer() -> None:
             fig.update_yaxes(autorange="reversed")
             show(fig, 220, showlegend=False)
         st.caption("Bookkeeping, not a prediction: real games don't change one thing at a time.")
-        section_n += 1
 
     # ---------------------------------------------------------- 6. every stat
-    heading(f"{section_n}. Every stat, before and after halftime", "stats")
+    heading(f"{next(num)}. Every stat, before and after halftime", "stats")
     with st.expander("Open the full stat sheet", icon=":material/table:"):
         sheet = D.full_stat_sheet(data.ranks, season_now)
         st.dataframe(sheet, hide_index=True, width="stretch", height=38 + 35 * len(sheet))
@@ -426,7 +508,5 @@ def page_answer() -> None:
         if b3.button("Compare with all 30 teams →", icon=":material/leaderboard:", width="stretch"):
             st.switch_page(PAGE_LEAGUE)
     fill_toc(nav_)
-    if top == "turnovers":
-        next_step(PAGE_PLAYERS, "Who is losing the ball after halftime, player by player.")
-    else:
-        next_step(PAGE_WHATNOW, "What the numbers say has to change, and what would change each piece of advice.")
+    next_step(PAGE_WHATNOW, "What has to change after halftime: a target for each team number, and what hitting it "
+                            "is worth.")

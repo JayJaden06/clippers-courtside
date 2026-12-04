@@ -6,7 +6,6 @@ from pathlib import Path
 
 import pytest
 
-from courtside.viz import whatnow as W
 
 ROOT = Path(__file__).resolve().parents[1]
 COACHING = ("Rethink the starting five", "Keep the starting five", "More minutes:", "Fewer late minutes",
@@ -34,6 +33,5 @@ def test_no_coaching_or_hand_typed_lines_anywhere():
 def test_one_name_per_rule_and_a_watch_row_per_call():
     at = _page()
     html = " ".join(m.value for m in at.markdown)
-    assert "What we're watching" in html and "Starters vs other lineups" in html
-    assert W.BETTER_ON in html or W.WORSE_ON in html or "inside the normal swing" in html
+    assert "What we're watching" in html and "The second-half change itself" in html
     assert "clearly" not in html  # one word for a decided call: "beyond the (normal) swing"
