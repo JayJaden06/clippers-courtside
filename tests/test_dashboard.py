@@ -221,6 +221,9 @@ def test_game_cards_show_the_matchup_in_both_teams_colors():
 def test_drawings_have_their_numbers_beside_them():
     html = " ".join(m.value for m in _app("answer").markdown)
     assert '<div class="cmp-title">Half by half</div>' in html and html.count('class="cmp-row"') >= 4
+    # quarters: a short table (the margin plus the numbers that slip most), every number in an expander
+    tables = [m.value for m in _app("answer").markdown if '<table class="qtr">' in m.value]
+    assert len(tables) == 2 and tables[0].count("<tr>") <= 1 + 1 + 3 < tables[1].count("<tr>")
     assert html.count('<h1 class="hero">') == 1  # the headline is the page's one h1
     players = " ".join(m.value for m in _app("players").markdown)
     assert players.count('class="slop-row"') >= 5 and ("Sloppier" in players or "Safer" in players)

@@ -228,6 +228,16 @@ table.watch .num {text-align: right; white-space: nowrap}
 [data-testid="stMarkdownContainer"] table thead th {background: #1d428a; color: #ffffff; font-size: .8rem;
                                                     letter-spacing: .04em; text-transform: uppercase}
 [data-testid="stMarkdownContainer"] table tbody tr:nth-child(even) td {background: #f8f9fc}
+/* Blown leads' quarter tables: row labels on the left, numbers right-aligned in tabular figures */
+table.qtr {width: 100%; border-collapse: collapse; background: #ffffff; border-radius: 12px; overflow: hidden;
+           box-shadow: 0 4px 16px rgba(19,33,63,.07)}
+table.qtr th, table.qtr td {padding: .45rem .7rem; border: 0; border-bottom: 1px solid #e6eaf2}
+table.qtr tbody th {text-align: left; font-weight: 600; font-size: .9rem; color: #13213f; background: transparent;
+                    text-transform: none; letter-spacing: 0}
+table.qtr td {text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 1.15rem; font-weight: 700;
+              color: #13213f}
+table.qtr tbody tr:nth-child(even) th {background: #f8f9fc}
+table.qtr td.q-bad {color: #b64b20; font-weight: 800}
 .cmp-top {display: flex; justify-content: space-between; align-items: baseline; gap: .6rem}
 .cmp-label {font-weight: 650; font-size: .92rem}
 .cmp-vals {font-family: 'Barlow Condensed', sans-serif; font-size: 1.35rem; font-weight: 800; white-space: nowrap}
