@@ -117,8 +117,36 @@ def _shot_section(tbl: pd.DataFrame, side: str, cost: float | None = None) -> No
 QTR = {"Q1": "1st", "Q2": "2nd", "Q3": "3rd", "Q4": "4th"}
 
 
-def _quarter_section(q: pd.DataFrame) -> None:
-    """The score margin quarter by quarter, and the team numbers behind each quarter."""
+QUARTER_ROWS = [  # label, quarters() column, format, halftime.SPECS key (for its normal swing)
+    ("Opponents' shooting (eFG%)", "opp_efg", "{:.0%}", "opp_efg"),
+    ("Paint points allowed", "opp_paint", "{:.1f}", "opp_paint"),
+    ("Fast-break points allowed", "opp_fast", "{:.1f}", "opp_fast"),
+    ("Points allowed off turnovers", "opp_off_tov", "{:.1f}", "opp_off_tov"),
+    ("Turnovers", "tov", "{:.1f}", "tov"),
+    ("Defensive rebounds (share of their misses)", "dreb", "{:.0%}", "dreb"),
+    ("Opponents' free throws per 100 shots", "opp_fta100", "{:.0f}", "opp_fta100"),
+    ("Clippers' shooting (eFG%)", "efg", "{:.0%}", "efg"),
+]
+QUARTER_TOP = 3  # rows in the short table, besides the score margin
+
+
+def _quarter_table(q: pd.DataFrame, rows: list[tuple], calls: dict[str, bool | None]) -> str:
+    """An HTML table of quarters (a real table, so screen readers can walk it). A second-half cell is orange
+    only when that number is worse after halftime beyond its normal swing."""
+    head = "".join(f"<th>{QTR[k]} qtr</th>" for k in q.index)
+    body = []
+    for label, col, f, key in rows:
+        cells = []
+        for k in q.index:
+            v = f.format(q.loc[k, col]).replace("-", "\u2212")
+            alarm = k in ("Q3", "Q4") and calls.get(key) is False
+            cells.append(f'<td class="{"q-bad" if alarm else ""}">{v}</td>')
+        body.append(f"<tr><th scope=\"row\">{label}</th>{''.join(cells)}</tr>")
+    return (f'<table class="qtr"><thead><tr><th></th>{head}</tr></thead><tbody>{"".join(body)}</tbody></table>')
+
+
+def _quarter_section(q: pd.DataFrame, gh: pd.DataFrame, season: str, ranks: pd.DataFrame) -> None:
+    """The score margin quarter by quarter, and the few team numbers that slip most after halftime."""
     worst = q["margin"].idxmin()
     h1 = q.loc[["Q1", "Q2"], "margin"].sum()
     st.markdown(f'<div class="takeaway">First halves: <b>{signed(h1)}</b> a game. Third quarters '
@@ -135,16 +163,22 @@ def _quarter_section(q: pd.DataFrame) -> None:
         lim = float(q["margin"].abs().max()) * 1.4 + 0.5
         fig.update_yaxes(range=[-lim, lim], title="Score margin, a game")
         show(fig, 300, showlegend=False)
-    rows = [("Score margin, a game", "margin", "{:+.1f}"), ("Opponents' shooting (eFG%)", "opp_efg", "{:.0%}"),
-            ("Paint points allowed", "opp_paint", "{:.1f}"), ("Fast-break points allowed", "opp_fast", "{:.1f}"),
-            ("Points allowed off turnovers", "opp_off_tov", "{:.1f}"), ("Turnovers", "tov", "{:.1f}"),
-            ("Defensive rebounds (share of their misses)", "dreb", "{:.0%}"),
-            ("Opponents' free throws", "opp_fta", "{:.1f}"), ("Clippers' shooting (eFG%)", "efg", "{:.0%}")]
-    table = pd.DataFrame([{"": label, **{f"{QTR[k]} qtr": f.format(q.loc[k, col]).replace("-", "\u2212")
-                                        for k in q.index}} for label, col, f in rows])
-    right.dataframe(table, hide_index=True, width="stretch", height=38 + 35 * len(table))
-    st.caption(f"Gray = first half, dark = second half. Per game, over the {int(q['games'].iloc[0])} games logged "
-               "quarter by quarter; overtime left out.")
+    # the numbers that slip most after halftime, each measured against its own normal swing
+    stats = {key: H.stat(gh, season, key, ranks) for *_, key in QUARTER_ROWS}
+    calls = {k: s.better for k, s in stats.items()}
+    slip = sorted((r for r in QUARTER_ROWS if stats[r[3]].gap > 0 and stats[r[3]].swing > 0),
+                  key=lambda r: -stats[r[3]].gap / stats[r[3]].swing)[:QUARTER_TOP]
+    margin = ("Score margin, a game", "margin", "{:+.1f}", "margin")
+    calls["margin"] = H.stat(gh, season, "margin", ranks).better
+    with right:
+        st.markdown("**The numbers that slip most after halftime**")
+        st.markdown(_quarter_table(q, [margin] + slip, calls), unsafe_allow_html=True)
+    n_q = int(q["games"].iloc[0])
+    st.caption(f"Gray bars = first half, dark = second half. Per game, over the {n_q} games logged quarter by "
+               "quarter; overtime left out. The table picks the numbers furthest past their target after halftime, "
+               "each against its own normal swing; orange only beyond it.")
+    with st.expander("Every number, quarter by quarter"):
+        st.markdown(_quarter_table(q, [margin] + QUARTER_ROWS, calls), unsafe_allow_html=True)
 
 
 def _turnover_section(gh: pd.DataFrame, events: pd.DataFrame, season: str, n_games: int) -> None:
@@ -250,12 +284,10 @@ def page_answer() -> None:
     if hl:
         with st.container(key="band_navy_answer"):
             h_ = D.season_halves(data.game_halves).loc[season_now]
-            n_g = max(int(h_.loc["H1", "games"]), 1)
             court_col, num_col = st.columns([1.55, 1], gap="medium", vertical_alignment="center")
             with court_col:
                 picture(G.court_halves(hl["h1_per_game"], hl["h2_per_game"]))
-            call = {k: H.stat(data.game_halves, season_now, k, data.ranks).better
-                    for k in ("margin", "efg", "fg3", "tov")}
+            call = {k: H.stat(data.game_halves, season_now, k, data.ranks).better for k in ("margin", "efg", "fg3")}
             num_col.markdown(compare_panel("Half by half", [
                 ("Score margin, a game", signed(hl["h1_per_game"]), signed(hl["h2_per_game"]),
                  hl["h1_per_game"], hl["h2_per_game"], -10, 10, "first half → second half", call["margin"]),
@@ -263,10 +295,6 @@ def page_answer() -> None:
                  h_.loc["H1", "efg_pct"], h_.loc["H2", "efg_pct"], 0.40, 0.65, "", call["efg"]),
                 ("Three-point shooting", f'{h_.loc["H1", "fg3_pct"]:.0%}', f'{h_.loc["H2", "fg3_pct"]:.0%}',
                  h_.loc["H1", "fg3_pct"], h_.loc["H2", "fg3_pct"], 0.25, 0.50, "", call["fg3"]),
-                ("Turnovers, a game", f'{h_.loc["H1", "tov_all"] / n_g:.1f}', f'{h_.loc["H2", "tov_all"] / n_g:.1f}',
-                 h_.loc["H1", "tov_all"] / n_g, h_.loc["H2", "tov_all"] / n_g, 4, 14,
-                 f'opponents score {h_.loc["H1", "opp_pts_off_tov"] / n_g:.1f} → '
-                 f'{h_.loc["H2", "opp_pts_off_tov"] / n_g:.1f} a game off them', call["tov"]),
             ]), unsafe_allow_html=True)
 
     hurts = [r for r in reasons if r.per_game < 0]
@@ -334,7 +362,7 @@ def page_answer() -> None:
     q = H.quarters(data.game_halves, season_now)
     if len(q):
         section(f"{next(num)}. When it slips, quarter by quarter", "quarters")
-        _quarter_section(q)
+        _quarter_section(q, data.game_halves, season_now, data.ranks)
 
     # ---------------------------------------------------------- the team numbers behind it, in the ranking's order
     heading(f"{next(num)}. The team numbers behind it", "behind", toc=False)
