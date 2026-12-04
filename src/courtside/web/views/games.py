@@ -107,8 +107,12 @@ def _intro() -> None:
     hl = (S.headline(data.analysis, data.comparison, data.games, season_now)
           if not data.comparison.empty and season_now in set(data.comparison["season"]) else None)
     h1, h2 = (hl["h1_per_game"], hl["h2_per_game"]) if hl else (np.nan, np.nan)
-    ph = D.player_halves(data.player_stats, season_now)
-    top = ph[ph["split"] == "H2"].sort_values("tov_share").iloc[-1] if len(ph) else None
+    sh = D.season_halves(data.game_halves)
+    tov = None  # the team's turnovers a game before and after halftime: the Players tile leads with the team
+    if season_now in sh.index.get_level_values(0):
+        h_ = sh.loc[season_now]
+        n_ = max(int(h_.loc["H1", "games"]), 1)
+        tov = (h_.loc["H1", "tov_all"] / n_, h_.loc["H2", "tov_all"] / n_)
     rk = data.ranks[(data.ranks["season"] == season_now) & data.ranks["is_team"]
                     & (data.ranks["metric"] == "net_rtg") & (data.ranks["split"] == "H2")]["rank"]
 
@@ -124,10 +128,10 @@ def _intro() -> None:
         tiles.append(("what-now", "What now?", f"{signed(h2)} per game",
                       "after halftime. What the numbers say has to change.",
                       ("pair", h1, h2, "1st half", "2nd half"), None, "bad" if h2 < h1 else "good"))
-    if top is not None:
-        tiles.append(("players", "Players", top["player_name"],
-                      f"makes {top['tov_share']:.0%} of the turnovers after halftime. Who else, and how.",
-                      None, D.headshot_url(int(top["player_id"])), "warn"))
+    if tov is not None:
+        tiles.append(("players", "Players", f"{tov[0]:.1f} → {tov[1]:.1f}",
+                      "team turnovers a game, before and after halftime. How each player's ball security changes.",
+                      None, None, "info"))
     if len(rk):
         r = int(rk.iloc[0])
         tiles.append(("league", "Vs. the league", f"{ordinal(r)} of 30",

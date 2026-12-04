@@ -149,3 +149,9 @@ def test_shot_zone_calls_need_a_move_beyond_the_swing():
 def test_rebounding_grid_counts_the_clippers_boards():
     from courtside.viz import graphics as G
     assert "the Clippers grab 72 before halftime and 69 after" in G.missed_shots(0.72, 0.69, 0.71)
+
+
+def test_home_players_tile_leads_with_the_team():
+    text = " ".join(m.value for m in _page("games").markdown)
+    assert "of the turnovers after halftime" not in text  # no single player's share up front
+    assert "team turnovers a game, before and after halftime" in text
