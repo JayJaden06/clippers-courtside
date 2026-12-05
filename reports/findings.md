@@ -49,7 +49,7 @@ Yes: net rating goes from +1.9 in first halves to -14.3 in second halves, a chan
 | half | clippers_efg | league_avg_efg | clippers_minus_league | clippers_prior_season_efg |
 |---|---|---|---|---|
 | H1 | 0.544 | 0.538 | 0.006 | 0.549 |
-| H2 | 0.529 | 0.534 | -0.005 | 0.569 |
+| H2 | 0.529 | 0.535 | -0.005 | 0.569 |
 
 ## H2. Turnovers drive it
 
@@ -150,7 +150,7 @@ Fouling is a minor part of the collapse on the scoreboard, and it is a chronic h
 
 **Answer: Mostly yes, but it is the Clippers' shooting, not the opponents'.**
 
-Mostly yes, but it is the Clippers' shooting, not the opponents'. Clippers eFG% falls from 0.544 to 0.529 (-0.014; 90% interval -0.056 to +0.029), the 11th-largest drop in the league, and 3P% from 0.401 to 0.354. Opponents shoot better after halftime (0.525 -> 0.589; interval +0.017 to +0.112), so the answer to 'do opponents just shoot better after halftime?' is yes. In the decomposition, Clippers shooting accounts for -25.4 of the -165-point swing; the other factors roughly cancel (opponent shooting -117.9, turnovers -29.3, rebounding +10.9, free throws -6.6, unattributed +1.0). Offensive rebounds allowed rise (0.271 -> 0.304, change ranked 22nd), worth +10.9 points net; pace barely moves (100.6 -> 97.7). Last season the same shooting factor was +1.6 points per game; this season it is -1.2. Sample: 21 games (42 halves), so treat every number here as a lead, not a settled rate.
+Mostly yes, but it is the Clippers' shooting, not the opponents'. Clippers eFG% falls from 0.544 to 0.529 (-0.014; 90% interval -0.056 to +0.029), the 10th-largest drop in the league, and 3P% from 0.401 to 0.354. Opponents shoot better after halftime (0.525 -> 0.589; interval +0.017 to +0.112), so the answer to 'do opponents just shoot better after halftime?' is yes. In the decomposition, Clippers shooting accounts for -25.4 of the -165-point swing; the other factors roughly cancel (opponent shooting -117.9, turnovers -29.3, rebounding +10.9, free throws -6.6, unattributed +1.0). Offensive rebounds allowed rise (0.271 -> 0.304, change ranked 22nd), worth +10.9 points net; pace barely moves (100.6 -> 97.7). Last season the same shooting factor was +1.6 points per game; this season it is -1.2. Sample: 21 games (42 halves), so treat every number here as a lead, not a settled rate.
 
 ![half_team_stats.png](figures/half_team_stats.png)
 
@@ -232,7 +232,7 @@ Last season the Clippers were essentially even after halftime (+0.5 per game in 
 
 ## Methodology
 
-- **Data.** Every 2026-27 and 2025-26 Clippers regular-season game from stats.nba.com via `nba_api`: game logs, box scores filtered to each half (`BoxScoreTraditionalV3`, `AdvancedV3`, `MiscV3`), play-by-play, on/off and lineup dashboards by period, and league-wide team dashboards by period for ranks. 2026-27 data through 2026-12-02; analyzed on 2026-12-04.
+- **Data.** Every 2026-27 and 2025-26 Clippers regular-season game from stats.nba.com via `nba_api`: game logs, box scores filtered to each half (`BoxScoreTraditionalV3`, `AdvancedV3`, `MiscV3`), play-by-play, on/off and lineup dashboards by period, and league-wide team dashboards by period for ranks. 2026-27 data through 2026-12-02; analyzed on 2026-12-05.
 - **Halves.** Period filters on the V3 box-score endpoints are only honoured with `range_type=1`; without it they silently return the full game. Every pull checks that H1 + H2 (+ OT) equals the full-game box score, that play-by-play final scores match, and that the halftime margin from play-by-play matches the H1 box score. Overtime is kept separate and excluded from 1H vs 2H comparisons.
 - **Rates.** All rates (eFG%, TOV%, FT rate, ratings) are recomputed from summed counts, never averaged across games. Possessions follow the NBA's box-score estimate.
 - **Attribution.** Points = 2 x eFG% x FGA + FTM for each side, and the change from first to second half is split exactly with the midpoint rule; shot volume is then split with FGA = possessions + OREB - TOV - free-throw trips. The factors sum exactly to the change in margin. What can't be placed is reported as "unattributed" rather than folded into another factor. It describes where the points went, not why.

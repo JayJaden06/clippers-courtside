@@ -5,7 +5,7 @@
     "games": 21,
     "focus_player": "Darius Garland",
     "team": "LAC",
-    "analyzed_on": "2026-12-04",
+    "analyzed_on": "2026-12-05",
     "lead_threshold": 8
   },
   "results": [
@@ -19,7 +19,7 @@
         "net_h2": -14.2886,
         "net_change": -16.0054,
         "net_change_rank": 29,
-        "league_mean_change": -0.0856,
+        "league_mean_change": -0.0968,
         "boot_lo": -28.9273,
         "boot_hi": -4.0736,
         "games_worse": 13,
@@ -102,7 +102,7 @@
     {
       "id": "H5",
       "title": "It's shooting regression, not turnovers",
-      "verdict": "Mostly yes, but it is the Clippers' shooting, not the opponents'. Clippers eFG% falls from 0.544 to 0.529 (-0.014; 90% interval -0.056 to +0.029), the 11th-largest drop in the league, and 3P% from 0.401 to 0.354. Opponents shoot better after halftime (0.525 -> 0.589; interval +0.017 to +0.112), so the answer to 'do opponents just shoot better after halftime?' is yes. In the decomposition, Clippers shooting accounts for -25.4 of the -165-point swing; the other factors roughly cancel (opponent shooting -117.9, turnovers -29.3, rebounding +10.9, free throws -6.6, unattributed +1.0). Offensive rebounds allowed rise (0.271 -> 0.304, change ranked 22nd), worth +10.9 points net; pace barely moves (100.6 -> 97.7). Last season the same shooting factor was +1.6 points per game; this season it is -1.2. Sample: 21 games (42 halves), so treat every number here as a lead, not a settled rate.",
+      "verdict": "Mostly yes, but it is the Clippers' shooting, not the opponents'. Clippers eFG% falls from 0.544 to 0.529 (-0.014; 90% interval -0.056 to +0.029), the 10th-largest drop in the league, and 3P% from 0.401 to 0.354. Opponents shoot better after halftime (0.525 -> 0.589; interval +0.017 to +0.112), so the answer to 'do opponents just shoot better after halftime?' is yes. In the decomposition, Clippers shooting accounts for -25.4 of the -165-point swing; the other factors roughly cancel (opponent shooting -117.9, turnovers -29.3, rebounding +10.9, free throws -6.6, unattributed +1.0). Offensive rebounds allowed rise (0.271 -> 0.304, change ranked 22nd), worth +10.9 points net; pace barely moves (100.6 -> 97.7). Last season the same shooting factor was +1.6 points per game; this season it is -1.2. Sample: 21 games (42 halves), so treat every number here as a lead, not a settled rate.",
       "chart": "half_team_stats.png",
       "key": {
         "efg_change": -0.0143,
@@ -113,7 +113,7 @@
         "opp_efg_hi": 0.1116,
         "shooting_points": -25.3782,
         "opp_shooting_points": -117.9308,
-        "efg_change_rank": 20
+        "efg_change_rank": 21
       },
       "tables": [
         "h5_shooting"
