@@ -49,7 +49,7 @@ Yes: net rating goes from +1.9 in first halves to -14.3 in second halves, a chan
 | half | clippers_efg | league_avg_efg | clippers_minus_league | clippers_prior_season_efg |
 |---|---|---|---|---|
 | H1 | 0.544 | 0.538 | 0.006 | 0.549 |
-| H2 | 0.529 | 0.535 | -0.005 | 0.569 |
+| H2 | 0.529 | 0.534 | -0.005 | 0.569 |
 
 ## H2. Turnovers drive it
 

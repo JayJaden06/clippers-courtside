@@ -1003,7 +1003,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1630703,Scoot Henderson,POR,22.0,75,207.0,2023,False
 2026-27,1630567,Scottie Barnes,TOR,25.0,80,237.0,2021,False
 2026-27,1630590,Scotty Pippen Jr.,MEM,26.0,73,170.0,Undrafted,False
-2026-27,1643547,Sergio de Larrea,DAL,20.0,78,175.0,2026,True
+2026-27,1643547,Sergio de Larrea,DAL,21.0,78,175.0,2026,True
 2026-27,1628983,Shai Gilgeous-Alexander,OKC,28.0,78,195.0,2018,False
 2026-27,1631321,Sidy Cissoko,POR,22.0,78,220.0,2023,False
 2026-27,1631323,Simone Fontecchio,MIA,30.0,79,220.0,Undrafted,False
