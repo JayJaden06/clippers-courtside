@@ -739,7 +739,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1627780,Gary Payton II,GSW,34.0,74,192.0,Undrafted,False
 2026-27,1629018,Gary Trent Jr.,MIL,27.0,76,204.0,2018,False
 2026-27,1627777,Georges Niang,GSW,33.0,79,245.0,2016,False
-2026-27,203507,Giannis Antetokounmpo,MIA,31.0,83,250.0,2013,False
+2026-27,203507,Giannis Antetokounmpo,MIA,32.0,83,250.0,2013,False
 2026-27,1629048,Goga Bitadze,ORL,27.0,83,235.0,2019,False
 2026-27,1641711,Gradey Dick,LAC,23.0,79,200.0,2023,False
 2026-27,1643633,Graham Ike,GSW,24.0,82,245.0,Undrafted,False
@@ -900,7 +900,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1630568,Luka Garza,BOS,27.0,82,252.0,2021,False
 2026-27,1628379,Luke Kennard,PHX,30.0,77,206.0,2017,False
 2026-27,1628436,Luke Kornet,SAS,31.0,85,250.0,Undrafted,False
-2026-27,1641869,Malachi Smith,TOR,26.0,76,205.0,Undrafted,False
+2026-27,1641869,Malachi Smith,TOR,27.0,76,205.0,Undrafted,False
 2026-27,1642502,Malevy Leons,GSW,27.0,81,206.0,Undrafted,False
 2026-27,1643738,Malik Dia,NOP,22.0,81,256.0,Undrafted,False
 2026-27,1628370,Malik Monk,SAC,28.0,75,200.0,2017,False
