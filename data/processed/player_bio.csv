@@ -730,6 +730,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1642856,Egor Dëmin,BKN,20.0,81,212.0,2025,False
 2026-27,1641989,Elijah Harkless,DET,26.0,75,195.0,Undrafted,False
 2026-27,1643567,Emanuel Sharp,SAC,22.0,75,212.0,2026,True
+2026-27,1643640,Ernest Udeh Jr.,CLE,22.0,81,266.0,Undrafted,False
 2026-27,1630596,Evan Mobley,CLE,25.0,83,230.0,2021,False
 2026-27,1643590,Felix Okpara,WAS,22.0,83,235.0,2026,True
 2026-27,1630532,Franz Wagner,ORL,25.0,82,230.0,2021,False
