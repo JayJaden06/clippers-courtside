@@ -12,14 +12,14 @@
     {
       "id": "H1",
       "title": "The second-half collapse is real",
-      "verdict": "Yes: net rating goes from +1.2 in first halves to -13.3 in second halves, a change of -14.3 per 100 possessions. That ranks 29th of 30 (league average change -0.1, so most teams barely move), and second halves were worse in 13 of 22 games. Some of it is regression: first-half eFG% was 0.539 (14th in the league, +0.002 vs the league's first-half average). But the second half (0.535, 17th) is -0.000 below the league's second-half average, so the drop overshoots a return to normal. Opponents were cold early (0.525 vs 0.538), so part of the second-half defense numbers is opponents returning to normal. Sample: 22 games (44 halves), so treat every number here as a lead, not a settled rate. The 90% bootstrap interval for the net-rating change (resampling games) is -26.4 to -2.5, which excludes zero.",
+      "verdict": "Yes: net rating goes from +1.2 in first halves to -13.3 in second halves, a change of -14.3 per 100 possessions. That ranks 29th of 30 (league average change -0.1, so most teams barely move), and second halves were worse in 13 of 22 games. Some of it is regression: first-half eFG% was 0.539 (15th in the league, +0.002 vs the league's first-half average). But the second half (0.535, 17th) is -0.000 below the league's second-half average, so the drop overshoots a return to normal. Opponents were cold early (0.525 vs 0.538), so part of the second-half defense numbers is opponents returning to normal. Sample: 22 games (44 halves), so treat every number here as a lead, not a settled rate. The 90% bootstrap interval for the net-rating change (resampling games) is -26.4 to -2.5, which excludes zero.",
       "chart": "league_rank_dots.png",
       "key": {
         "net_h1": 1.1545,
         "net_h2": -13.2748,
         "net_change": -14.2587,
         "net_change_rank": 29,
-        "league_mean_change": -0.0933,
+        "league_mean_change": -0.1003,
         "boot_lo": -26.4246,
         "boot_hi": -2.4879,
         "games_worse": 13,
