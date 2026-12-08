@@ -5,7 +5,7 @@
     "games": 22,
     "focus_player": "Darius Garland",
     "team": "LAC",
-    "analyzed_on": "2026-12-07",
+    "analyzed_on": "2026-12-08",
     "lead_threshold": 8
   },
   "results": [
@@ -19,7 +19,7 @@
         "net_h2": -13.2748,
         "net_change": -14.2587,
         "net_change_rank": 29,
-        "league_mean_change": -0.1003,
+        "league_mean_change": -0.0728,
         "boot_lo": -26.4246,
         "boot_hi": -2.4879,
         "games_worse": 13,
