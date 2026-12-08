@@ -701,7 +701,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,201942,DeMar DeRozan,DEN,37.0,78,220.0,2009,False
 2026-27,1629731,Dean Wade,PHI,30.0,81,228.0,Undrafted,False
 2026-27,1629028,Deandre Ayton,WAS,28.0,84,252.0,2018,False
-2026-27,1627749,Dejounte Murray,NOP,30.0,76,188.0,2016,False
+2026-27,1627749,Dejounte Murray,PHX,30.0,76,188.0,2016,False
 2026-27,1630166,Deni Avdija,POR,25.0,80,228.0,2020,False
 2026-27,203471,Dennis Schröder,CHA,33.0,73,175.0,2013,False
 2026-27,1642852,Derik Queen,NOP,21.0,83,225.0,2025,False
@@ -1043,6 +1043,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1642400,Tristan Enaruna,CLE,25.0,79,220.0,Undrafted,False
 2026-27,1641783,Tristan da Silva,ORL,25.0,80,217.0,2024,False
 2026-27,1629660,Ty Jerome,MEM,29.0,77,195.0,2019,False
+2026-27,1643548,Tyler Bilodeau,BKN,22.0,80,230.0,2026,True
 2026-27,1629639,Tyler Herro,MIL,26.0,77,195.0,2019,False
 2026-27,1642278,Tyler Kolek,NYK,25.0,74,195.0,2024,False
 2026-27,1643589,Tyler Nickel,NYK,23.0,79,220.0,2026,True
