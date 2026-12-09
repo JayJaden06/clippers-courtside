@@ -26,7 +26,7 @@ Through 22 games of 2026-27, the Clippers are +1.2 per 100 possessions in first 
 
 **Answer: Yes.**
 
-Yes: net rating goes from +1.2 in first halves to -13.3 in second halves, a change of -14.3 per 100 possessions. That ranks 29th of 30 (league average change -0.1, so most teams barely move), and second halves were worse in 13 of 22 games. Some of it is regression: first-half eFG% was 0.539 (15th in the league, +0.002 vs the league's first-half average). But the second half (0.535, 17th) is -0.000 below the league's second-half average, so the drop overshoots a return to normal. Opponents were cold early (0.525 vs 0.538), so part of the second-half defense numbers is opponents returning to normal. Sample: 22 games (44 halves), so treat every number here as a lead, not a settled rate. The 90% bootstrap interval for the net-rating change (resampling games) is -26.4 to -2.5, which excludes zero.
+Yes: net rating goes from +1.2 in first halves to -13.3 in second halves, a change of -14.3 per 100 possessions. That ranks 29th of 30 (league average change -0.1, so most teams barely move), and second halves were worse in 13 of 22 games. Some of it is regression: first-half eFG% was 0.539 (14th in the league, +0.002 vs the league's first-half average). But the second half (0.535, 17th) is -0.000 below the league's second-half average, so the drop overshoots a return to normal. Opponents were cold early (0.525 vs 0.538), so part of the second-half defense numbers is opponents returning to normal. Sample: 22 games (44 halves), so treat every number here as a lead, not a settled rate. The 90% bootstrap interval for the net-rating change (resampling games) is -26.4 to -2.5, which excludes zero.
 
 ![margin_small_multiples.png](figures/margin_small_multiples.png)
 
@@ -49,7 +49,7 @@ Yes: net rating goes from +1.2 in first halves to -13.3 in second halves, a chan
 | half | clippers_efg | league_avg_efg | clippers_minus_league | clippers_prior_season_efg |
 |---|---|---|---|---|
 | H1 | 0.539 | 0.537 | 0.002 | 0.549 |
-| H2 | 0.535 | 0.536 | -0.000 | 0.569 |
+| H2 | 0.535 | 0.535 | -0.000 | 0.569 |
 
 ## H2. Turnovers drive it
 
