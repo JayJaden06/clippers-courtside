@@ -665,7 +665,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1642404,Chaz Lanier,DET,24.0,76,206.0,2025,False
 2026-27,1631096,Chet Holmgren,OKC,24.0,85,208.0,2022,False
 2026-27,1643416,Chris Cenac Jr.,BOS,19.0,83,240.0,2026,True
-2026-27,1643024,Chris Mañon,LAL,24.0,76,209.0,Undrafted,False
+2026-27,1643024,Chris Mañon,LAL,25.0,76,209.0,Undrafted,False
 2026-27,1642959,Chris Youngblood,POR,24.0,76,222.0,Undrafted,False
 2026-27,1643515,Christian Anderson,CHA,20.0,73,180.0,2026,True
 2026-27,1631128,Christian Braun,DEN,25.0,78,220.0,2022,False
@@ -824,7 +824,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1628381,John Collins,DET,29.0,81,226.0,2017,False
 2026-27,1642910,John Tonje,POR,25.0,76,218.0,2025,False
 2026-27,1641780,Johni Broome,MIN,24.0,81,244.0,2025,False
-2026-27,1643265,Jonas Aidoo,UTA,23.0,83,240.0,Undrafted,False
+2026-27,1643265,Jonas Aidoo,UTA,24.0,83,240.0,Undrafted,False
 2026-27,1630228,Jonathan Kuminga,MIN,24.0,79,225.0,2021,False
 2026-27,1642367,Jonathan Mogbo,SAC,25.0,79,225.0,2024,False
 2026-27,203903,Jordan Clarkson,NYK,34.0,77,194.0,2014,False
@@ -935,7 +935,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1626167,Myles Turner,MIL,30.0,83,250.0,2015,False
 2026-27,1642066,Myron Gardner,MIA,25.0,77,225.0,Undrafted,False
 2026-27,1630230,Naji Marshall,DAL,28.0,78,220.0,Undrafted,False
-2026-27,1643417,Nate Ament,MIL,19.0,82,207.0,2026,True
+2026-27,1643417,Nate Ament,MIL,20.0,82,207.0,2026,True
 2026-27,1642927,Nate Bittle,TOR,23.0,84,215.0,Undrafted,False
 2026-27,1629675,Naz Reid,CHA,27.0,81,241.0,Undrafted,False
 2026-27,1629674,Neemias Queta,BOS,27.0,84,270.0,2021,False
@@ -1015,7 +1015,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,203500,Steven Adams,HOU,33.0,83,279.0,2013,False
 2026-27,1629004,Svi Mykhailiuk,UTA,29.0,78,205.0,2018,False
 2026-27,204456,T.J. McConnell,IND,34.0,73,190.0,Undrafted,False
-2026-27,1629605,Tacko Fall,PHI,30.0,90,311.0,Undrafted,False
+2026-27,1629605,Tacko Fall,PHI,31.0,90,311.0,Undrafted,False
 2026-27,1631106,Tari Eason,HOU,25.0,80,229.0,2022,False
 2026-27,1643542,Tarris Reed Jr.,SAS,23.0,82,265.0,2026,True
 2026-27,1627752,Taurean Prince,DET,32.0,78,218.0,2016,False
