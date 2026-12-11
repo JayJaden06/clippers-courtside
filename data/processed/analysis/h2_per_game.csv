@@ -21,3 +21,4 @@ game_id,opponent_abbreviation,tov_h1,tov_h2,opp_pts_off_tov_h1,opp_pts_off_tov_h
 0022600324,PHX,9.0,6.0,9.0,6.0,11.0,-1.0,held_lead,True
 0022600335,MIN,5.0,10.0,5.0,15.0,23.0,-25.0,blown_lead,True
 0022601209,MIN,10.0,14.0,9.0,22.0,-6.0,5.0,never_led_big,False
+0022601226,HOU,4.0,9.0,8.0,14.0,-15.0,1.0,never_led_big,False

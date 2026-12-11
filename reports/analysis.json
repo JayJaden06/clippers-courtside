@@ -2,29 +2,29 @@
   "meta": {
     "season": "2026-27",
     "comparison_season": "2025-26",
-    "games": 22,
+    "games": 23,
     "focus_player": "Darius Garland",
     "team": "LAC",
-    "analyzed_on": "2026-12-10",
+    "analyzed_on": "2026-12-11",
     "lead_threshold": 8
   },
   "results": [
     {
       "id": "H1",
       "title": "The second-half collapse is real",
-      "verdict": "Yes: net rating goes from +1.2 in first halves to -13.3 in second halves, a change of -14.3 per 100 possessions. That ranks 29th of 30 (league average change -0.1, so most teams barely move), and second halves were worse in 13 of 22 games. Some of it is regression: first-half eFG% was 0.539 (13th in the league, +0.002 vs the league's first-half average). But the second half (0.535, 16th) is +0.000 below the league's second-half average, so the drop overshoots a return to normal. Opponents were cold early (0.525 vs 0.537), so part of the second-half defense numbers is opponents returning to normal. Sample: 22 games (44 halves), so treat every number here as a lead, not a settled rate. The 90% bootstrap interval for the net-rating change (resampling games) is -26.4 to -2.5, which excludes zero.",
+      "verdict": "Yes: net rating goes from -0.1 in first halves to -12.7 in second halves, a change of -12.2 per 100 possessions. That ranks 28th of 30 (league average change -0.1, so most teams barely move), and second halves were worse in 13 of 23 games. It is not regression from a hot start: first-half eFG% (0.536) was not above the league average (0.537). Sample: 23 games (46 halves), so treat every number here as a lead, not a settled rate. The 90% bootstrap interval for the net-rating change (resampling games) is -24.9 to -0.7, which excludes zero.",
       "chart": "league_rank_dots.png",
       "key": {
-        "net_h1": 1.1545,
-        "net_h2": -13.2748,
-        "net_change": -14.2587,
-        "net_change_rank": 29,
-        "league_mean_change": -0.0594,
-        "boot_lo": -26.4246,
-        "boot_hi": -2.4879,
+        "net_h1": -0.1011,
+        "net_h2": -12.694,
+        "net_change": -12.2317,
+        "net_change_rank": 28,
+        "league_mean_change": -0.0877,
+        "boot_lo": -24.8567,
+        "boot_hi": -0.6963,
         "games_worse": 13,
-        "efg_h1": 0.5391,
-        "efg_h2": 0.5354
+        "efg_h1": 0.5362,
+        "efg_h2": 0.5355
       },
       "tables": [
         "h1_halves",
@@ -35,16 +35,16 @@
     {
       "id": "H2",
       "title": "Turnovers drive it",
-      "verdict": "The turnover factor contributes to the collapse, but not in the way it looks. The Clippers turn it over about as often after halftime (186 vs 181 turnovers including team turnovers; TOV% 27th and 25th of 30 in the two halves, so the rate is a whole-game problem, 13th on the change). What changes is the cost: opponents score 195 points off them in first halves and 268 in second halves (1.05 vs 1.48 per turnover), with live-ball share 48% -> 54% and opponent fast-break points 138 -> 199. In the exact decomposition, lost shots from turnovers account for -36.8 of the -154-point swing (24%); the extra transition scoring shows up inside opponent shooting, which overall got *worse* after halftime. Across games, second-half points off turnovers and second-half margin correlate at r = -0.21, and the change in turnovers vs the change in margin at r = -0.52 (n = 22). Sample: 22 games (44 halves), so treat every number here as a lead, not a settled rate.",
+      "verdict": "The turnover factor contributes to the collapse, but not in the way it looks. The Clippers turn it over about as often after halftime (190 vs 190 turnovers including team turnovers; TOV% 21st and 26th of 30 in the two halves, so the rate is a whole-game problem, 18th on the change). What changes is the cost: opponents score 203 points off them in first halves and 282 in second halves (1.07 vs 1.48 per turnover), with live-ball share 48% -> 54% and opponent fast-break points 153 -> 206. In the exact decomposition, lost shots from turnovers account for -37.9 of the -138-point swing (27%); the extra transition scoring shows up inside opponent shooting, which overall got *worse* after halftime. Across games, second-half points off turnovers and second-half margin correlate at r = -0.19, and the change in turnovers vs the change in margin at r = -0.40 (n = 23). Sample: 23 games (46 halves), so treat every number here as a lead, not a settled rate.",
       "chart": "half_team_stats.png",
       "key": {
-        "tov_h1": 186.0,
-        "tov_h2": 181.0,
-        "opp_pts_off_tov_h1": 195,
-        "opp_pts_off_tov_h2": 268,
-        "tov_share_of_swing": 0.2392,
-        "r_level": -0.2052,
-        "r_change": -0.5158
+        "tov_h1": 190.0,
+        "tov_h2": 190.0,
+        "opp_pts_off_tov_h1": 203,
+        "opp_pts_off_tov_h2": 282,
+        "tov_share_of_swing": 0.2743,
+        "r_level": -0.1936,
+        "r_change": -0.3952
       },
       "tables": [
         "h2_totals",
@@ -55,21 +55,21 @@
     {
       "id": "H3",
       "title": "It's Darius Garland specifically",
-      "verdict": "Partly: Darius Garland is the team's biggest single source of second-half turnovers, but not the main reason for the collapse. He has 46 of the team's 173 second-half player turnovers (27%) on 17% of the team's shots, free-throw trips and turnovers, and his TOV% rises from 16.7% to 21.9% (1st highest of 12 rotation players after halftime); 61% of them are live-ball. Last season his second-half TOV% was 15.0% (Cleveland and Clippers combined). Measured against whichever baseline gives the hypothesis the most credit, his excess second-half turnovers number about 17.2 over 22 games, worth roughly 23 points at 1.35 points per turnover - 15% of the -154-point swing. The team's second-half on/off with him is large (-19.4 net rating, 334 minutes on vs 194 off), but the team's turnover rate is similar either way (17.7 vs 14.8 per 100); the gap is mostly defense (ORtg +0.7, DRtg +20.0 on vs off; part of that is transition defense after his live-ball turnovers). In the 194 second-half minutes he sat, the team was better (-0.5), but that is a few dozen possessions and reflects who replaced him and when. Sample: 22 games (44 halves), so treat every number here as a lead, not a settled rate.",
+      "verdict": "Partly: Darius Garland is the team's biggest single source of second-half turnovers, but not the main reason for the collapse. He has 47 of the team's 182 second-half player turnovers (26%) on 17% of the team's shots, free-throw trips and turnovers, and his TOV% rises from 16.1% to 21.6% (1st highest of 12 rotation players after halftime); 60% of them are live-ball. Last season his second-half TOV% was 15.0% (Cleveland and Clippers combined). Measured against whichever baseline gives the hypothesis the most credit, his excess second-half turnovers number about 17.0 over 23 games, worth roughly 23 points at 1.36 points per turnover - 17% of the -138-point swing. The team's second-half on/off with him is large (-17.2 net rating, 349 minutes on vs 203 off), but the team's turnover rate is similar either way (17.7 vs 14.9 per 100); the gap is mostly defense (ORtg +3.1, DRtg +20.3 on vs off; part of that is transition defense after his live-ball turnovers). In the 203 second-half minutes he sat, the team was better (-1.2), but that is a few dozen possessions and reflects who replaced him and when. Sample: 23 games (46 halves), so treat every number here as a lead, not a settled rate.",
       "chart": "player_tov_by_half.png",
       "key": {
         "tov_h1": 40,
-        "tov_h2": 46,
-        "tov_pct_h1": 0.1673,
-        "tov_pct_h2": 0.2193,
-        "tov_share_h2": 0.2659,
-        "play_share_h2": 0.1744,
+        "tov_h2": 47,
+        "tov_pct_h1": 0.1612,
+        "tov_pct_h2": 0.2159,
+        "tov_share_h2": 0.2582,
+        "play_share_h2": 0.1726,
         "prior_h2_tov_pct": 0.1496,
-        "excess_tov": 17.1789,
-        "excess_pts": 23.1557,
-        "share_of_swing": 0.1504,
-        "net_on_off_h2": -19.3614,
-        "cost_per_tov": 1.3479
+        "excess_tov": 16.9683,
+        "excess_pts": 23.0306,
+        "share_of_swing": 0.1669,
+        "net_on_off_h2": -17.2052,
+        "cost_per_tov": 1.3573
       },
       "tables": [
         "h3_rotation_tov",
@@ -80,17 +80,17 @@
     {
       "id": "H4",
       "title": "Fouls and free throws drive it",
-      "verdict": "Fouling is a minor part of the collapse on the scoreboard, and it is a chronic habit rather than a new one. Team fouls go from 182 to 225 and opponent free-throw rate from 0.235 to 0.299 (change ranked 18th of 30; last season 28th). But 21 of the second-half fouls were late fouls by a team already behind (37 opponent FTA) - a consequence of losing, not a cause. Without those and without the TOR game, the rise is +0.010, close to last season's +0.068 (same adjustments). The Clippers also get to the line more after halftime (180 -> 228 made), so in the decomposition free throws net -9.0 points of the -154 (6%), -0.4 per game vs -0.8 per game last season. Sample: 22 games (44 halves), so treat every number here as a lead, not a settled rate.",
+      "verdict": "Fouling is a minor part of the collapse on the scoreboard, and it is a chronic habit rather than a new one. Team fouls go from 195 to 237 and opponent free-throw rate from 0.243 to 0.299 (change ranked 13th of 30; last season 28th). But 22 of the second-half fouls were late fouls by a team already behind (38 opponent FTA) - a consequence of losing, not a cause. Without those and without the TOR game, the rise is +0.003, close to last season's +0.068 (same adjustments). The Clippers also get to the line more after halftime (189 -> 242 made), so in the decomposition free throws net -4.6 points of the -138 (3%), -0.2 per game vs -0.8 per game last season. Sample: 23 games (46 halves), so treat every number here as a lead, not a settled rate.",
       "chart": "half_team_stats.png",
       "key": {
-        "opp_ft_rate_h1": 0.2353,
-        "opp_ft_rate_h2": 0.2995,
-        "rise": 0.0642,
-        "rise_ex_late_and_outlier": 0.0099,
+        "opp_ft_rate_h1": 0.2429,
+        "opp_ft_rate_h2": 0.2989,
+        "rise": 0.056,
+        "rise_ex_late_and_outlier": 0.0028,
         "rise_prior_ex_late": 0.0681,
-        "ft_points": -8.9844,
-        "ft_share": 0.0583,
-        "change_rank": 18,
+        "ft_points": -4.6357,
+        "ft_share": 0.0336,
+        "change_rank": 13,
         "change_rank_prior": 28
       },
       "tables": [
@@ -102,18 +102,18 @@
     {
       "id": "H5",
       "title": "It's shooting regression, not turnovers",
-      "verdict": "Mostly yes, but it is the Clippers' shooting, not the opponents'. Clippers eFG% falls from 0.539 to 0.535 (-0.004; 90% interval -0.047 to +0.041), the 17th-largest drop in the league, and 3P% from 0.396 to 0.356. Opponents shoot better after halftime (0.525 -> 0.585; interval +0.015 to +0.105), so the answer to 'do opponents just shoot better after halftime?' is yes. In the decomposition, Clippers shooting accounts for -6.7 of the -154-point swing; the other factors roughly cancel (opponent shooting -115.5, turnovers -36.8, rebounding +10.9, free throws -9.0, unattributed +1.0). Offensive rebounds allowed rise (0.273 -> 0.307, change ranked 22nd), worth +10.9 points net; pace barely moves (100.5 -> 97.7). Last season the same shooting factor was +1.6 points per game; this season it is -0.3. Sample: 22 games (44 halves), so treat every number here as a lead, not a settled rate.",
+      "verdict": "Mostly yes, but it is the Clippers' shooting, not the opponents'. Clippers eFG% falls from 0.536 to 0.535 (-0.001; 90% interval -0.044 to +0.041), the 18th-largest drop in the league, and 3P% from 0.393 to 0.355. Opponents shoot better after halftime (0.528 -> 0.586; interval +0.015 to +0.102), so the answer to 'do opponents just shoot better after halftime?' is yes. In the decomposition, Clippers shooting accounts for -1.3 of the -138-point swing; the other factors roughly cancel (opponent shooting -117.3, turnovers -37.9, rebounding +15.3, free throws -4.6, unattributed +3.2). Offensive rebounds allowed rise (0.275 -> 0.299, change ranked 22nd), worth +15.3 points net; pace barely moves (100.6 -> 97.9). Last season the same shooting factor was +1.6 points per game; this season it is -0.1. Sample: 23 games (46 halves), so treat every number here as a lead, not a settled rate.",
       "chart": "half_team_stats.png",
       "key": {
-        "efg_change": -0.0036,
-        "efg_lo": -0.0472,
-        "efg_hi": 0.0411,
-        "opp_efg_change": 0.0601,
+        "efg_change": -0.0007,
+        "efg_lo": -0.0444,
+        "efg_hi": 0.041,
+        "opp_efg_change": 0.0582,
         "opp_efg_lo": 0.0154,
-        "opp_efg_hi": 0.1048,
-        "shooting_points": -6.7216,
-        "opp_shooting_points": -115.5487,
-        "efg_change_rank": 14
+        "opp_efg_hi": 0.102,
+        "shooting_points": -1.3449,
+        "opp_shooting_points": -117.2658,
+        "efg_change_rank": 13
       },
       "tables": [
         "h5_shooting"
@@ -122,12 +122,12 @@
     {
       "id": "ATTR",
       "title": "Ranked attribution of the 1H -> 2H swing",
-      "verdict": "Of the -154-point first-to-second-half swing across 22 games, the largest factor is Opponent shooting (eFG%) (-115.5, -5.3 per game), then Turnovers (shots lost / gained) (-36.8). Factors can offset: a positive number means that factor got better after halftime. In the 6 games lost after leading at the half (OKC, TOR, MIA, UTA, GSW, MIN), the most costly factors were OKC: Opponent shooting (eFG%) (-13.9 of -13); TOR: Turnovers (shots lost / gained) (-11.0 of -29); MIA: Clippers shooting (eFG%) (-25.6 of -30); UTA: Opponent shooting (eFG%) (-18.0 of -33); GSW: Clippers shooting (eFG%) (-8.4 of -20); MIN: Turnovers (shots lost / gained) (-13.1 of -48). This is a description of where the points went, not a causal estimate.",
+      "verdict": "Of the -138-point first-to-second-half swing across 23 games, the largest factor is Opponent shooting (eFG%) (-117.3, -5.1 per game), then Turnovers (shots lost / gained) (-37.9). Factors can offset: a positive number means that factor got better after halftime. In the 6 games lost after leading at the half (OKC, TOR, MIA, UTA, GSW, MIN), the most costly factors were OKC: Opponent shooting (eFG%) (-13.9 of -13); TOR: Turnovers (shots lost / gained) (-11.0 of -29); MIA: Clippers shooting (eFG%) (-25.6 of -30); UTA: Opponent shooting (eFG%) (-18.0 of -33); GSW: Clippers shooting (eFG%) (-8.4 of -20); MIN: Turnovers (shots lost / gained) (-13.1 of -48). This is a description of where the points went, not a causal estimate.",
       "chart": "attribution.png",
       "key": {
-        "swing": -154.0,
+        "swing": -138.0,
         "top_factor": "opp_shooting",
-        "top_points": -115.5487
+        "top_points": -117.2658
       },
       "tables": [
         "attribution",
@@ -138,7 +138,7 @@
     {
       "id": "SEASONS",
       "title": "2026-27 vs 2025-26: chronic or new?",
-      "verdict": "Last season the Clippers were essentially even after halftime (+0.5 per game in first halves, +0.4 in second halves) and blew 16 of 47 eight-point leads (34%). This season it is +0.7 and -6.3, with 8 of 13 leads blown. New this season (at least 1 point per game worse than last season): Clippers shooting (eFG%), Opponent shooting (eFG%). Chronic (costing at least half a point per game in both seasons): Turnovers (shots lost / gained). Sample: 22 games (44 halves), so treat every number here as a lead, not a settled rate.",
+      "verdict": "Last season the Clippers were essentially even after halftime (+0.5 per game in first halves, +0.4 in second halves) and blew 16 of 47 eight-point leads (34%). This season it is +0.0 and -6.0, with 8 of 13 leads blown. New this season (at least 1 point per game worse than last season): Clippers shooting (eFG%), Opponent shooting (eFG%). Chronic (costing at least half a point per game in both seasons): Turnovers (shots lost / gained). Sample: 23 games (46 halves), so treat every number here as a lead, not a settled rate.",
       "chart": "season_factors.png",
       "key": {
         "new": [
