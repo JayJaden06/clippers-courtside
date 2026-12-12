@@ -831,7 +831,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1630692,Jordan Goodwin,PHX,28.0,75,215.0,Undrafted,False
 2026-27,1641722,Jordan Hawkins,CHI,24.0,76,190.0,2023,False
 2026-27,1629162,Jordan McLaughlin,SAS,30.0,71,185.0,Undrafted,False
-2026-27,1629673,Jordan Poole,NOP,27.0,76,200.0,2019,False
+2026-27,1629673,Jordan Poole,BKN,27.0,76,200.0,2019,False
 2026-27,1641775,Jordan Walsh,BOS,22.0,78,210.0,2023,False
 2026-27,1630631,Jose Alvarado,NYK,28.0,72,179.0,Undrafted,False
 2026-27,1643717,Josh Dix,OKC,22.0,77,210.0,Undrafted,False
@@ -919,7 +919,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1643509,Meleek Thomas,CLE,20.0,75,190.0,2026,True
 2026-27,1642877,Micah Peavy,OKC,25.0,78,215.0,2025,False
 2026-27,1630695,Micah Potter,POR,28.0,81,248.0,Undrafted,False
-2026-27,1629008,Michael Porter Jr.,BKN,28.0,82,232.0,2018,False
+2026-27,1629008,Michael Porter Jr.,NOP,28.0,82,232.0,2018,False
 2026-27,1628969,Mikal Bridges,NYK,30.0,78,209.0,2018,False
 2026-27,201144,Mike Conley,BOS,39.0,72,182.0,2007,False
 2026-27,1643414,Mikel Brown Jr.,BKN,20.0,76,190.0,2026,True
@@ -1020,7 +1020,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1643542,Tarris Reed Jr.,SAS,23.0,82,265.0,2026,True
 2026-27,1627752,Taurean Prince,DET,32.0,78,218.0,2016,False
 2026-27,1641707,Taylor Hendricks,MEM,23.0,81,215.0,2023,False
-2026-27,1629611,Terance Mann,BKN,30.0,77,220.0,2019,False
+2026-27,1629611,Terance Mann,NOP,30.0,77,220.0,2019,False
 2026-27,1630545,Terrence Shannon Jr,MIN,26.0,78,215.0,2024,False
 2026-27,1628418,Thomas Bryant,CLE,29.0,81,260.0,2017,False
 2026-27,1642275,Tidjane Salaün,CHA,21.0,82,230.0,2024,False
@@ -1039,7 +1039,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1630570,Trendon Watford,NOP,26.0,81,244.0,Undrafted,False
 2026-27,1642350,Trevon Brazile,DEN,23.0,82,220.0,2026,True
 2026-27,1626168,Trey Lyles,MIN,31.0,81,234.0,2015,False
-2026-27,1630530,Trey Murphy III,NOP,26.0,81,220.0,2021,False
+2026-27,1630530,Trey Murphy III,BKN,26.0,81,220.0,2021,False
 2026-27,1642400,Tristan Enaruna,CLE,25.0,79,220.0,Undrafted,False
 2026-27,1641783,Tristan da Silva,ORL,25.0,80,217.0,2024,False
 2026-27,1629660,Ty Jerome,MEM,29.0,77,195.0,2019,False
