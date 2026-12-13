@@ -26,7 +26,7 @@ Through 23 games of 2026-27, the Clippers are -0.1 per 100 possessions in first 
 
 **Answer: Yes.**
 
-Yes: net rating goes from -0.1 in first halves to -12.7 in second halves, a change of -12.2 per 100 possessions. That ranks 28th of 30 (league average change -0.1, so most teams barely move), and second halves were worse in 13 of 23 games. It is not regression from a hot start: first-half eFG% (0.536) was not above the league average (0.537). Sample: 23 games (46 halves), so treat every number here as a lead, not a settled rate. The 90% bootstrap interval for the net-rating change (resampling games) is -24.9 to -0.7, which excludes zero.
+Yes: net rating goes from -0.1 in first halves to -12.7 in second halves, a change of -12.2 per 100 possessions. That ranks 28th of 30 (league average change -0.1, so most teams barely move), and second halves were worse in 13 of 23 games. It is not regression from a hot start: first-half eFG% (0.536) was not above the league average (0.538). Sample: 23 games (46 halves), so treat every number here as a lead, not a settled rate. The 90% bootstrap interval for the net-rating change (resampling games) is -24.9 to -0.7, which excludes zero.
 
 ![margin_small_multiples.png](figures/margin_small_multiples.png)
 
@@ -48,8 +48,8 @@ Yes: net rating goes from -0.1 in first halves to -12.7 in second halves, a chan
 
 | half | clippers_efg | league_avg_efg | clippers_minus_league | clippers_prior_season_efg |
 |---|---|---|---|---|
-| H1 | 0.536 | 0.537 | -0.001 | 0.549 |
-| H2 | 0.535 | 0.535 | 0.000 | 0.569 |
+| H1 | 0.536 | 0.538 | -0.001 | 0.549 |
+| H2 | 0.535 | 0.536 | -0.000 | 0.569 |
 
 ## H2. Turnovers drive it
 
@@ -114,7 +114,7 @@ Partly: Darius Garland is the team's biggest single source of second-half turnov
 
 **Answer: Minor (3% of the swing).**
 
-Fouling is a minor part of the collapse on the scoreboard, and it is a chronic habit rather than a new one. Team fouls go from 195 to 237 and opponent free-throw rate from 0.243 to 0.299 (change ranked 13th of 30; last season 28th). But 22 of the second-half fouls were late fouls by a team already behind (38 opponent FTA) - a consequence of losing, not a cause. Without those and without the TOR game, the rise is +0.003, close to last season's +0.068 (same adjustments). The Clippers also get to the line more after halftime (189 -> 242 made), so in the decomposition free throws net -4.6 points of the -138 (3%), -0.2 per game vs -0.8 per game last season. Sample: 23 games (46 halves), so treat every number here as a lead, not a settled rate.
+Fouling is a minor part of the collapse on the scoreboard, and it is a chronic habit rather than a new one. Team fouls go from 195 to 237 and opponent free-throw rate from 0.243 to 0.299 (change ranked 12th of 30; last season 28th). But 22 of the second-half fouls were late fouls by a team already behind (38 opponent FTA) - a consequence of losing, not a cause. Without those and without the TOR game, the rise is +0.003, close to last season's +0.068 (same adjustments). The Clippers also get to the line more after halftime (189 -> 242 made), so in the decomposition free throws net -4.6 points of the -138 (3%), -0.2 per game vs -0.8 per game last season. Sample: 23 games (46 halves), so treat every number here as a lead, not a settled rate.
 
 ![half_team_stats.png](figures/half_team_stats.png)
 
@@ -150,7 +150,7 @@ Fouling is a minor part of the collapse on the scoreboard, and it is a chronic h
 
 **Answer: Mostly yes, but it is the Clippers' shooting, not the opponents'.**
 
-Mostly yes, but it is the Clippers' shooting, not the opponents'. Clippers eFG% falls from 0.536 to 0.535 (-0.001; 90% interval -0.044 to +0.041), the 18th-largest drop in the league, and 3P% from 0.393 to 0.355. Opponents shoot better after halftime (0.528 -> 0.586; interval +0.015 to +0.102), so the answer to 'do opponents just shoot better after halftime?' is yes. In the decomposition, Clippers shooting accounts for -1.3 of the -138-point swing; the other factors roughly cancel (opponent shooting -117.3, turnovers -37.9, rebounding +15.3, free throws -4.6, unattributed +3.2). Offensive rebounds allowed rise (0.275 -> 0.299, change ranked 22nd), worth +15.3 points net; pace barely moves (100.6 -> 97.9). Last season the same shooting factor was +1.6 points per game; this season it is -0.1. Sample: 23 games (46 halves), so treat every number here as a lead, not a settled rate.
+Mostly yes, but it is the Clippers' shooting, not the opponents'. Clippers eFG% falls from 0.536 to 0.535 (-0.001; 90% interval -0.044 to +0.041), the 18th-largest drop in the league, and 3P% from 0.393 to 0.355. Opponents shoot better after halftime (0.528 -> 0.586; interval +0.015 to +0.102), so the answer to 'do opponents just shoot better after halftime?' is yes. In the decomposition, Clippers shooting accounts for -1.3 of the -138-point swing; the other factors roughly cancel (opponent shooting -117.3, turnovers -37.9, rebounding +15.3, free throws -4.6, unattributed +3.2). Offensive rebounds allowed rise (0.275 -> 0.299, change ranked 21st), worth +15.3 points net; pace barely moves (100.6 -> 97.9). Last season the same shooting factor was +1.6 points per game; this season it is -0.1. Sample: 23 games (46 halves), so treat every number here as a lead, not a settled rate.
 
 ![half_team_stats.png](figures/half_team_stats.png)
 
@@ -234,7 +234,7 @@ Last season the Clippers were essentially even after halftime (+0.5 per game in 
 
 ## Methodology
 
-- **Data.** Every 2026-27 and 2025-26 Clippers regular-season game from stats.nba.com via `nba_api`: game logs, box scores filtered to each half (`BoxScoreTraditionalV3`, `AdvancedV3`, `MiscV3`), play-by-play, on/off and lineup dashboards by period, and league-wide team dashboards by period for ranks. 2026-27 data through 2026-12-10; analyzed on 2026-12-12.
+- **Data.** Every 2026-27 and 2025-26 Clippers regular-season game from stats.nba.com via `nba_api`: game logs, box scores filtered to each half (`BoxScoreTraditionalV3`, `AdvancedV3`, `MiscV3`), play-by-play, on/off and lineup dashboards by period, and league-wide team dashboards by period for ranks. 2026-27 data through 2026-12-10; analyzed on 2026-12-13.
 - **Halves.** Period filters on the V3 box-score endpoints are only honoured with `range_type=1`; without it they silently return the full game. Every pull checks that H1 + H2 (+ OT) equals the full-game box score, that play-by-play final scores match, and that the halftime margin from play-by-play matches the H1 box score. Overtime is kept separate and excluded from 1H vs 2H comparisons.
 - **Rates.** All rates (eFG%, TOV%, FT rate, ratings) are recomputed from summed counts, never averaged across games. Possessions follow the NBA's box-score estimate.
 - **Attribution.** Points = 2 x eFG% x FGA + FTM for each side, and the change from first to second half is split exactly with the midpoint rule; shot volume is then split with FGA = possessions + OREB - TOV - free-throw trips. The factors sum exactly to the change in margin. What can't be placed is reported as "unattributed" rather than folded into another factor. It describes where the points went, not why.
