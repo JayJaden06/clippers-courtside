@@ -601,6 +601,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1643512,Allen Graves,TOR,20.0,80,225.0,2026,True
 2026-27,1630578,Alperen Sengun,HOU,24.0,83,271.0,2021,False
 2026-27,1643813,Alpha Diallo,DEN,29.0,79,210.0,Undrafted,False
+2026-27,1642873,Amari Williams,BOS,24.0,83,269.0,2025,False
 2026-27,1641708,Amen Thompson,HOU,23.0,79,227.0,2023,False
 2026-27,203083,Andre Drummond,NYK,33.0,82,279.0,2012,False
 2026-27,1629614,Andrew Nembhard,IND,26.0,76,191.0,2022,False
@@ -1028,6 +1029,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,203501,Tim Hardaway Jr.,MIA,34.0,77,205.0,2013,False
 2026-27,1643591,Tobe Awaka,CHI,22.0,80,250.0,Undrafted,False
 2026-27,1643588,Tobi Lawal,DAL,23.0,79,215.0,2026,True
+2026-27,202699,Tobias Harris,SAS,34.0,80,226.0,2011,False
 2026-27,1642449,Tolu Smith,DET,26.0,83,,Undrafted,False
 2026-27,1628396,Tony Bradley,UTA,28.0,82,248.0,2017,False
 2026-27,1641739,Toumani Camara,POR,26.0,79,230.0,2023,False

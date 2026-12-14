@@ -1,11 +1,11 @@
 metric,H1,H2
-Team fouls,195.0,237.0
-Late fouls while trailing,0.0,22.0
-Opponent FTA,247.0,298.0
-Opponent FTA from late fouls,0.0,38.0
-Opponent FT rate,0.2429,0.2989
-Opponent FT rate excl. late fouls,0.2429,0.2608
-Opponent FT rate excl. late fouls and TOR,0.2451,0.2479
-Opponent FTM,182.0,222.0
-Clippers FTM,189.0,242.0
-Minutes opponent in bonus,111.4667,138.4817
+Team fouls,206.0,246.0
+Late fouls while trailing,0.0,23.0
+Opponent FTA,259.0,312.0
+Opponent FTA from late fouls,0.0,40.0
+Opponent FT rate,0.2448,0.3006
+Opponent FT rate excl. late fouls,0.2448,0.262
+Opponent FT rate excl. late fouls and TOR,0.247,0.2497
+Opponent FTM,190.0,231.0
+Clippers FTM,195.0,246.0
+Minutes opponent in bonus,119.3333,143.1817
