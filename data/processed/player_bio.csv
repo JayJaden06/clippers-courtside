@@ -722,6 +722,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1627827,Dorian Finney-Smith,ATL,33.0,79,220.0,Undrafted,False
 2026-27,1642962,Drake Powell,BKN,21.0,78,212.0,2025,False
 2026-27,203110,Draymond Green,GSW,36.0,78,240.0,2012,False
+2026-27,1631166,Drew Timme,PHX,26.0,81,235.0,Undrafted,False
 2026-27,1630696,Dru Smith,MIA,28.0,74,200.0,Undrafted,False
 2026-27,1629130,Duncan Robinson,DET,32.0,79,215.0,Undrafted,False
 2026-27,1641871,Duop Reath,PHX,30.0,82,245.0,Undrafted,False
@@ -789,6 +790,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1630188,Jalen Smith,CHI,26.0,81,244.0,2020,False
 2026-27,1630591,Jalen Suggs,ORL,25.0,77,207.0,2021,False
 2026-27,1631114,Jalen Williams,OKC,25.0,77,211.0,2022,False
+2026-27,1630592,Jalen Wilson,ATL,26.0,78,220.0,2023,False
 2026-27,1631288,Jamal Cain,ORL,27.0,79,207.0,Undrafted,False
 2026-27,1627750,Jamal Murray,DEN,29.0,76,215.0,2016,False
 2026-27,1642347,Jamal Shead,TOR,24.0,73,200.0,2024,False
@@ -825,6 +827,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,203954,Joel Embiid,PHI,32.0,84,270.0,2014,False
 2026-27,1628381,John Collins,DET,29.0,81,226.0,2017,False
 2026-27,1642910,John Tonje,POR,25.0,76,218.0,2025,False
+2026-27,1642578,John Ukomadu,WAS,25.0,79,195.0,Undrafted,False
 2026-27,1641780,Johni Broome,MIN,24.0,81,244.0,2025,False
 2026-27,1643265,Jonas Aidoo,UTA,24.0,83,240.0,Undrafted,False
 2026-27,1630228,Jonathan Kuminga,MIN,24.0,79,225.0,2021,False
