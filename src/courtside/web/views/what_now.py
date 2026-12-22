@@ -12,6 +12,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from courtside.viz import dashboard_data as D
 from courtside.viz import graphics as G
 from courtside.viz import halftime as H
 from courtside.viz import whatnow as W
@@ -317,7 +318,8 @@ def page_whatnow() -> None:
                     f'<div class="hold-need">{a.need}</div></div>', unsafe_allow_html=True)
 
     # ------------------------------------------------------------ who plays well after halftime
-    well = H.playing_well(W.rotation(data.player_box, data.onoff, data.bio, season_now, settings.team_abbreviation)
+    well = H.playing_well(D.on_roster(W.rotation(data.player_box, data.onoff, data.bio, season_now,
+                                                 settings.team_abbreviation), data.roster)
                           if len(data.onoff) else None)
     thin = int((well["h2_mpg"].round() < THIN_MINUTES).sum()) if len(well) else 0  # as the cards show it
     section("Who plays well after halftime", "well",
