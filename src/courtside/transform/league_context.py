@@ -76,12 +76,17 @@ def half_ranks(league: pd.DataFrame, team_id: int) -> pd.DataFrame:
     return out.sort_values(["season", "metric", "split", "rank"]).reset_index(drop=True)
 
 
+POSS_SLACK = 1.0  # possessions a season-half: the NBA's two sources can disagree by one (a late revision)
+
+
 def check_against_box(league: pd.DataFrame, game_halves: pd.DataFrame, team_id: int) -> None:
-    """The team's league-dashboard points and possessions per half must equal our box-score totals."""
+    """The team's league-dashboard points per half must equal our box-score totals exactly, and possessions
+    must agree to within one. Points are counted the same way in both sources; possessions are each source's
+    own count, and in Dec 2026 they settled one apart for a season-half, which stopped every refresh."""
     h = team_halves(league)
     mine = h[h["team_id"] == team_id].set_index(["season", "split"])[["pts", "poss"]]
     gh = game_halves[game_halves["split"].astype(str).isin(["H1", "H2"])].assign(split=lambda d: d["split"].astype(str))
     box = gh.groupby(["season", "split"])[["pts", "possessions"]].sum().rename(columns={"possessions": "poss"})
     diff = (mine - box.reindex(mine.index)).abs()
-    if (diff > 0).any(axis=None):
+    if (diff["pts"] > 0).any() or (diff["poss"] > POSS_SLACK).any():
         raise ValueError(f"league dashboard != box score totals:\n{diff}")

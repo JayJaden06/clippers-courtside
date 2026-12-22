@@ -69,7 +69,8 @@ def test_on_the_committed_data():
 
     sf = W.starting_five(pb, lu, season, "LAC")
     assert len(sf.names) == 5 and sf.games_together >= 1
-    assert sf.not_the_problem == (sf.h2_min > 0 and sf.h2_net >= sf.rest_h2_net + W.STARTERS_MARGIN)
+    # "not the problem" needs the starters' edge to clear both the margin and the normal swing
+    assert sf.not_the_problem == (sf.h2_min > 0 and sf.h2_net - sf.rest_h2_net >= max(W.STARTERS_MARGIN, sf.swing))
     # Starters + everyone else = all 192 second-half minutes (8 games x 24).
     assert sf.h2_min + sf.rest_h2_min == pytest.approx(24 * analysis["meta"]["games"], abs=0.5)
 
