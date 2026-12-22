@@ -239,6 +239,41 @@ def game_turnovers(turnovers: pd.DataFrame, game_id: str) -> pd.DataFrame:
 ZONE_ORDER = ["At the rim", "Short range", "Mid-range", "Three"]
 
 
+def on_roster(df: pd.DataFrame | None, roster: pd.DataFrame) -> pd.DataFrame | None:
+    """Only the rows for players on today's roster, by player_id: advice about the next games can't lean on
+    someone who has been traded. With no roster loaded (or no player_id column), the rows come back as they are."""
+    if df is None or not len(df) or not len(roster) or "player_id" not in df.columns:
+        return df
+    ids = set(pd.to_numeric(roster["player_id"], errors="coerce").dropna().astype(int))
+    return df[pd.to_numeric(df["player_id"], errors="coerce").isin(ids)]
+
+
+NEW_MINUTES = 60  # a newcomer's team minutes before the game plan can lean on him (its own threshold)
+
+
+def roster_changes(roster: pd.DataFrame, player_box: pd.DataFrame, games: pd.DataFrame, season: str,
+                   team: str) -> tuple[list[str], list[str]]:
+    """(gone, new) this season, by name: who played for the team but isn't on today's roster, and who joined
+    after the season's first game and has under NEW_MINUTES for the team so far."""
+    if not len(roster):
+        return [], []
+    b = player_box[(player_box["season"] == season) & (player_box["team_abbreviation"] == team)
+                   & (player_box["split"].astype(str) == "FULL") & (player_box["minutes"] > 0)]
+    ids = set(pd.to_numeric(roster["player_id"], errors="coerce").dropna().astype(int))
+    gone = sorted(b.loc[~b["player_id"].astype(int).isin(ids), "player_name"].unique())
+    played = games.loc[games["season"] == season, "game_date"]
+    start = pd.to_datetime(played).min() if len(played) else None
+    mins = b.groupby("player_id")["minutes"].sum()
+    new = []
+    for r in roster.itertuples():
+        m = re.search(r"(\d{2}/\d{2}/\d{2})", str(getattr(r, "how_acquired", "")))
+        joined = pd.to_datetime(m.group(1), format="%m/%d/%y") if m else None
+        if joined is not None and start is not None and joined > start \
+                and mins.get(int(r.player_id), 0) < NEW_MINUTES:
+            new.append(r.player_name)
+    return gone, new
+
+
 def shot_zones(shots: pd.DataFrame, season: str) -> pd.DataFrame:
     """Shooting by zone before and after halftime: made share and attempts, in ZONE_ORDER."""
     s = shots[(shots["season"] == season) & shots["half"].isin(["H1", "H2"])]
