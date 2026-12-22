@@ -584,7 +584,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1643407,AJ Dybantsa,WAS,19.0,81,210.0,2026,True
 2026-27,1631260,AJ Green,MIL,27.0,76,190.0,Undrafted,False
 2026-27,1642358,AJ Johnson,NOP,22.0,78,175.0,2024,False
-2026-27,203932,Aaron Gordon,DEN,31.0,80,235.0,2014,False
+2026-27,203932,Aaron Gordon,LAC,31.0,80,235.0,2014,False
 2026-27,1630174,Aaron Nesmith,IND,27.0,77,215.0,2020,False
 2026-27,1630598,Aaron Wiggins,ATL,27.0,77,190.0,2021,False
 2026-27,1642846,Ace Bailey,UTA,20.0,81,200.0,2025,False
@@ -623,7 +623,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1631097,Bennedict Mathurin,NOP,24.0,77,222.0,2022,False
 2026-27,1642892,Bennett Stirtz,OKC,23.0,75,180.0,2026,True
 2026-27,1641731,Bilal Coulibaly,WAS,22.0,79,195.0,2023,False
-2026-27,1631104,Blake Wesley,LAC,23.0,76,190.0,2022,False
+2026-27,1631104,Blake Wesley,IND,23.0,76,190.0,2022,False
 2026-27,1626171,Bobby Portis Jr.,MIA,31.0,82,250.0,2015,False
 2026-27,203992,Bogdan Bogdanović,HOU,34.0,77,231.0,2014,False
 2026-27,1642881,Bogoljub Marković,MIL,21.0,82,210.0,2025,False
@@ -643,7 +643,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1643624,Bryce Hopkins,DEN,24.0,79,225.0,2026,True
 2026-27,1631121,Bryce McGowens,NOP,24.0,78,202.0,2022,False
 2026-27,1642267,Bub Carrington,WAS,21.0,76,190.0,2024,False
-2026-27,1627741,Buddy Hield,CHI,33.0,77,220.0,2016,False
+2026-27,1627741,Buddy Hield,CHI,34.0,77,220.0,2016,False
 2026-27,203468,CJ McCollum,ATL,35.0,74,190.0,2013,False
 2026-27,1630595,Cade Cunningham,DET,25.0,78,220.0,2021,False
 2026-27,1631126,Caleb Love,PHI,25.0,75,212.0,Undrafted,False
@@ -663,7 +663,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1642907,Cedric Coward,MEM,23.0,78,206.0,2025,False
 2026-27,1643052,Chaney Johnson,BKN,24.0,79,235.0,Undrafted,False
 2026-27,1629646,Charles Bassey,GSW,26.0,81,244.0,2021,False
-2026-27,1642404,Chaz Lanier,DET,24.0,76,206.0,2025,False
+2026-27,1642404,Chaz Lanier,DET,25.0,76,206.0,2025,False
 2026-27,1631096,Chet Holmgren,OKC,24.0,85,208.0,2022,False
 2026-27,1643416,Chris Cenac Jr.,BOS,19.0,83,240.0,2026,True
 2026-27,1643024,Chris Mañon,LAL,25.0,76,209.0,Undrafted,False
@@ -677,7 +677,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1631221,Collin Gillespie,PHX,27.0,73,195.0,Undrafted,False
 2026-27,1642867,Collin Murray-Boyles,TOR,21.0,79,245.0,2025,False
 2026-27,1629012,Collin Sexton,LAL,27.0,73,190.0,2018,False
-2026-27,1642843,Cooper Flagg,DAL,19.0,82,205.0,2025,False
+2026-27,1642843,Cooper Flagg,DAL,20.0,82,205.0,2025,False
 2026-27,1630557,Corey Kispert,ATL,27.0,78,224.0,2021,False
 2026-27,1642504,Cormac Ryan,MIL,28.0,77,205.0,Undrafted,False
 2026-27,1641854,Craig Porter Jr.,CLE,26.0,73,194.0,Undrafted,False
@@ -696,7 +696,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1642357,David Jones Garcia,SAS,25.0,76,210.0,Undrafted,False
 2026-27,1630558,Davion Mitchell,MIA,28.0,72,200.0,2021,False
 2026-27,1630549,Day'Ron Sharpe,BKN,25.0,82,265.0,2021,False
-2026-27,1628368,De'Aaron Fox,SAS,28.0,75,185.0,2017,False
+2026-27,1628368,De'Aaron Fox,SAS,29.0,75,185.0,2017,False
 2026-27,1629631,De'Andre Hunter,SAC,29.0,79,221.0,2019,False
 2026-27,1629001,De'Anthony Melton,GSW,28.0,74,199.0,2018,False
 2026-27,201599,DeAndre Jordan,NOP,38.0,83,280.0,2008,False
@@ -707,7 +707,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1630166,Deni Avdija,POR,25.0,80,228.0,2020,False
 2026-27,203471,Dennis Schröder,CHA,33.0,73,175.0,2013,False
 2026-27,1642852,Derik Queen,NOP,21.0,83,225.0,2025,False
-2026-27,1627884,Derrick Jones Jr.,LAC,29.0,78,210.0,Undrafted,False
+2026-27,1627884,Derrick Jones Jr.,DEN,29.0,78,210.0,Undrafted,False
 2026-27,1628401,Derrick White,BOS,32.0,76,200.0,2017,False
 2026-27,1630217,Desmond Bane,ORL,28.0,78,215.0,2020,False
 2026-27,1626164,Devin Booker,PHX,30.0,77,206.0,2015,False
@@ -722,11 +722,12 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1627827,Dorian Finney-Smith,ATL,33.0,79,220.0,Undrafted,False
 2026-27,1642962,Drake Powell,BKN,21.0,78,212.0,2025,False
 2026-27,203110,Draymond Green,GSW,36.0,78,240.0,2012,False
+2026-27,1641809,Drew Peterson,CHI,27.0,80,205.0,Undrafted,False
 2026-27,1631166,Drew Timme,PHX,26.0,81,235.0,Undrafted,False
 2026-27,1630696,Dru Smith,MIA,28.0,74,200.0,Undrafted,False
 2026-27,1629130,Duncan Robinson,DET,32.0,79,215.0,Undrafted,False
 2026-27,1641871,Duop Reath,PHX,30.0,82,245.0,Undrafted,False
-2026-27,1642928,Dylan Cardwell,SAC,24.0,82,255.0,Undrafted,False
+2026-27,1642928,Dylan Cardwell,SAC,25.0,82,255.0,Undrafted,False
 2026-27,1642844,Dylan Harper,SAS,20.0,77,215.0,2025,False
 2026-27,1630700,Dyson Daniels,ATL,23.0,79,199.0,2022,False
 2026-27,1643536,Ebuka Okorie,DET,19.0,74,185.0,2026,True
@@ -738,7 +739,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1643590,Felix Okpara,WAS,22.0,83,235.0,2026,True
 2026-27,1630532,Franz Wagner,ORL,25.0,82,230.0,2021,False
 2026-27,1627832,Fred VanVleet,HOU,32.0,72,213.0,Undrafted,False
-2026-27,1641713,GG Jackson,MEM,21.0,81,210.0,2023,False
+2026-27,1641713,GG Jackson,MEM,22.0,81,210.0,2023,False
 2026-27,1629216,Gabe Vincent,SAC,30.0,74,200.0,Undrafted,False
 2026-27,1627780,Gary Payton II,GSW,34.0,74,192.0,Undrafted,False
 2026-27,1629018,Gary Trent Jr.,MIL,27.0,76,204.0,2018,False
@@ -784,7 +785,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1628973,Jalen Brunson,NYK,30.0,74,190.0,2018,False
 2026-27,1631105,Jalen Duren,DET,23.0,82,250.0,2022,False
 2026-27,1630224,Jalen Green,NOP,24.0,76,186.0,2021,False
-2026-27,1630552,Jalen Johnson,ATL,24.0,80,219.0,2021,False
+2026-27,1630552,Jalen Johnson,ATL,25.0,80,219.0,2021,False
 2026-27,1629618,Jalen Pickett,LAC,27.0,74,202.0,2023,False
 2026-27,1641771,Jalen Slawson,IND,27.0,79,215.0,2023,False
 2026-27,1630188,Jalen Smith,CHI,26.0,81,244.0,2020,False
@@ -805,7 +806,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1629020,Jarred Vanderbilt,LAL,27.0,80,214.0,2018,False
 2026-27,1628386,Jarrett Allen,CLE,28.0,81,250.0,2017,False
 2026-27,1642859,Jase Richardson,ORL,21.0,74,185.0,2025,False
-2026-27,1642914,Javon Small,MEM,23.0,73,190.0,2025,False
+2026-27,1642914,Javon Small,MEM,24.0,73,190.0,2025,False
 2026-27,1629750,Javonte Green,DET,33.0,77,205.0,Undrafted,False
 2026-27,1629637,Jaxson Hayes,UTA,26.0,84,220.0,2019,False
 2026-27,1630643,Jay Huff,IND,29.0,85,240.0,Undrafted,False
@@ -829,6 +830,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1642910,John Tonje,POR,25.0,76,218.0,2025,False
 2026-27,1642578,John Ukomadu,WAS,25.0,79,195.0,Undrafted,False
 2026-27,1641780,Johni Broome,MIN,24.0,81,244.0,2025,False
+2026-27,1642277,Johnny Furphy,IND,22.0,80,200.0,2024,False
 2026-27,1643265,Jonas Aidoo,UTA,24.0,83,240.0,Undrafted,False
 2026-27,1630228,Jonathan Kuminga,MIN,24.0,79,225.0,2021,False
 2026-27,1642367,Jonathan Mogbo,SAC,25.0,79,225.0,2024,False
@@ -883,7 +885,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1641723,Kobe Bufkin,UTA,23.0,77,195.0,2023,False
 2026-27,1642920,Kobe Sanders,LAC,24.0,80,207.0,2025,False
 2026-27,1642851,Kon Knueppel,CHA,21.0,78,230.0,2025,False
-2026-27,1627739,Kris Dunn,LAC,32.0,75,205.0,2016,False
+2026-27,1627739,Kris Dunn,DEN,32.0,75,205.0,2016,False
 2026-27,1631200,Kris Murray,MEM,26.0,80,218.0,2023,False
 2026-27,203937,Kyle Anderson,TOR,33.0,80,230.0,2014,False
 2026-27,1642271,Kyle Filipowski,UTA,23.0,83,250.0,2024,False
@@ -953,7 +955,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1642260,Nikola Topić,OKC,21.0,78,200.0,2024,False
 2026-27,202696,Nikola Vučević,ORL,36.0,83,265.0,2011,False
 2026-27,1642363,Nique Clifford,OKC,24.0,77,210.0,2025,False
-2026-27,1642855,Noa Essengue,CHI,19.0,81,194.0,2025,False
+2026-27,1642855,Noa Essengue,CHI,20.0,81,194.0,2025,False
 2026-27,1641730,Noah Clowney,BKN,22.0,82,240.0,2023,False
 2026-27,1642849,Nolan Traore,BKN,20.0,76,190.0,2025,False
 2026-27,1641807,Norchad Omier,CLE,25.0,77,248.0,Undrafted,False
@@ -995,7 +997,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1641842,Ronald Holland II,DET,21.0,80,206.0,2024,False
 2026-27,1626220,Royce O'Neale,CHA,33.0,78,220.0,Undrafted,False
 2026-27,203497,Rudy Gobert,MIN,34.0,85,258.0,2013,False
-2026-27,1629060,Rui Hachimura,LAC,28.0,80,230.0,2019,False
+2026-27,1629060,Rui Hachimura,DEN,28.0,80,230.0,2019,False
 2026-27,1643553,Ryan Conwell,MIA,22.0,74,215.0,2026,True
 2026-27,1642346,Ryan Dunn,PHX,23.0,79,216.0,2024,False
 2026-27,1641750,Ryan Kalkbrenner,CHA,24.0,85,271.0,2025,False
@@ -1074,7 +1076,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1641744,Zach Edey,MEM,24.0,88,305.0,2024,False
 2026-27,203897,Zach LaVine,SAC,31.0,77,200.0,2014,False
 2026-27,1643113,Zack Austin,CLE,25.0,77,216.0,Undrafted,False
-2026-27,1630192,Zeke Nnaji,DEN,25.0,82,240.0,2020,False
+2026-27,1630192,Zeke Nnaji,LAC,25.0,82,240.0,2020,False
 2026-27,1630533,Ziaire Williams,LAL,25.0,81,185.0,2021,False
 2026-27,1629627,Zion Williamson,NOP,26.0,78,277.0,2019,False
 2026-27,1643544,Zuby Ejiofor,ATL,22.0,80,240.0,2026,True
