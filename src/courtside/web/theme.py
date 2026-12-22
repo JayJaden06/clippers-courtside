@@ -50,6 +50,9 @@ TONE_BADGE = {"yes": ("orange", "The answer"), "partly": ("violet", "Part of it"
 
 
 def signed(v: float, digits: int = 1) -> str:
+    """+1.2 / −1.2 with a real minus sign; a value that rounds to zero reads +0.0, never −0.0."""
+    if round(v, digits) == 0:
+        v = 0.0
     return f"{v:+.{digits}f}".replace("-", "−")
 
 

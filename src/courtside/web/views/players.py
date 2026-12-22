@@ -244,12 +244,19 @@ def page_players() -> None:
     band = st.container(key="band_navy_players")  # the season picker and the key cards share the navy band
     season_p = band.columns([1, 5])[0].selectbox("Season", data.seasons, key="player_season")
     ph = D.player_halves(data.player_stats, season_p)
+    gone = []
+    if season_p == season_now and len(data.roster):  # this season's cards and calls follow today's roster
+        gone = sorted(set(ph["player_name"]) - set(D.on_roster(ph, data.roster)["player_name"]))
+        ph = D.on_roster(ph, data.roster)
     if ph.empty:
         band.info("No players with enough minutes in both halves yet.")
     else:
         with band:
             answer_cards(S.player_cards(ph, focus))
             player_cards(ph, season_p)
+        if gone:
+            st.caption(f"Today's roster only. No longer with the team: {', '.join(gone)}; their games stay in each "
+                       "game's report.")
         h2 = ph[ph["split"] == "H2"].sort_values("tov_share")
         section("Who's losing the ball after halftime?", "who",
                 "The further above the line, the more he gives it away for how much he has it.")

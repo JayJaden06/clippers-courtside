@@ -184,6 +184,18 @@ def _future_label(t: pd.Timestamp, pv, j: int) -> str:
             f"{'next game, ' if j == 0 else ''}{pv.chance:.0%} to win")
 
 
+def _plan_players(pv) -> pd.DataFrame:
+    """The Clippers the keys can lean on: on today's roster and not listed Out for this game."""
+    ctx = current()
+    t = D.on_roster(GP.player_table(ctx.data.player_box, ctx.season_now, ctx.settings.team_abbreviation),
+                    ctx.data.roster)
+    out = pv.team_out if len(getattr(pv, "team_out", pd.DataFrame())) else pd.DataFrame()
+    if len(out) and {"player_name", "status"} <= set(out.columns):
+        gone = set(out.loc[out["status"].astype(str).str.lower() == "out", "player_name"].map(A.name_key))
+        t = t[~t["player_name"].map(A.name_key).isin(gone)]
+    return t
+
+
 def next_up(box, up: pd.DataFrame, previews: list, teams: pd.DataFrame, shooting: float | None) -> None:
     """The next game as a banner: both logos, when and where, the win chance, and the top key to it."""
     ctx = current()
@@ -195,7 +207,7 @@ def next_up(box, up: pd.DataFrame, previews: list, teams: pd.DataFrame, shooting
     pv, g = previews[0], up.iloc[0]
     t = g["tipoff_utc"].tz_convert("America/Los_Angeles")
     opp_id = int(g["away_id"] if pv.home else g["home_id"])
-    players = GP.player_table(data.player_box, season_now, settings.team_abbreviation)
+    players = _plan_players(pv)
     misc = data.team_misc[data.team_misc["season"] == season_now] if len(data.team_misc) else pd.DataFrame(
         columns=["team_id", "opp_pts_paint"])
     keys = GP.game_plan(pv, teams, misc, players, shooting)
@@ -834,10 +846,11 @@ def _game_plan(game: pd.Series, pv, teams: pd.DataFrame, shooting: float | None)
                 f'<div class="hero">Clippers {"vs" if pv.home else "at"} {pv.opponent_name}</div>',
                 unsafe_allow_html=True)
     lac, opp = pv.lac, pv.opp
-    players = GP.player_table(data.player_box, season_now, "LAC")
+    players = _plan_players(pv)
     misc = data.team_misc[data.team_misc["season"] == season_now] if len(data.team_misc) else pd.DataFrame(
         columns=["team_id", "opp_pts_paint"])
     keys = GP.game_plan(pv, teams, misc, players, shooting)
+    gone, new = D.roster_changes(data.roster, data.player_box, data.games, season_now, "LAC")
 
     # ---- the odds, live with the keys picked below
     odds = st.empty()
@@ -865,6 +878,11 @@ def _game_plan(game: pd.Series, pv, teams: pd.DataFrame, shooting: float | None)
     section(f"How to beat the {pv.opponent_name.split(' ')[-1]}", "plan",
             "The keys to this game from both teams' season numbers. Switch them on and the win chance updates "
             "right here.")
+    if gone or new:  # the players named below come from today's roster only
+        st.caption("Players named here are on today's roster and not listed out."
+                   + (f" No longer with the team: {', '.join(gone)}." if gone else "")
+                   + (f" New: {', '.join(new)}, named once they've played {D.NEW_MINUTES} Clippers minutes."
+                      if new else ""))
     live = st.empty()  # the running win chance, filled once the keys are read
     chosen = []
     if keys:
@@ -918,7 +936,7 @@ def _game_plan(game: pd.Series, pv, teams: pd.DataFrame, shooting: float | None)
     defenders = W.defenders(data.matchups, data.hustle, data.bio, season_now, "LAC",
                             min_poss=30) if len(data.matchups) else None
     watch = P.who_to_watch(data.player_season, data.bio, season_now, pv.opponent,
-                           defenders.table if defenders is not None else None)
+                           D.on_roster(defenders.table, data.roster) if defenders is not None else None)
     longs = P.long_rotation(data.player_season, data.bio, season_now, pv.opponent)
     if len(watch):
         section("Matchups: who guards their scorers", "watch",
@@ -956,7 +974,9 @@ def _game_plan(game: pd.Series, pv, teams: pd.DataFrame, shooting: float | None)
                 f'{r.min:.0f} min</div>{guard}<div class="sc-foot"></div></div>')
         st.markdown(f'<div class="scards" style="--cols:{min(len(cards), 3)}">{"".join(cards)}</div>',
                     unsafe_allow_html=True)
-        if len(longs) >= P.LONG_ROTATION:
+        focus_here = (not len(data.roster) or A.name_key(settings.focus_player)
+                      in set(data.roster["player_name"].map(A.name_key)))
+        if len(longs) >= P.LONG_ROTATION and focus_here:
             st.warning(f"{pv.opponent} plays {len(longs)} players between 6'6\" and 6'10\" in its top eight "
                        f"({', '.join(longs)}). {focus_last} turns it over about twice as often against defenders "
                        "that size: get him the ball on the move or off screens.", icon=":material/height:")
