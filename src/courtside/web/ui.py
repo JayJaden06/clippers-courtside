@@ -216,7 +216,7 @@ TOC_LABELS = {
     "reasons": "Ranked reasons", "shots": "Shot map", "theories": "Theories", "changes": "Since last season",
     "whatif": "What if?", "stats": "Every stat", "minutes": "Minutes", "defense": "Defense & size",
     "returning": "Returning players", "garland": "Ball handling", "more": "More evidence", "runs": "How it played out", "decided": "What decided it",
-    "missing": "Who was out", "players": "Who played well", "matchups": "Who guarded whom", "units": "Lineups", "who": "Losing the ball",
+    "missing": "Who was out", "potn": "Player of the night", "players": "Who played well", "matchups": "Who guarded whom", "units": "Lineups", "who": "Losing the ball",
     "sloppier": "Sloppier?", "one": "One player", "plan": "Game plan", "out": "Who's out", "watch": "Their scorers",
     "tape": "Tale of the tape", "teams": "All 30 teams", "ranks": "Every rank",
     # team-stat sections on Blown leads and What now?

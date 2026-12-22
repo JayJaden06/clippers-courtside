@@ -543,6 +543,7 @@ def page_replay() -> None:
 
     # ---- who was out, then who played
     _who_was_out(gid, opp, opp_id_, lines, opp_lines)
+    _player_of_the_night(gid)
     heading("Who played well", "players")
     if len(lines):
         st.markdown('<div class="takeaway">Ranked by Game Score, a one-number summary of a box score (points, '
@@ -672,6 +673,34 @@ TAPE = [  # the matchup, row by row: (label, the Clippers' stat, the opponent's 
     ("Clippers defensive boards vs their offensive boards", "opp_oreb_pct", "oreb_pct"),
     ("Clippers free throws vs their fouling", "ft_rate", "opp_ft_rate"),
 ]
+
+
+def _player_of_the_night(gid: str) -> None:
+    """The game's best Clipper in one wide card: his line, what he did well, what improved, and his halves."""
+    ctx = current()
+    data = ctx.data
+    s = R.player_of_the_night(data.player_box, data.games, gid, "LAC")
+    if s is None:
+        return
+    p = s.line
+    heading("Player of the night", "potn")
+    fg = f"{int(p.fgm)}/{int(p.fga)} FG" + (f" · {int(p.fg3m)}/{int(p.fg3a)} 3PT" if p.fg3a else "")
+    stats = "".join(f"<div><b>{v}</b><span>{k}</span></div>" for v, k in (
+        (int(p.pts), "point" + "s" * bool(p.pts != 1)), (int(p.reb), "rebound" + "s" * bool(p.reb != 1)),
+        (int(p.ast), "assist" + "s" * bool(p.ast != 1)),
+        (f"{p.game_score:.1f}", "Game Score, the team's best")))
+    li = lambda xs: "".join(f"<li>{x}</li>" for x in xs)  # noqa: E731
+    st.markdown(
+        f'<div class="hero-card potn"><div class="hc-photo"><img src="{D.headshot_url(s.player_id)}" alt=""></div>'
+        f'<div class="hc-body"><div class="hc-name">{s.player_name}</div>'
+        f'<div class="hc-n">{fg} · {p.minutes:.0f} min · {signed(p.plus_minus, 0)} on the floor'
+        f'{" · starter" if p.starter else ""}</div><div class="hc-stats">{stats}</div>'
+        f'<div class="potn-notes"><div><h4>What he did well</h4><ul>{li(s.did_well)}</ul></div>'
+        f'<div><h4>Against his last five</h4><ul>{li(s.improved)}</ul></div>'
+        + (f'<div><h4>Before and after halftime</h4><p>{s.halves}</p></div>' if s.halves else "")
+        + '</div></div></div>', unsafe_allow_html=True)
+    st.caption("The top Game Score on the team. Each line compares the night with his own earlier games this "
+               "season, from the box scores.")
 
 
 def _faces(lean: list[tuple[str, int, str]]) -> str:

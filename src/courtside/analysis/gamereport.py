@@ -375,3 +375,118 @@ def verdict(factors: pd.DataFrame, lvs: list[Lever]) -> str:
         return (f"Lost by {-margin:.0f}. Even a normal night on {names} (about {acc:.0f} points) "
                 "wouldn't have covered it.")
     return f"Lost by {-margin:.0f}, with no single part of the game far below normal."
+
+
+# ------------------------------------------------------------------ player of the night
+
+LAST_N = 5  # "his last five": the games before this one that a night is compared with
+WORDS = {2: "two", 3: "three", 4: "four", 5: "five"}
+SHOOT_MIN_FGA = 8  # shots before a shooting night counts as one
+
+
+@dataclass
+class Standout:
+    """The best Clipper of one game (top Game Score), and what stood out, all from the box scores."""
+    player_id: int
+    player_name: str
+    line: pd.Series  # his box score for the game, with reb, game_score and efg
+    did_well: list[str] = field(default_factory=list)  # the night against his own season so far
+    improved: list[str] = field(default_factory=list)  # the night against his last five games
+    halves: str = ""  # before vs after halftime
+    games_before: int = 0
+
+
+def _when(d: pd.Timestamp) -> str:
+    return f"{d:%b} {d.day}"
+
+
+def _num(v: float) -> str:
+    return f"{v:.0f}" if float(v).is_integer() else f"{v:.1f}"
+
+
+def player_of_the_night(player_box: pd.DataFrame, games: pd.DataFrame, game_id: str,
+                        team: str = "LAC") -> Standout | None:
+    """The team's top Game Score in ``game_id``, and how the night compares with his earlier games this season."""
+    lines = player_lines(player_box, game_id, team)
+    if lines.empty:
+        return None
+    p = lines.iloc[0]
+    dates = pd.to_datetime(games.drop_duplicates("game_id").set_index("game_id")["game_date"])
+    day = dates.get(game_id)
+    mine = player_box[(player_box["player_id"] == p.player_id) & (player_box["season"] == p.season)
+                      & (player_box["team_abbreviation"] == team) & (player_box["split"].astype(str) == "FULL")
+                      & (player_box["minutes"] > 0)].copy()
+    mine["date"] = mine["game_id"].map(dates)
+    before = mine[mine["date"] < day].sort_values("date") if day is not None else mine.iloc[0:0]
+    before = before.assign(reb=before["oreb"] + before["dreb"], game_score=game_score(before),
+                           efg=(before["fgm"] + 0.5 * before["fg3m"]) / before["fga"].where(before["fga"] > 0))
+    s = Standout(int(p.player_id), p.player_name, p, games_before=len(before))
+    reb, efg = int(p.reb), p.efg
+
+    # ---- what he did well: the night against his own season so far (biggest gaps first)
+    notes: list[tuple[float, str]] = []
+    if len(before) >= 3 and p.pts > before["pts"].max():
+        notes.append((10, f"Season high: {int(p.pts)} points (his best before was {int(before['pts'].max())})"))
+    elif len(before) and p.pts - before["pts"].mean() >= 5:
+        notes.append(((p.pts - before["pts"].mean()) / 2, f"{int(p.pts)} points, {p.pts - before['pts'].mean():.0f} "
+                      f"more than his average ({before['pts'].mean():.1f})"))
+    if p.fga >= SHOOT_MIN_FGA and efg >= 0.55:
+        shot = f"{int(p.fgm)} of {int(p.fga)}" + (f", {int(p.fg3m)} of {int(p.fg3a)} from three"
+                                                  if p.fg3a >= 3 else "")
+        better = before[(before["fga"] >= SHOOT_MIN_FGA) & (before["efg"] > efg)]
+        since = (f"his best shooting night since {_when(better['date'].iloc[-1])}" if len(better) else
+                 "his best shooting night of the season" if len(before) >= 3 else "")
+        notes.append((8 * efg, f"Efficient: {shot}" + (f", {since}" if since else "")))
+    if reb >= 8 and (not len(before) or reb - before["reb"].mean() >= 3):
+        avg = f", {before['reb'].mean():.1f} is his average" if len(before) else ""
+        notes.append((reb / 2, f"{reb} rebounds ({int(p.oreb)} offensive){avg}"))
+    if p.ast >= 5 and (not len(before) or p.ast - before["ast"].mean() >= 2):
+        notes.append((p.ast / 1.5, f"{int(p.ast)} assists to {int(p.tov)} turnover{'s' if p.tov != 1 else ''}"))
+    if p.stl + p.blk >= 3:
+        parts = [f"{int(v)} {w}{'s' if v != 1 else ''}" for v, w in ((p.stl, "steal"), (p.blk, "block")) if v]
+        notes.append(((p.stl + p.blk) * 1.5, "Defense: " + " and ".join(parts)))
+    if p.tov == 0 and p.fga + p.ast >= 15:
+        notes.append((5, f"No turnovers on {int(p.fga)} shots and {int(p.ast)} assists"))
+    if p.plus_minus >= 10:
+        notes.append((p.plus_minus / 3, f"+{int(p.plus_minus)} with him on the floor"))
+    s.did_well = [t for _, t in sorted(notes, key=lambda n: -n[0])[:3]] or [
+        f"Led the team with a Game Score of {p.game_score:.1f}"]
+
+    # ---- what improved: the night against his last five
+    if not len(before):
+        s.improved = ["His first game for the Clippers this season, so nothing to compare yet."]
+    else:
+        l5 = before.tail(LAST_N)
+        n = len(l5)
+        last = f"his last {WORDS.get(n, n)}" if n > 1 else "his game before"
+        ups: list[tuple[float, str]] = []
+        if p.game_score - l5["game_score"].mean() >= 4:
+            ups.append((p.game_score - l5["game_score"].mean(),
+                        f"Game Score {p.game_score:.1f}, up from {l5['game_score'].mean():.1f} over {last}"))
+        if p.pts - l5["pts"].mean() >= 4:
+            ups.append((p.pts - l5["pts"].mean(), f"{int(p.pts)} points, up from {l5['pts'].mean():.1f} a game over "
+                        f"{last}"))
+        l5_efg = (l5["fgm"].sum() + 0.5 * l5["fg3m"].sum()) / l5["fga"].sum() if l5["fga"].sum() else None
+        if p.fga >= 5 and l5_efg is not None and efg - l5_efg >= 0.08:
+            ups.append((20 * (efg - l5_efg), f"Shot {efg:.0%} (eFG) after {l5_efg:.0%} over {last}"))
+        if l5["tov"].mean() - p.tov >= 1.5:
+            ups.append((l5["tov"].mean() - p.tov, f"{int(p.tov)} turnover{'s' if p.tov != 1 else ''}, down from "
+                        f"{l5['tov'].mean():.1f} a game over {last}"))
+        if p.minutes - l5["minutes"].mean() >= 6:
+            ups.append((1, f"{p.minutes:.0f} minutes, up from {l5['minutes'].mean():.0f} over {last}"))
+        s.improved = [t for _, t in sorted(ups, key=lambda u: -u[0])[:2]] or [
+            f"About his usual night: a Game Score of {l5['game_score'].mean():.1f} a game over {last}."]
+
+    # ---- before and after halftime
+    h = player_box[(player_box["game_id"] == game_id) & (player_box["player_id"] == p.player_id)
+                   & (player_box["split"].astype(str).isin(["H1", "H2"]))].copy()
+    h.index = h["split"].astype(str)
+    if {"H1", "H2"} <= set(h.index):
+        p1, p2 = int(h.loc["H1", "pts"]), int(h.loc["H2", "pts"])
+        pm1, pm2 = h.loc["H1", "plus_minus"], h.loc["H2", "plus_minus"]
+        sign = lambda v: f"{v:+.0f}".replace("-", "\u2212")  # noqa: E731
+        lead = ("Did more after halftime" if p2 > p1 else "Did most of it before halftime" if p1 > p2
+                else "Even across both halves")
+        s.halves = (f"{lead}: {p1} points and {sign(pm1)} on the floor before halftime, "
+                    f"{p2} and {sign(pm2)} after.")
+    return s
