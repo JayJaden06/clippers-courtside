@@ -62,3 +62,8 @@ def test_pages_name_no_traded_player_in_advice():
     assert not at.exception
     cards = " ".join(m.value for m in at.markdown if 'class="rcards"' in m.value)
     assert not any(name in cards for name in gone)  # "who plays well after halftime" is today's roster
+
+
+def test_a_value_that_rounds_to_zero_never_reads_minus_zero():
+    from courtside.web.theme import signed
+    assert signed(-0.04) == "+0.0" and signed(-0.06) == "\u22120.1" and signed(-0.4, 0) == "+0"
