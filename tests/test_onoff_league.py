@@ -128,3 +128,7 @@ def test_check_against_box(league):
     L.check_against_box(league, gh, team_id=1)
     with pytest.raises(ValueError, match="box score"):
         L.check_against_box(league, gh.assign(pts=[560, 501]), team_id=1)
+    # one possession apart is the sources' own disagreement, not a bad box score; two is not
+    L.check_against_box(league, gh.assign(possessions=[501, 500]), team_id=1)
+    with pytest.raises(ValueError, match="box score"):
+        L.check_against_box(league, gh.assign(possessions=[502, 500]), team_id=1)
