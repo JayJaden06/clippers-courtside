@@ -691,7 +691,7 @@ def _player_of_the_night(gid: str) -> None:
         (f"{p.game_score:.1f}", "Game Score, the team's best")))
     li = lambda xs: "".join(f"<li>{x}</li>" for x in xs)  # noqa: E731
     st.markdown(
-        f'<div class="hero-card potn"><div class="hc-photo"><img src="{D.headshot_url(s.player_id)}" alt=""></div>'
+        f'<div class="hero-card potn"><div class="hc-photo"><img src="{D.headshot_url(s.player_id, small=False)}" alt=""></div>'
         f'<div class="hc-body"><div class="hc-name">{s.player_name}</div>'
         f'<div class="hc-n">{fg} · {p.minutes:.0f} min · {signed(p.plus_minus, 0)} on the floor'
         f'{" · starter" if p.starter else ""}</div><div class="hc-stats">{stats}</div>'
