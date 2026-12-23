@@ -9,7 +9,8 @@ report, and pushes the result to main. Streamlit Community Cloud redeploys the d
 that push. It runs on this PC rather than on GitHub because stats.nba.com blocks cloud servers.
 
 It is careful with your work:
-- it skips (and logs why) if the repo isn't on main or has uncommitted changes;
+- it skips (and logs why) if the repo isn't on main or has uncommitted changes outside data\ and
+  reports\; changes only there are an earlier run's unfinished output, so it discards them and runs;
 - it commits only when there's a new game, newly published tracking data, new results
   elsewhere in the league (for the next-game odds) or a change to the injury report for a
   Clippers game, and otherwise throws away the date-only
@@ -62,9 +63,17 @@ try {
         Write-Log "Skipped: the repo is on branch '$branch', not main. Nothing changed."
         exit 0
     }
-    if (git status --porcelain) {
-        Write-Log "Skipped: there are uncommitted changes. Nothing changed."
-        exit 0
+    $dirty = @(git status --porcelain)
+    if ($dirty) {
+        # A run that was cut off (the PC slept, the task hit its time limit) leaves half-built data behind.
+        # Those files are the refresh's own output, so clear them and go on; anything else is your work.
+        $yours = @($dirty | Where-Object { $_.Substring(3).Trim('"') -notmatch '^(data|reports)/' })
+        if ($yours) {
+            Write-Log "Skipped: there are uncommitted changes. Nothing changed."
+            exit 0
+        }
+        Write-Log "Clearing $($dirty.Count) data/report file(s) left by an unfinished run."
+        Restore-Data
     }
     $stamp = Join-Path $logDir ".last-run"
     if (-not $Force -and (Test-Path $stamp) -and ((Get-Date) - (Get-Item $stamp).LastWriteTime).TotalMinutes -lt 30) {
