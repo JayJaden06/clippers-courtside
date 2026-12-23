@@ -24,5 +24,6 @@ game_id,opponent_abbreviation,tov_h1,tov_h2,opp_pts_off_tov_h1,opp_pts_off_tov_h
 0022600369,CHA,7.0,4.0,4.0,8.0,-1.0,-22.0,blown_lead,False
 0022600385,MIA,11.0,8.0,15.0,9.0,-5.0,-6.0,blown_lead,False
 0022600409,IND,4.0,5.0,8.0,12.0,0.0,-8.0,never_led_big,False
+0022600419,DEN,8.0,11.0,9.0,16.0,-15.0,-23.0,never_led_big,False
 0022601209,MIN,10.0,14.0,9.0,22.0,-6.0,5.0,never_led_big,False
 0022601226,HOU,4.0,9.0,8.0,14.0,-15.0,1.0,never_led_big,False
