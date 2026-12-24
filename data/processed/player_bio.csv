@@ -850,6 +850,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1643538,Joshua Jefferson,BKN,23.0,80,250.0,2026,True
 2026-27,201950,Jrue Holiday,POR,36.0,76,220.0,2009,False
 2026-27,1630577,Julian Champagnie,SAS,25.0,79,217.0,Undrafted,False
+2026-27,1641763,Julian Phillips,HOU,23.0,79,205.0,2023,False
 2026-27,1642882,Julian Reese,NOP,23.0,83,230.0,Undrafted,False
 2026-27,1631124,Julian Strawther,DEN,24.0,78,205.0,2023,False
 2026-27,203944,Julius Randle,BKN,32.0,81,256.0,2014,False
@@ -982,6 +983,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1631250,Pete Nance,MIL,26.0,81,225.0,Undrafted,False
 2026-27,1631212,Peyton Watson,CLE,24.0,79,215.0,2022,False
 2026-27,1630173,Precious Achiuwa,SAC,27.0,80,243.0,2020,False
+2026-27,1643595,Quadir Copeland,HOU,23.0,77,214.0,Undrafted,False
 2026-27,1629656,Quentin Grimes,LAL,26.0,76,207.0,2021,False
 2026-27,1631245,Quenton Jackson,IND,28.0,76,173.0,Undrafted,False
 2026-27,1642366,Quinten Post,MEM,26.0,84,238.0,2024,False
@@ -1056,6 +1058,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1629639,Tyler Herro,MIL,26.0,77,195.0,2019,False
 2026-27,1642278,Tyler Kolek,NYK,25.0,74,195.0,2024,False
 2026-27,1643589,Tyler Nickel,NYK,23.0,79,220.0,2026,True
+2026-27,1642615,Tyreke Key,TOR,28.0,73,207.0,Undrafted,False
 2026-27,1630169,Tyrese Haliburton,IND,26.0,77,185.0,2020,False
 2026-27,1630178,Tyrese Maxey,PHI,26.0,74,200.0,2020,False
 2026-27,1642878,Tyrese Proctor,CLE,22.0,76,185.0,2025,False
@@ -1066,7 +1069,7 @@ season,player_id,player_name,team_abbreviation,age,height_in,weight_lb,draft_yea
 2026-27,1631117,Walker Kessler,LAL,25.0,85,245.0,2022,False
 2026-27,1642383,Walter Clayton Jr.,DAL,23.0,75,195.0,2025,False
 2026-27,1628976,Wendell Carter Jr.,ORL,27.0,82,262.0,2018,False
-2026-27,1642954,Will Richard,GSW,23.0,75,210.0,2025,False
+2026-27,1642954,Will Richard,GSW,24.0,75,210.0,2025,False
 2026-27,1642860,Will Riley,WAS,20.0,81,180.0,2025,False
 2026-27,1642905,Yang Hansen,POR,21.0,85,270.0,2025,False
 2026-27,1642949,Yanic Konan Niederhäuser,LAC,23.0,83,242.0,2025,False
