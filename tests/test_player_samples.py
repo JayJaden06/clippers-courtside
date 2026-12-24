@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -47,4 +48,5 @@ def test_every_player_renders_without_nan():
         at.selectbox(key="player_pick").set_value(name).run()
         assert not at.exception, (name, at.exception[0].value)
         html = " ".join(m.value for m in at.markdown)
-        assert "nan" not in html.lower().replace("fernando", ""), name
+        # a whole word, so names like Fernando or Konan don't trip it
+        assert not re.search(r"\bnan\b", html, re.IGNORECASE), name
