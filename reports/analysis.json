@@ -5,21 +5,21 @@
     "games": 29,
     "focus_player": "Darius Garland",
     "team": "LAC",
-    "analyzed_on": "2026-12-24",
+    "analyzed_on": "2026-12-25",
     "lead_threshold": 8
   },
   "results": [
     {
       "id": "H1",
       "title": "The second-half collapse is real",
-      "verdict": "Yes: net rating goes from +0.6 in first halves to -15.6 in second halves, a change of -16.2 per 100 possessions. That ranks 28th of 30 (league average change -0.1, so most teams barely move), and second halves were worse in 19 of 29 games. Some of it is regression: first-half eFG% was 0.538 (13th in the league, +0.000 vs the league's first-half average). But the second half (0.519, 24th) is -0.019 below the league's second-half average, so the drop overshoots a return to normal. Opponents were cold early (0.530 vs 0.538), so part of the second-half defense numbers is opponents returning to normal. Sample: 29 games (58 halves), so treat every number here as a lead, not a settled rate. The 90% bootstrap interval for the net-rating change (resampling games) is -26.4 to -6.2, which excludes zero.",
+      "verdict": "Yes: net rating goes from +0.6 in first halves to -15.6 in second halves, a change of -16.2 per 100 possessions. That ranks 28th of 30 (league average change -0.1, so most teams barely move), and second halves were worse in 19 of 29 games. Some of it is regression: first-half eFG% was 0.538 (13th in the league, +0.001 vs the league's first-half average). But the second half (0.519, 24th) is -0.018 below the league's second-half average, so the drop overshoots a return to normal. Opponents were cold early (0.530 vs 0.538), so part of the second-half defense numbers is opponents returning to normal. Sample: 29 games (58 halves), so treat every number here as a lead, not a settled rate. The 90% bootstrap interval for the net-rating change (resampling games) is -26.4 to -6.2, which excludes zero.",
       "chart": "league_rank_dots.png",
       "key": {
         "net_h1": 0.6123,
         "net_h2": -15.6284,
         "net_change": -16.2288,
         "net_change_rank": 28,
-        "league_mean_change": -0.1044,
+        "league_mean_change": -0.101,
         "boot_lo": -26.4471,
         "boot_hi": -6.1651,
         "games_worse": 19,
