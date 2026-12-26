@@ -55,7 +55,7 @@ Yes: net rating goes from +0.6 in first halves to -15.6 in second halves, a chan
 
 **Answer: Contributes (22% of the swing); costlier, not more frequent.**
 
-The turnover factor contributes to the collapse, but not in the way it looks. The Clippers turn it over about as often after halftime (237 vs 232 turnovers including team turnovers; TOV% 20th and 23rd of 30 in the two halves, so the rate is a whole-game problem, 18th on the change). What changes is the cost: opponents score 255 points off them in first halves and 341 in second halves (1.08 vs 1.47 per turnover), with live-ball share 49% -> 55% and opponent fast-break points 187 -> 260. In the exact decomposition, lost shots from turnovers account for -50.0 of the -231-point swing (22%); the extra transition scoring shows up inside opponent shooting, which overall got *worse* after halftime. Across games, second-half points off turnovers and second-half margin correlate at r = -0.15, and the change in turnovers vs the change in margin at r = -0.31 (n = 29). Sample: 29 games (58 halves), so treat every number here as a lead, not a settled rate.
+The turnover factor contributes to the collapse, but not in the way it looks. The Clippers turn it over about as often after halftime (237 vs 232 turnovers including team turnovers; TOV% 20th and 24th of 30 in the two halves, so the rate is a whole-game problem, 18th on the change). What changes is the cost: opponents score 255 points off them in first halves and 341 in second halves (1.08 vs 1.47 per turnover), with live-ball share 49% -> 55% and opponent fast-break points 187 -> 260. In the exact decomposition, lost shots from turnovers account for -50.0 of the -231-point swing (22%); the extra transition scoring shows up inside opponent shooting, which overall got *worse* after halftime. Across games, second-half points off turnovers and second-half margin correlate at r = -0.15, and the change in turnovers vs the change in margin at r = -0.31 (n = 29). Sample: 29 games (58 halves), so treat every number here as a lead, not a settled rate.
 
 ![half_team_stats.png](figures/half_team_stats.png)
 
@@ -68,7 +68,7 @@ The turnover factor contributes to the collapse, but not in the way it looks. Th
 | Opponent points off turnovers (official) | 255 | 341 |
 | Opponent points per turnover | 1.076 | 1.470 |
 | Opponent fast-break points | 187 | 260 |
-| TOV% (league rank) | 16.2 (20) | 16.3 (23) |
+| TOV% (league rank) | 16.2 (20) | 16.3 (24) |
 
 <sub>`h2_by_lead_class.csv`</sub>
 
