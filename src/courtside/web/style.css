@@ -212,6 +212,17 @@ table.watch .num {text-align: right; white-space: nowrap}
 .potn-notes ul {margin: 0; padding-left: 1.1rem}
 .potn-notes li, .potn-notes p {font-size: .92rem; line-height: 1.45; color: #2b2f3a; margin: 0 0 .3rem 0}
 @media (max-width: 1100px) {.potn-notes {grid-template-columns: 1fr}}
+.mip-lead {font-size: .95rem; line-height: 1.45; color: #2b2f3a; margin: .7rem 0 .6rem 0; max-width: 62ch}
+.hero-card table.mip-table {border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .9rem; min-width: 22rem;
+                 background: transparent; box-shadow: none; margin: 0}
+.hero-card table.mip-table th, .hero-card table.mip-table td {padding: .3rem 1.1rem .3rem 0; border: none !important; text-align: left;
+    font-family: inherit; font-weight: 400; color: #77746d; background: transparent !important}
+.hero-card table.mip-table tbody tr th, .hero-card table.mip-table tbody tr td {border-top: 1px solid #ece9e2 !important}
+.hero-card table.mip-table td {text-align: right}
+.hero-card table.mip-table thead th {background: transparent !important; color: #8d8a83; font-size: .72rem; font-weight: 700;
+                          letter-spacing: .06em; text-transform: uppercase; padding-bottom: .35rem}
+.hero-card table.mip-table thead th:not(:first-child) {text-align: right}
+.hero-card table.mip-table tr.up th, .hero-card table.mip-table tr.up td:first-of-type {color: #13213f; font-weight: 700}
 /* small samples: the number is shown but dimmed, so it doesn't read as a finding */
 .hc-stats b.hc-few {color: #8d8a83}
 .pc-stats b.few {color: #9a978f}

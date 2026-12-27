@@ -490,3 +490,103 @@ def player_of_the_night(player_box: pd.DataFrame, games: pd.DataFrame, game_id: 
         s.halves = (f"{lead}: {p1} points and {sign(pm1)} on the floor before halftime, "
                     f"{p2} and {sign(pm2)} after.")
     return s
+
+
+# ------------------------------------------------------------------ most improved of the night
+
+MIP_MIN_GAMES = 5  # earlier games this season before a player has a season to beat
+MIP_MIN_MINUTES = 15  # minutes in this game before a night can count
+MIP_ROTATION_MINUTES = 10  # average minutes that put a player in the rotation the season is judged against
+MIP_MIN_JUMP = 5.0  # Game Score above his season average, at the least
+MIP_SD_FLOOR = 3.0  # a steady player's spread is taken as at least this, so one ordinary bump isn't a breakout
+
+
+@dataclass
+class Breakout:
+    """The Clipper who'd had the quietest season of those who played well, and how far the night beat it."""
+    player_id: int
+    player_name: str
+    line: pd.Series  # his box score for the game, with reb, game_score and efg
+    season_gs: float  # his average Game Score in his earlier games this season
+    games_before: int
+    rank: int  # where that average put him in the rotation (1 = best)
+    rotation: int
+    best: str  # "His best game of the season", "His best game since Nov 20", ...
+    rows: list[tuple[str, str, str, bool]] = field(default_factory=list)  # stat, tonight, season average, better?
+
+
+def _ord(n: int) -> str:
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def most_improved(player_box: pd.DataFrame, games: pd.DataFrame, game_id: str, team: str = "LAC",
+                  skip: int | None = None) -> Breakout | None:
+    """The player whose night most beat his season so far, among those whose season had been below the rotation's
+    middle. "Season so far" is every earlier game he played for ``team`` this season, judged on Game Score (which
+    counts points, shooting, rebounds, assists, steals, blocks, turnovers and fouls). ``skip`` leaves out one player,
+    the Player of the night. None when nobody with a quiet season had a clearly better night."""
+    lines = player_lines(player_box, game_id, team)
+    if lines.empty:
+        return None
+    season = lines["season"].iloc[0]
+    dates = pd.to_datetime(games.drop_duplicates("game_id").set_index("game_id")["game_date"])
+    day = dates.get(game_id)
+    if day is None:
+        return None
+    b = player_box[(player_box["season"] == season) & (player_box["team_abbreviation"] == team)
+                   & (player_box["split"].astype(str) == "FULL") & (player_box["minutes"] > 0)].copy()
+    b["date"] = b["game_id"].map(dates)
+    b = b[b["date"] < day]
+    if b.empty:
+        return None
+    b["game_score"] = game_score(b)
+    per = b.groupby("player_id").agg(n=("game_score", "size"), gs=("game_score", "mean"),
+                                    sd=("game_score", "std"), mins=("minutes", "mean"))
+    rotation = per[(per["n"] >= MIP_MIN_GAMES) & (per["mins"] >= MIP_ROTATION_MINUTES)].sort_values("gs",
+                                                                                                    ascending=False)
+    if len(rotation) < 4:
+        return None
+    middle = rotation["gs"].median()
+
+    best: tuple[float, pd.Series] | None = None
+    for _, p in lines.iterrows():
+        pid = p.player_id
+        if pid == skip or pid not in rotation.index or p.minutes < MIP_MIN_MINUTES:
+            continue
+        r = rotation.loc[pid]
+        jump = p.game_score - r.gs
+        z = jump / max(r.sd if pd.notna(r.sd) else 0.0, MIP_SD_FLOOR)
+        if r.gs < middle and jump >= MIP_MIN_JUMP and z >= 1 and (best is None or z > best[0]):
+            best = (z, p)
+    if best is None:
+        return None
+
+    p = best[1]
+    r = rotation.loc[p.player_id]
+    mine = b[b["player_id"] == p.player_id].sort_values("date")
+    better = mine[mine["game_score"] >= p.game_score]
+    if better.empty:
+        top = "His best game of the season"
+    elif len(better) <= 2:
+        top = f"His best game since {_when(better['date'].iloc[-1])}"
+    else:
+        top = f"His {_ord(len(better) + 1)} best of {len(mine) + 1} games this season"
+
+    efg_season = (mine["fgm"].sum() + 0.5 * mine["fg3m"].sum()) / mine["fga"].sum() if mine["fga"].sum() else None
+    sign = lambda v: f"{v:+.0f}".replace("-", "\u2212")  # noqa: E731
+    avg = lambda c: mine[c].mean()  # noqa: E731
+    reb_avg = (mine["oreb"] + mine["dreb"]).mean()
+    rows = [("Game Score", f"{p.game_score:.1f}", f"{r.gs:.1f}", True),
+            ("Points", f"{int(p.pts)}", f"{avg('pts'):.1f}", p.pts > avg("pts")),
+            ("Rebounds", f"{int(p.reb)}", f"{reb_avg:.1f}", p.reb > reb_avg),
+            ("Assists", f"{int(p.ast)}", f"{avg('ast'):.1f}", p.ast > avg("ast")),
+            ("Steals + blocks", f"{int(p.stl + p.blk)}", f"{avg('stl') + avg('blk'):.1f}",
+             p.stl + p.blk > avg("stl") + avg("blk")),
+            ("Turnovers", f"{int(p.tov)}", f"{avg('tov'):.1f}", p.tov < avg("tov"))]
+    if p.fga and efg_season is not None:
+        rows.append(("Shooting (eFG)", f"{p.efg:.0%}", f"{efg_season:.0%}", p.efg > efg_season))
+    rows += [("On the floor", sign(p.plus_minus), sign(avg("plus_minus")), p.plus_minus > avg("plus_minus")),
+             ("Minutes", f"{p.minutes:.0f}", f"{avg('minutes'):.0f}", p.minutes > avg("minutes"))]
+    return Breakout(int(p.player_id), p.player_name, p, float(r.gs), int(r.n),
+                    int(list(rotation.index).index(p.player_id)) + 1, len(rotation), top,
+                    [(k, now, was, bool(up)) for k, now, was, up in rows])
