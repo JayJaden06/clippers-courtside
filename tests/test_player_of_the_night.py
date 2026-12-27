@@ -50,6 +50,14 @@ def test_every_played_game_names_the_top_game_score():
     for gid in games.loc[games["season"] == season, "game_id"]:
         s = R.player_of_the_night(box, games, gid)
         lines = R.player_lines(box, gid, "LAC")
-        assert s is not None and s.player_id == int(lines.iloc[0]["player_id"]), gid
+        regular = lines[lines["minutes"] >= R.POTN_MIN_MINUTES]
+        assert s is not None and s.player_id == int((regular if len(regular) else lines).iloc[0]["player_id"]), gid
         assert s.did_well and s.improved, gid
         assert not any("0 block" in t or "0 steal" in t for t in s.did_well), gid
+
+
+def test_the_player_of_the_night_played_fifteen_minutes():
+    rows = [dict(game_id="g0", split="FULL", minutes=30.0, pts=14),
+            dict(game_id="g0", split="FULL", player_id=2, player_name="B Bench", minutes=9.0, pts=16, fgm=7, fga=8)]
+    s = R.player_of_the_night(_box(rows), _games(1), "g0")
+    assert s.player_name == "A Guard"  # the bench player's hot nine minutes had the higher Game Score

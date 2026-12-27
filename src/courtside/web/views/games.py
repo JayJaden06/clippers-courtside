@@ -687,63 +687,67 @@ TAPE = [  # the matchup, row by row: (label, the Clippers' stat, the opponent's 
 ]
 
 
+def _line_text(p: pd.Series) -> str:
+    fg = f"{int(p.fgm)}/{int(p.fga)} FG" + (f" · {int(p.fg3m)}/{int(p.fg3a)} 3PT" if p.fg3a else "")
+    return f'{fg} · {p.minutes:.0f} min · {signed(p.plus_minus, 0)} on the floor{" · starter" if p.starter else ""}'
+
+
+def _pair_card(kicker: str, player_id: int | None, name: str, line: str, body: str) -> str:
+    """One of the two side-by-side cards: a label, the headshot in a banner, the name and line, then the body."""
+    photo = (f'<img src="{D.headshot_url(player_id, small=False)}" alt="">' if player_id is not None else "")
+    return (f'<div class="pair-card"><div class="pc-kicker">{kicker}</div><div class="pair-photo">{photo}</div>'
+            f'<div class="pair-body"><div class="hc-name">{name}</div>'
+            + (f'<div class="hc-n">{line}</div>' if line else "") + f'{body}</div></div>')
+
+
 def _player_of_the_night(gid: str) -> None:
-    """The game's best Clipper in one wide card: his line, what he did well, what improved, and his halves."""
+    """The game's best Clipper (left) and its most improved (right), side by side."""
     ctx = current()
     data = ctx.data
     s = R.player_of_the_night(data.player_box, data.games, gid, "LAC")
     if s is None:
         return
+    heading("Players of the night", "potn")
     p = s.line
-    heading("Player of the night", "potn")
-    fg = f"{int(p.fgm)}/{int(p.fga)} FG" + (f" · {int(p.fg3m)}/{int(p.fg3a)} 3PT" if p.fg3a else "")
     stats = "".join(f"<div><b>{v}</b><span>{k}</span></div>" for v, k in (
         (int(p.pts), "point" + "s" * bool(p.pts != 1)), (int(p.reb), "rebound" + "s" * bool(p.reb != 1)),
-        (int(p.ast), "assist" + "s" * bool(p.ast != 1)),
-        (f"{p.game_score:.1f}", "Game Score, the team's best")))
+        (int(p.ast), "assist" + "s" * bool(p.ast != 1)), (f"{p.game_score:.1f}", "Game Score")))
     li = lambda xs: "".join(f"<li>{x}</li>" for x in xs)  # noqa: E731
-    st.markdown(
-        f'<div class="hero-card potn"><div class="hc-photo"><img src="{D.headshot_url(s.player_id, small=False)}" alt=""></div>'
-        f'<div class="hc-body"><div class="hc-name">{s.player_name}</div>'
-        f'<div class="hc-n">{fg} · {p.minutes:.0f} min · {signed(p.plus_minus, 0)} on the floor'
-        f'{" · starter" if p.starter else ""}</div><div class="hc-stats">{stats}</div>'
-        f'<div class="potn-notes"><div><h4>What he did well</h4><ul>{li(s.did_well)}</ul></div>'
+    left = _pair_card(
+        "Player of the night", s.player_id, s.player_name, _line_text(p),
+        f'<div class="hc-stats">{stats}</div><div class="potn-notes">'
+        f'<div><h4>What he did well</h4><ul>{li(s.did_well)}</ul></div>'
         f'<div><h4>Against his last five</h4><ul>{li(s.improved)}</ul></div>'
-        + (f'<div><h4>Before and after halftime</h4><p>{s.halves}</p></div>' if s.halves else "")
-        + '</div></div></div>', unsafe_allow_html=True)
-    st.caption("The top Game Score on the team. Each line compares the night with his own earlier games this "
-               "season, from the box scores.")
-    _most_improved(gid, s.player_id)
+        + (f'<div><h4>Before and after halftime</h4><p>{s.halves}</p></div>' if s.halves else "") + '</div>')
 
-
-def _most_improved(gid: str, skip: int) -> None:
-    """The Clipper with a quiet season so far who beat it by the most tonight, stat by stat against his averages."""
-    ctx = current()
-    data = ctx.data
-    m = R.most_improved(data.player_box, data.games, gid, "LAC", skip=skip)
-    heading("Most improved of the night", "mip")
+    m = R.most_improved(data.player_box, data.games, gid, "LAC", skip=s.player_id)
     if m is None:
-        st.markdown("Nobody who'd had a quiet season so far clearly beat it tonight.")
-        st.caption(f"The pick needs a player whose average Game Score this season is in the bottom half of the "
-                   f"rotation, after at least {R.MIP_MIN_GAMES} games, who played {R.MIP_MIN_MINUTES}+ minutes and "
-                   f"beat that average by {R.MIP_MIN_JUMP:.0f} or more, well beyond his usual ups and downs.")
-        return
-    p = m.line
-    fg = f"{int(p.fgm)}/{int(p.fga)} FG" + (f" · {int(p.fg3m)}/{int(p.fg3a)} 3PT" if p.fg3a else "")
-    rows = "".join(f'<tr class="{"up" if up else ""}"><th>{k}</th><td>{now}</td><td>{avg}</td></tr>'
-                   for k, now, avg, up in m.rows)
-    st.markdown(
-        f'<div class="hero-card potn mip"><div class="hc-photo"><img src="{D.headshot_url(m.player_id, small=False)}" alt=""></div>'
-        f'<div class="hc-body"><div class="hc-name">{m.player_name}</div>'
-        f'<div class="hc-n">{fg} · {p.minutes:.0f} min · {signed(p.plus_minus, 0)} on the floor'
-        f'{" · starter" if p.starter else ""}</div>'
-        f'<p class="mip-lead">{m.best}: a Game Score of <b>{p.game_score:.1f}</b> against his season average of '
-        f'{m.season_gs:.1f}, which ranked {R._ord(m.rank)} of {m.rotation} in the rotation.</p>'
-        f'<table class="mip-table"><thead><tr><th></th><th>Tonight</th><th>His season</th></tr></thead>'
-        f'<tbody>{rows}</tbody></table></div></div>', unsafe_allow_html=True)
-    st.caption(f"Picked from players whose season had been in the bottom half of the rotation by Game Score, which "
-               f"counts points, shooting, rebounds, assists, steals, blocks, turnovers and fouls. \"His season\" is "
-               f"his {m.games_before} earlier games for the Clippers. Bold rows are the ones he beat.")
+        right = _pair_card("Most improved", None, "No pick tonight", "",
+                           '<p class="mip-lead">Nobody else has an earlier game this season to compare with.</p>')
+    else:
+        q = m.line
+        jump = q.game_score - m.season_gs
+        if jump > 0:
+            lead = (f"{m.best}: a" if m.best else "A") + (f" Game Score of <b>{q.game_score:.1f}</b>, {jump:.1f} above "
+                                                          f"his season average of {m.season_gs:.1f}.")
+        else:
+            lead = (f"Nobody beat his usual tonight. He came closest, with a Game Score of <b>{q.game_score:.1f}</b> "
+                    f"against his season average of {m.season_gs:.1f}.")
+        rows = "".join(f'<tr class="{"up" if up else ""}"><th>{k}</th><td>{now}</td><td>{avg}</td></tr>'
+                       for k, now, avg, up in m.rows)
+        right = _pair_card(
+            "Most improved", m.player_id, m.player_name, _line_text(q),
+            f'<p class="mip-lead">{lead}</p><table class="mip-table"><thead><tr><th></th><th>Tonight</th>'
+            f'<th>His season</th></tr></thead><tbody>{rows}</tbody></table>')
+    st.markdown(f'<div class="pair">{left}{right}</div>', unsafe_allow_html=True)
+    stars = f" ({', '.join(m.stars)})" if m is not None and m.stars else ""
+    games_before = (f" \"His season\" is his {m.games_before} earlier game{'s' * (m.games_before != 1)} for the "
+                    f"Clippers." if m is not None else "")
+    st.caption(f"Player of the night: the top Game Score among players with {R.POTN_MIN_MINUTES}+ minutes. Most "
+               f"improved: the biggest step up from his own season average, measured against his usual ups and "
+               f"downs, from anyone but the team's {R.MIP_STARS} leading players{stars} and the Player of the "
+               f"night. Game Score counts points, shooting, rebounds, assists, steals, blocks, turnovers and fouls."
+               f"{games_before} Bold rows are the ones he beat.")
 
 
 def _faces(lean: list[tuple[str, int, str]]) -> str:
