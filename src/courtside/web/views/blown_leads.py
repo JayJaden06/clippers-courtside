@@ -14,7 +14,7 @@ from courtside.viz import story as S
 from courtside.viz import whatnow as W
 from courtside.web.context import current
 from courtside.web.theme import BAD, GOOD, GRAY, H1C, INK_MARK, MUTED_BAR, signed
-from courtside.web.ui import TOC_LABELS, answer_cards, compare_panel, fill_toc, glossary_button, heading, next_step, picture, section, show, toc_slot
+from courtside.web.ui import TOC_LABELS, answer_cards, hero_court, compare_panel, fill_toc, glossary_button, heading, next_step, picture, section, show, toc_slot
 
 
 NOISE = 0.3  # points a game: below this a part of the game can't be told from noise in a small sample
@@ -270,7 +270,8 @@ def page_answer() -> None:
     top = reasons[0].factor if reasons else None
     last_game = pd.to_datetime(data.game_leads.loc[data.game_leads["season"] == season_now, "game_date"]).max()
     title = _headline(hl["h1_per_game"] if hl else 0.0, top)
-    with st.container(key="band_light_answer"):
+    with st.container(key="band_hero_answer"):
+        hero_court()
         st.markdown(f'<div class="kicker">LA Clippers · {season_now} season · through {last_game:%b} '
                     f'{last_game.day}</div><h1 class="hero">{title}</h1>', unsafe_allow_html=True)
         if hl:
