@@ -58,13 +58,17 @@ def pull(season: SeasonOpt = None) -> None:
     """Download and cache raw stats.nba.com data (current season's log is refreshed)."""
     settings = get_settings()
     client = NBAClient(settings)
-    df = games.load_games(client, settings, season, refresh_current=True)
+    df = games.load_games(client, settings, season, refresh_current=True, include_pending=True)
     if not season and settle_season(settings, set(df["season"])):
         console.print(f"the new season has no games yet: staying on {settings.current_season}")
-        df = games.load_games(client, settings, refresh_current=True)
+        df = games.load_games(client, settings, refresh_current=True, include_pending=True)
     for s, n in df.groupby("season").size().items():
         console.print(f"[bold]{s}[/]: {n} completed games")
     console.print(f"game logs: {client.stats}")
+    df, pending = boxscores.ready_games(client, df, settings.quarter_seasons)
+    games.write_pending(settings, pending)
+    if pending:
+        console.print(f"box score not published yet for {', '.join(pending)}; left out until the next pull")
     boxscores.load_boxscores(client, df, settings.quarter_seasons)
     playbyplay.load_pbp(client, df)
     pid = players.find_player_id(settings.focus_player)
@@ -228,7 +232,11 @@ def build(season: SeasonOpt = None) -> None:
     league_raw = pd.concat([league.load_league(client, s, settings.season_type) for s in seasons])
     onoff.check_onoff_minutes(onoff_raw)
     onoff.check_lineup_minutes(lineup_raw, onoff_raw)
-    league_context.check_against_box(league_raw, game_halves, settings.team_id)
+    if games.read_pending(settings):
+        # the league's dashboards may already count a game whose box score we set aside, so they can't match yet
+        console.print("[yellow]a game is waiting on its box score: league totals not checked against the box this run[/]")
+    else:
+        league_context.check_against_box(league_raw, game_halves, settings.team_id)
     onoff_h = onoff.onoff_halves(onoff_raw)
     lineup_h = onoff.lineup_halves(lineup_raw)
     ranks = league_context.half_ranks(league_raw, settings.team_id)
