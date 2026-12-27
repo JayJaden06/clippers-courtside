@@ -61,3 +61,14 @@ def test_the_player_of_the_night_played_fifteen_minutes():
             dict(game_id="g0", split="FULL", player_id=2, player_name="B Bench", minutes=9.0, pts=16, fgm=7, fga=8)]
     s = R.player_of_the_night(_box(rows), _games(1), "g0")
     assert s.player_name == "A Guard"  # the bench player's hot nine minutes had the higher Game Score
+
+
+def test_the_card_has_the_same_season_table_as_most_improved():
+    rows = [dict(game_id=f"g{i}", split="FULL") for i in range(5)]
+    rows.append(dict(game_id="g5", split="FULL", pts=31, fgm=12, fga=18, fg3m=4, fg3a=7, plus_minus=12))
+    s = R.player_of_the_night(_box(rows), _games(6), "g5")
+    table = {k: (now, was, up) for k, now, was, up in s.rows}
+    assert table["Points"] == ("31", "13.0", True) and table["Minutes"] == ("30", "30", False)
+    assert s.best == "His best game of the season" and s.season_gs is not None
+    first = R.player_of_the_night(_box([dict(game_id="g0", split="FULL")]), _games(1), "g0")
+    assert first.season_gs is None and dict((k, was) for k, _, was, _ in first.rows)["Points"] == "\u2014"
