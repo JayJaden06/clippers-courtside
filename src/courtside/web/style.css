@@ -483,12 +483,10 @@ h1, .hero {font-weight: 800 !important}
 /* Blown leads: where each part of the game sits in the ranking, under its heading */
 .rank-chip {margin: -.4rem 0 .6rem 0}
 
-/* ---- the Clippers' own colors frame the site: red and blue for the chrome (menu, title bands, headings,
-   selection), never for data. In charts and numbers blue still means better and orange worse. */
-[data-testid="stHeader"] {box-shadow: inset 0 -3px 0 #c8102e}
-/* each page's title sits in a full-width navy band with a faint drawn court and a red rule along its foot */
+/* ---- the Clippers' own colors frame the site: red and blue for the chrome (title bands, headings, selection), never for data. In charts and numbers blue still means better and orange worse. */
+/* each page's title sits in a full-width navy band with a faint drawn court */
 [class*="st-key-band_hero"] {padding: 1.7rem 0 1.9rem 0; overflow: visible;
-  border-image: linear-gradient(180deg, #13213f 0, #1a2f5e calc(100% - 5px), #c8102e calc(100% - 5px)) fill 0 // 0 100vmax}
+  border-image: linear-gradient(180deg, #13213f 0, #1a2f5e 100%) fill 0 // 0 100vmax}
 [data-testid="stLayoutWrapper"]:has(> [class*="st-key-band_hero"]) + [data-testid="stLayoutWrapper"] {margin-top: 0 !important}
 [data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] .band-court) {position: absolute; inset: 0;
   pointer-events: none; overflow: hidden}
