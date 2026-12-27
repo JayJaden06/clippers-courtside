@@ -110,10 +110,36 @@ def player_cards(ph: pd.DataFrame, season: str) -> None:
                if r.player_name in ok else  # a small sample: dimmed, with how few plays it rests on
                f'<div><b class="chg few">{rate}</b><span>of his plays end in a turnover · only '
                f'{int(fewest[r.player_name])} plays in a half</span></div></div></div></div>'))
+    if season == season_now and len(data.roster):
+        cards += _newcomer_cards(set(ph["player_id"]), season)
     # every card on show, in balanced rows (11 players = 6 + 5), never a sideways scroll
     per_row = math.ceil(len(cards) / math.ceil(len(cards) / 8)) if cards else 1
     st.markdown(f'<div class="pcards" style="--cols:{per_row}">{"".join(cards)}</div>', unsafe_allow_html=True)
     card_clicks(key="card_clicks", on_pick_change=_picked_on_card)
+
+
+def _newcomer_cards(shown: set[int], season: str) -> list[str]:
+    """Today's players without enough minutes in both halves for a rate yet (new arrivals, call-ups, the
+    injured): photo, number, minutes so far and how they joined, so the roster on the page is complete."""
+    data = current().data
+    b = data.player_box
+    b = b[(b["season"] == season) & (b["team_abbreviation"] == "LAC") & (b["split"].astype(str) == "FULL")]
+    mins = b.groupby("player_id")["minutes"].sum()
+    out = []
+    for r in data.roster.sort_values("player_name").itertuples():
+        if r.player_id in shown:
+            continue
+        m = float(mins.get(r.player_id, 0.0))
+        num = f"#{r.number}" if str(r.number).strip() else ""
+        played = f"{m:.0f} minute{'s' * (round(m) != 1)} so far" if m >= 0.5 else "Hasn't played yet"
+        how = str(r.how_acquired or "").strip()
+        out.append(
+            f'<div class="pcard pc-new" title="{r.player_name}"><div class="pc-top"><span class="pc-num">{num}</span>'
+            f'<span class="pc-pos">{r.position}</span><img src="{D.headshot_url(int(r.player_id))}" alt="" '
+            f'loading="lazy"></div><div class="pc-body"><div class="pc-name">{r.player_name}</div>'
+            f'<div class="pc-stats"><div><b class="few">{played}</b><span>Too few minutes in each half for a '
+            f'turnover rate yet' + (f' · {how}' if how else "") + '</span></div></div></div></div>')
+    return out
 
 
 # the verdict chips carry white text, so each takes a darker shade of its color: 5.1:1 or better, measured on the
@@ -243,7 +269,9 @@ def page_players() -> None:
     nav_ = toc_slot("players")
     band = st.container(key="band_navy_players")  # the season picker and the key cards share the navy band
     season_p = band.columns([1, 5])[0].selectbox("Season", data.seasons, key="player_season")
-    ph = D.player_halves(data.player_stats, season_p)
+    # this season keeps a low bar so trades and call-ups appear; past seasons keep the usual 40 minutes a half
+    ph = (D.player_halves(data.player_stats, season_p, D.CURRENT_MIN_MINUTES) if season_p == season_now
+          else D.player_halves(data.player_stats, season_p))
     gone = []
     if season_p == season_now and len(data.roster):  # this season's cards and calls follow today's roster
         gone = sorted(set(ph["player_name"]) - set(D.on_roster(ph, data.roster)["player_name"]))
