@@ -291,6 +291,9 @@ def _period_clock(period: int, seconds_left: float) -> str:
 
 # ---------------------------------------------------------------- players
 
+CURRENT_MIN_MINUTES = 10  # this season's bar: newcomers show up, and the small-sample label marks a thin record
+
+
 def player_halves(player_stats: pd.DataFrame, season: str, min_minutes: float = 40) -> pd.DataFrame:
     """Season totals by half for every player with ``min_minutes`` in each half."""
     ps = player_stats[(player_stats["season"] == season) & player_stats["split"].astype(str).isin(["H1", "H2"])]
