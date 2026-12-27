@@ -8,6 +8,7 @@ team's PLUS_MINUS must equal its points minus the opponent's points.
 
 from __future__ import annotations
 
+import json
 import logging
 from collections import defaultdict
 
@@ -74,11 +75,13 @@ def load_games(
     settings: Settings,
     seasons: list[str] | None = None,
     refresh_current: bool = False,
+    include_pending: bool = False,
 ) -> pd.DataFrame:
     """All completed games for the configured team, one row per game, across seasons.
 
     ``refresh_current`` re-downloads the current season's log (new games get
     added to it); past seasons are complete and always come from the cache.
+    Games whose box score wasn't published at the last pull are left out unless ``include_pending``.
     """
     frames = []
     for season in seasons or settings.seasons:
@@ -87,7 +90,25 @@ def load_games(
         games = team_games(parse_game_log(raw), settings.team_id, season)
         log.info("%s: %d completed %s games", season, len(games), settings.team_abbreviation)
         frames.append(games_frame(games))
-    return pd.concat(frames, ignore_index=True)
+    df = pd.concat(frames, ignore_index=True)
+    pending = set() if include_pending else read_pending(settings)
+    return df[~df["game_id"].isin(pending)].reset_index(drop=True) if pending else df
+
+
+def _pending_path(settings: Settings):
+    return settings.raw_dir / "pending_games.json"
+
+
+def read_pending(settings: Settings) -> set[str]:
+    """Game ids whose box score wasn't published yet at the last pull (see boxscores.ready_games)."""
+    path = _pending_path(settings)
+    return set(json.loads(path.read_text(encoding="utf-8"))) if path.exists() else set()
+
+
+def write_pending(settings: Settings, game_ids: list[str]) -> None:
+    path = _pending_path(settings)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(sorted(game_ids)), encoding="utf-8")
 
 
 def write_games(df: pd.DataFrame, settings: Settings) -> None:

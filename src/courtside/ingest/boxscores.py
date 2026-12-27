@@ -19,9 +19,11 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
+from datetime import date, timedelta
 
 import pandas as pd
 from nba_api.stats.endpoints import BoxScoreAdvancedV3, BoxScoreMiscV3, BoxScoreTraditionalV3
+from pydantic import ValidationError
 
 from courtside.models import AdvancedStats, MiscStats, TraditionalStats
 from courtside.nba_client import NBAClient
@@ -100,6 +102,37 @@ def parse_box(raw: dict, kind: str, split: str) -> tuple[list[dict], list[dict]]
                 row |= {"starter": bool(p.get("position")), "status_comment": p.get("comment") or ""}
             players.append(row | model.model_validate(p["statistics"]).model_dump())
     return teams, players
+
+
+# What a box score looks like in the hour or so after the final buzzer, before the NBA has filled it in: nba_api's
+# parser trips on the missing team statistics (AttributeError on None), or a field is absent or null.
+NOT_PUBLISHED = (AttributeError, KeyError, TypeError, IndexError, ValidationError)
+PUBLISH_GRACE_DAYS = 2  # a box still missing after this long is a real problem, so it fails loudly
+
+
+def ready_games(
+    client: NBAClient, games: pd.DataFrame, quarter_seasons: list[str] | None = None, today: date | None = None
+) -> tuple[pd.DataFrame, list[str]]:
+    """Fetch (and cache) every box-score response, and set aside games whose box isn't published yet.
+
+    Returns ``(games that are ready, ids set aside)``. A game set aside is left out of this pull and build and
+    tried again on the next pull. Responses that fail aren't cached, so the retry asks the NBA again.
+    """
+    today = today or date.today()
+    pending: list[str] = []
+    for game in games.itertuples():
+        quarters = quarter_seasons is None or game.season in quarter_seasons
+        try:
+            for split in splits_for(game.overtime_periods, quarters):
+                for kind in ENDPOINTS:
+                    parse_box(fetch_box(client, kind, game.game_id, split), kind, split.name)
+        except NOT_PUBLISHED as e:
+            if pd.Timestamp(game.game_date).date() < today - timedelta(days=PUBLISH_GRACE_DAYS):
+                raise
+            log.warning("box score for %s not published yet (%s); left out until the next pull",
+                        game.game_id, type(e).__name__)
+            pending.append(game.game_id)
+    return games[~games["game_id"].isin(pending)].reset_index(drop=True), pending
 
 
 def load_boxscores(
