@@ -387,7 +387,7 @@ POTN_MIN_MINUTES = 15  # minutes before a player can be the Player of the night
 
 @dataclass
 class Standout:
-    """The best Clipper of one game (top Game Score), and what stood out, all from the box scores."""
+    """One Clipper's night (the Player of the night, or the Most improved), and what stood out, from the box scores."""
     player_id: int
     player_name: str
     line: pd.Series  # his box score for the game, with reb, game_score and efg
@@ -395,6 +395,10 @@ class Standout:
     improved: list[str] = field(default_factory=list)  # the night against his last five games
     halves: str = ""  # before vs after halftime
     games_before: int = 0
+    season_gs: float | None = None  # his average Game Score in his earlier games this season
+    best: str = ""  # "His best game of the season", "His best game since Nov 20", or ""
+    rows: list[tuple[str, str, str, bool]] = field(default_factory=list)  # stat, tonight, season average, better?
+    stars: list[str] = field(default_factory=list)  # Most improved only: the team leaders left out, by name
 
 
 def _when(d: pd.Timestamp) -> str:
@@ -414,6 +418,38 @@ def player_of_the_night(player_box: pd.DataFrame, games: pd.DataFrame, game_id: 
         return None
     regular = lines[lines["minutes"] >= POTN_MIN_MINUTES]  # a hot few minutes off the bench isn't the night's best
     p = (regular if len(regular) else lines).iloc[0]
+    return describe(player_box, games, game_id, p, team, f"Led the team with a Game Score of {p.game_score:.1f}")
+
+
+def season_rows(p: pd.Series, before: pd.DataFrame) -> list[tuple[str, str, str, bool]]:
+    """His box score tonight beside his averages over ``before`` (earlier games): (stat, tonight, average, better?).
+    With no earlier games the average reads as a dash and nothing counts as better."""
+    sign = lambda v: f"{v:+.0f}".replace("-", "\u2212")  # noqa: E731
+    has = len(before) > 0
+    avg = lambda c: before[c].mean() if has else float("nan")  # noqa: E731
+    fmt = lambda v, f: format(v, f) if has else "\u2014"  # noqa: E731
+    efg = (before["fgm"].sum() + 0.5 * before["fg3m"].sum()) / before["fga"].sum() if has and before["fga"].sum() else None
+    reb = (before["oreb"] + before["dreb"]).mean() if has else float("nan")
+    stocks = avg("stl") + avg("blk")
+    rows = [("Game Score", f"{p.game_score:.1f}", fmt(avg("game_score"), ".1f"), p.game_score > avg("game_score")),
+            ("Points", f"{int(p.pts)}", fmt(avg("pts"), ".1f"), p.pts > avg("pts")),
+            ("Rebounds", f"{int(p.reb)}", fmt(reb, ".1f"), p.reb > reb),
+            ("Assists", f"{int(p.ast)}", fmt(avg("ast"), ".1f"), p.ast > avg("ast")),
+            ("Steals + blocks", f"{int(p.stl + p.blk)}", fmt(stocks, ".1f"), p.stl + p.blk > stocks),
+            ("Turnovers", f"{int(p.tov)}", fmt(avg("tov"), ".1f"), p.tov < avg("tov"))]
+    if p.fga:
+        rows.append(("Shooting (eFG)", f"{p.efg:.0%}", f"{efg:.0%}" if efg is not None else "\u2014",
+                     efg is not None and p.efg > efg))
+    rows += [("On the floor", sign(p.plus_minus), sign(avg("plus_minus")) if has else "\u2014",
+              p.plus_minus > avg("plus_minus")),
+             ("Minutes", f"{p.minutes:.0f}", fmt(avg("minutes"), ".0f"), p.minutes > avg("minutes"))]
+    return [(k, now, was, bool(up)) for k, now, was, up in rows]
+
+
+def describe(player_box: pd.DataFrame, games: pd.DataFrame, game_id: str, p: pd.Series, team: str = "LAC",
+             fallback: str = "") -> Standout:
+    """Everything a player card says about one player's night: the season table, what he did well, how it
+    compares with his last five, and his halves, each against his own earlier games this season."""
     dates = pd.to_datetime(games.drop_duplicates("game_id").set_index("game_id")["game_date"])
     day = dates.get(game_id)
     mine = player_box[(player_box["player_id"] == p.player_id) & (player_box["season"] == p.season)
@@ -453,7 +489,7 @@ def player_of_the_night(player_box: pd.DataFrame, games: pd.DataFrame, game_id: 
     if p.plus_minus >= 10:
         notes.append((p.plus_minus / 3, f"+{int(p.plus_minus)} with him on the floor"))
     s.did_well = [t for _, t in sorted(notes, key=lambda n: -n[0])[:3]] or [
-        f"Led the team with a Game Score of {p.game_score:.1f}"]
+        fallback or f"A Game Score of {p.game_score:.1f}"]
 
     # ---- what improved: the night against his last five
     if not len(before):
@@ -492,6 +528,17 @@ def player_of_the_night(player_box: pd.DataFrame, games: pd.DataFrame, game_id: 
                 else "Even across both halves")
         s.halves = (f"{lead}: {p1} points and {sign(pm1)} on the floor before halftime, "
                     f"{p2} and {sign(pm2)} after.")
+
+    # ---- the season table, and where tonight ranks among his games
+    s.rows = season_rows(p, before)
+    if len(before):
+        s.season_gs = float(before["game_score"].mean())
+        better = before[before["game_score"] >= p.game_score]
+        if p.game_score > s.season_gs:
+            if better.empty and len(before) >= 2:
+                s.best = "His best game of the season"
+            elif 0 < len(better) <= 2:
+                s.best = f"His best game since {_when(better['date'].iloc[-1])}"
     return s
 
 
@@ -501,19 +548,6 @@ MIP_STARS = 3  # the team's leading players by season Game Score, left out: the 
 MIP_STAR_GAMES = 3  # games played before a player can count as one of the leaders
 MIP_ACTIVE_GAMES = 10  # a leader has played in one of the team's last this-many games (traded or long-gone don't)
 MIP_SD_FLOOR = 3.0  # a steady player's spread is taken as at least this, so a small bump on a quiet line isn't huge
-
-
-@dataclass
-class Breakout:
-    """The Clipper (not a team leader, not the Player of the night) whose night most beat his own season so far."""
-    player_id: int
-    player_name: str
-    line: pd.Series  # his box score for the game, with reb, game_score and efg
-    season_gs: float  # his average Game Score in his earlier games this season
-    games_before: int
-    best: str  # "His best game of the season", "His best game since Nov 20", "" when he didn't beat his average
-    stars: list[str] = field(default_factory=list)  # the leaders left out, by name
-    rows: list[tuple[str, str, str, bool]] = field(default_factory=list)  # stat, tonight, season average, better?
 
 
 def _ord(n: int) -> str:
@@ -532,7 +566,7 @@ def leaders(season_box: pd.DataFrame) -> tuple[list[int], list[str]]:
 
 
 def most_improved(player_box: pd.DataFrame, games: pd.DataFrame, game_id: str, team: str = "LAC",
-                  skip: int | None = None) -> Breakout | None:
+                  skip: int | None = None) -> Standout | None:
     """The player who most beat his own season so far, judged on Game Score (points, shooting, rebounds, assists,
     steals, blocks, turnovers and fouls) against his earlier games for ``team`` this season, measured in his usual
     ups and downs. Everyone who played and has an earlier game counts, whatever his minutes, except the team's
@@ -569,32 +603,6 @@ def most_improved(player_box: pd.DataFrame, games: pd.DataFrame, game_id: str, t
     if best is None:
         return None
 
-    p = best[1]
-    r = per.loc[p.player_id]
-    mine = b[b["player_id"] == p.player_id].sort_values("date")
-    better = mine[mine["game_score"] >= p.game_score]
-    if p.game_score <= r.gs:
-        top = ""
-    elif better.empty:
-        top = "His best game of the season" if len(mine) >= 2 else ""
-    elif len(better) <= 2:
-        top = f"His best game since {_when(better['date'].iloc[-1])}"
-    else:
-        top = ""
-
-    efg_season = (mine["fgm"].sum() + 0.5 * mine["fg3m"].sum()) / mine["fga"].sum() if mine["fga"].sum() else None
-    sign = lambda v: f"{v:+.0f}".replace("-", "\u2212")  # noqa: E731
-    avg = lambda c: mine[c].mean()  # noqa: E731
-    reb_avg = (mine["oreb"] + mine["dreb"]).mean()
-    rows = [("Game Score", f"{p.game_score:.1f}", f"{r.gs:.1f}", p.game_score > r.gs),
-            ("Points", f"{int(p.pts)}", f"{avg('pts'):.1f}", p.pts > avg("pts")),
-            ("Rebounds", f"{int(p.reb)}", f"{reb_avg:.1f}", p.reb > reb_avg),
-            ("Assists", f"{int(p.ast)}", f"{avg('ast'):.1f}", p.ast > avg("ast")),
-            ("Steals + blocks", f"{int(p.stl + p.blk)}", f"{avg('stl') + avg('blk'):.1f}",
-             p.stl + p.blk > avg("stl") + avg("blk")),
-            ("Turnovers", f"{int(p.tov)}", f"{avg('tov'):.1f}", p.tov < avg("tov"))]
-    if p.fga and efg_season is not None:
-        rows.append(("Shooting (eFG)", f"{p.efg:.0%}", f"{efg_season:.0%}", p.efg > efg_season))
-    rows += [("On the floor", sign(p.plus_minus), sign(avg("plus_minus")), p.plus_minus > avg("plus_minus")),
-             ("Minutes", f"{p.minutes:.0f}", f"{avg('minutes'):.0f}", p.minutes > avg("minutes"))]
-    return Breakout(int(p.player_id), p.player_name, p, float(r.gs), int(r.n), top, star_names, [(k, now, was, bool(up)) for k, now, was, up in rows])
+    s = describe(player_box, games, game_id, best[1], team)
+    s.stars = star_names
+    return s
