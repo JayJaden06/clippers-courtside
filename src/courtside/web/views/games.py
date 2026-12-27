@@ -713,6 +713,37 @@ def _player_of_the_night(gid: str) -> None:
         + '</div></div></div>', unsafe_allow_html=True)
     st.caption("The top Game Score on the team. Each line compares the night with his own earlier games this "
                "season, from the box scores.")
+    _most_improved(gid, s.player_id)
+
+
+def _most_improved(gid: str, skip: int) -> None:
+    """The Clipper with a quiet season so far who beat it by the most tonight, stat by stat against his averages."""
+    ctx = current()
+    data = ctx.data
+    m = R.most_improved(data.player_box, data.games, gid, "LAC", skip=skip)
+    heading("Most improved of the night", "mip")
+    if m is None:
+        st.markdown("Nobody who'd had a quiet season so far clearly beat it tonight.")
+        st.caption(f"The pick needs a player whose average Game Score this season is in the bottom half of the "
+                   f"rotation, after at least {R.MIP_MIN_GAMES} games, who played {R.MIP_MIN_MINUTES}+ minutes and "
+                   f"beat that average by {R.MIP_MIN_JUMP:.0f} or more, well beyond his usual ups and downs.")
+        return
+    p = m.line
+    fg = f"{int(p.fgm)}/{int(p.fga)} FG" + (f" · {int(p.fg3m)}/{int(p.fg3a)} 3PT" if p.fg3a else "")
+    rows = "".join(f'<tr class="{"up" if up else ""}"><th>{k}</th><td>{now}</td><td>{avg}</td></tr>'
+                   for k, now, avg, up in m.rows)
+    st.markdown(
+        f'<div class="hero-card potn mip"><div class="hc-photo"><img src="{D.headshot_url(m.player_id, small=False)}" alt=""></div>'
+        f'<div class="hc-body"><div class="hc-name">{m.player_name}</div>'
+        f'<div class="hc-n">{fg} · {p.minutes:.0f} min · {signed(p.plus_minus, 0)} on the floor'
+        f'{" · starter" if p.starter else ""}</div>'
+        f'<p class="mip-lead">{m.best}: a Game Score of <b>{p.game_score:.1f}</b> against his season average of '
+        f'{m.season_gs:.1f}, which ranked {R._ord(m.rank)} of {m.rotation} in the rotation.</p>'
+        f'<table class="mip-table"><thead><tr><th></th><th>Tonight</th><th>His season</th></tr></thead>'
+        f'<tbody>{rows}</tbody></table></div></div>', unsafe_allow_html=True)
+    st.caption(f"Picked from players whose season had been in the bottom half of the rotation by Game Score, which "
+               f"counts points, shooting, rebounds, assists, steals, blocks, turnovers and fouls. \"His season\" is "
+               f"his {m.games_before} earlier games for the Clippers. Bold rows are the ones he beat.")
 
 
 def _faces(lean: list[tuple[str, int, str]]) -> str:
