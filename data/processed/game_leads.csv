@@ -110,3 +110,4 @@ season,game_id,game_date,opponent_abbreviation,is_home,result,overtime_periods,m
 2026-27,0022600409,2026-12-20,IND,True,L,0,2,134.0,2,12,0,False,-7,-8,2.17,40.95,9,never_led_big,never_led_big,never_led_big,never_led_big
 2026-27,0022600419,2026-12-21,DEN,True,L,0,0,,0,46,-15,False,-32,-38,0.0,47.3,9,never_led_big,never_led_big,never_led_big,never_led_big
 2026-27,0022600437,2026-12-23,GSW,True,W,0,23,1039.0,23,5,12,True,17,5,40.95,5.75,9,held_lead,held_lead,held_lead,held_lead
+2026-27,0022600445,2026-12-26,MEM,True,L,0,1,11.0,1,27,-21,False,-21,-22,0.87,46.63,6,never_led_big,never_led_big,never_led_big,never_led_big
