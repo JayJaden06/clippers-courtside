@@ -10,7 +10,8 @@ powershell -ExecutionPolicy Bypass -File scripts\install_daily_refresh.ps1 -NoSi
 powershell -ExecutionPolicy Bypass -File scripts\install_daily_refresh.ps1 -Remove
 
 .NOTES
-The task runs as you, while you're signed in, so git can push with your saved credentials.
+The task runs as you, while you're signed in, so git can push with your saved credentials. It runs with no
+window; to see what it did, read the log.
 If the PC is off or asleep at the set time, it runs as soon as you're back. Running more than once a day is
 harmless: responses are cached, it only commits and pushes when something is new, and a run within 30 minutes
 of the last one is skipped (unlocking a few times in a row doesn't refresh a few times).
@@ -26,8 +27,10 @@ if ($Remove) {
 }
 
 $script = Join-Path $PSScriptRoot "daily_refresh.ps1"
-$action = New-ScheduledTaskAction -Execute "powershell.exe" `
-    -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$script`""
+# conhost --headless runs it with no window at all. On Windows 11, console programs open in Windows Terminal,
+# which ignores -WindowStyle Hidden and leaves the refresh's window on screen for the whole run.
+$action = New-ScheduledTaskAction -Execute "conhost.exe" `
+    -Argument "--headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$script`""
 $triggers = @(New-ScheduledTaskTrigger -Daily -At $At)
 if (-not $NoSignIn) {
     # Run as soon as the PC is back in use; daily_refresh.ps1 waits for the network itself.
