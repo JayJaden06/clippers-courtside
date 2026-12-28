@@ -989,114 +989,114 @@ season,team_id,team_name,split,metric,value,rank,is_team,league_mean
 2025-26,1610612738,Boston Celtics,change,tov_pct,2.024,28,False,0.5364
 2025-26,1610612751,Brooklyn Nets,change,tov_pct,2.1062,29,False,0.5364
 2025-26,1610612756,Phoenix Suns,change,tov_pct,2.1848,30,False,0.5364
-2026-27,1610612738,Boston Celtics,H1,drtg,100.5222,1,False,112.9133
-2026-27,1610612745,Houston Rockets,H1,drtg,104.3364,2,False,112.9133
-2026-27,1610612759,San Antonio Spurs,H1,drtg,106.4804,3,False,112.9133
-2026-27,1610612750,Minnesota Timberwolves,H1,drtg,107.3477,4,False,112.9133
-2026-27,1610612746,LA Clippers,H1,drtg,109.3625,5,True,112.9133
-2026-27,1610612765,Detroit Pistons,H1,drtg,109.8361,6,False,112.9133
-2026-27,1610612744,Golden State Warriors,H1,drtg,110.5882,7,False,112.9133
-2026-27,1610612763,Memphis Grizzlies,H1,drtg,111.0024,8,False,112.9133
-2026-27,1610612743,Denver Nuggets,H1,drtg,111.0377,9,False,112.9133
-2026-27,1610612760,Oklahoma City Thunder,H1,drtg,111.2934,10,False,112.9133
-2026-27,1610612752,New York Knicks,H1,drtg,111.8523,11,False,112.9133
-2026-27,1610612740,New Orleans Pelicans,H1,drtg,112.2024,12,False,112.9133
-2026-27,1610612757,Portland Trail Blazers,H1,drtg,112.4151,13,False,112.9133
-2026-27,1610612747,Los Angeles Lakers,H1,drtg,112.5879,14,False,112.9133
-2026-27,1610612753,Orlando Magic,H1,drtg,113.2844,15,False,112.9133
-2026-27,1610612761,Toronto Raptors,H1,drtg,113.3686,16,False,112.9133
-2026-27,1610612754,Indiana Pacers,H1,drtg,113.4969,17,False,112.9133
-2026-27,1610612739,Cleveland Cavaliers,H1,drtg,113.6335,18,False,112.9133
-2026-27,1610612748,Miami Heat,H1,drtg,114.0308,19,False,112.9133
-2026-27,1610612742,Dallas Mavericks,H1,drtg,114.0374,20,False,112.9133
-2026-27,1610612737,Atlanta Hawks,H1,drtg,114.5101,21,False,112.9133
-2026-27,1610612756,Phoenix Suns,H1,drtg,115.3242,22,False,112.9133
-2026-27,1610612749,Milwaukee Bucks,H1,drtg,115.7831,23,False,112.9133
-2026-27,1610612766,Charlotte Hornets,H1,drtg,116.0834,24,False,112.9133
-2026-27,1610612755,Philadelphia 76ers,H1,drtg,116.9141,25,False,112.9133
-2026-27,1610612762,Utah Jazz,H1,drtg,117.0717,26,False,112.9133
-2026-27,1610612751,Brooklyn Nets,H1,drtg,118.0359,27,False,112.9133
-2026-27,1610612764,Washington Wizards,H1,drtg,118.2588,28,False,112.9133
-2026-27,1610612741,Chicago Bulls,H1,drtg,118.5587,29,False,112.9133
-2026-27,1610612758,Sacramento Kings,H1,drtg,124.1425,30,False,112.9133
-2026-27,1610612759,San Antonio Spurs,H2,drtg,106.2086,1,False,114.3515
-2026-27,1610612737,Atlanta Hawks,H2,drtg,107.2037,2,False,114.3515
-2026-27,1610612757,Portland Trail Blazers,H2,drtg,107.873,3,False,114.3515
-2026-27,1610612750,Minnesota Timberwolves,H2,drtg,108.1907,4,False,114.3515
-2026-27,1610612763,Memphis Grizzlies,H2,drtg,108.8144,5,False,114.3515
-2026-27,1610612753,Orlando Magic,H2,drtg,110.1283,6,False,114.3515
-2026-27,1610612752,New York Knicks,H2,drtg,110.8394,7,False,114.3515
-2026-27,1610612755,Philadelphia 76ers,H2,drtg,110.8594,8,False,114.3515
-2026-27,1610612765,Detroit Pistons,H2,drtg,111.0236,9,False,114.3515
-2026-27,1610612738,Boston Celtics,H2,drtg,111.9433,10,False,114.3515
-2026-27,1610612742,Dallas Mavericks,H2,drtg,112.1935,11,False,114.3515
-2026-27,1610612754,Indiana Pacers,H2,drtg,113.0268,12,False,114.3515
-2026-27,1610612764,Washington Wizards,H2,drtg,113.5034,13,False,114.3515
-2026-27,1610612758,Sacramento Kings,H2,drtg,113.9472,14,False,114.3515
-2026-27,1610612766,Charlotte Hornets,H2,drtg,114.1661,15,False,114.3515
-2026-27,1610612762,Utah Jazz,H2,drtg,114.5221,16,False,114.3515
-2026-27,1610612747,Los Angeles Lakers,H2,drtg,114.6164,17,False,114.3515
-2026-27,1610612760,Oklahoma City Thunder,H2,drtg,114.786,18,False,114.3515
-2026-27,1610612741,Chicago Bulls,H2,drtg,114.9904,19,False,114.3515
-2026-27,1610612751,Brooklyn Nets,H2,drtg,115.2858,20,False,114.3515
-2026-27,1610612761,Toronto Raptors,H2,drtg,116.276,21,False,114.3515
-2026-27,1610612743,Denver Nuggets,H2,drtg,116.9722,22,False,114.3515
-2026-27,1610612748,Miami Heat,H2,drtg,117.928,23,False,114.3515
-2026-27,1610612756,Phoenix Suns,H2,drtg,118.1145,24,False,114.3515
-2026-27,1610612744,Golden State Warriors,H2,drtg,118.5926,25,False,114.3515
-2026-27,1610612739,Cleveland Cavaliers,H2,drtg,120.2155,26,False,114.3515
-2026-27,1610612745,Houston Rockets,H2,drtg,120.6158,27,False,114.3515
-2026-27,1610612740,New Orleans Pelicans,H2,drtg,121.1728,28,False,114.3515
-2026-27,1610612746,LA Clippers,H2,drtg,122.8785,29,True,114.3515
-2026-27,1610612749,Milwaukee Bucks,H2,drtg,123.6572,30,False,114.3515
-2026-27,1610612758,Sacramento Kings,change,drtg,-10.1953,1,False,1.4382
-2026-27,1610612737,Atlanta Hawks,change,drtg,-7.3064,2,False,1.4382
-2026-27,1610612755,Philadelphia 76ers,change,drtg,-6.0547,3,False,1.4382
-2026-27,1610612764,Washington Wizards,change,drtg,-4.7553,4,False,1.4382
-2026-27,1610612757,Portland Trail Blazers,change,drtg,-4.5421,5,False,1.4382
-2026-27,1610612741,Chicago Bulls,change,drtg,-3.5683,6,False,1.4382
-2026-27,1610612753,Orlando Magic,change,drtg,-3.1561,7,False,1.4382
-2026-27,1610612751,Brooklyn Nets,change,drtg,-2.7501,8,False,1.4382
-2026-27,1610612762,Utah Jazz,change,drtg,-2.5497,9,False,1.4382
-2026-27,1610612763,Memphis Grizzlies,change,drtg,-2.188,10,False,1.4382
-2026-27,1610612766,Charlotte Hornets,change,drtg,-1.9174,11,False,1.4382
-2026-27,1610612742,Dallas Mavericks,change,drtg,-1.844,12,False,1.4382
-2026-27,1610612752,New York Knicks,change,drtg,-1.0129,13,False,1.4382
-2026-27,1610612754,Indiana Pacers,change,drtg,-0.4701,14,False,1.4382
-2026-27,1610612759,San Antonio Spurs,change,drtg,-0.2718,15,False,1.4382
-2026-27,1610612750,Minnesota Timberwolves,change,drtg,0.843,16,False,1.4382
-2026-27,1610612765,Detroit Pistons,change,drtg,1.1876,17,False,1.4382
-2026-27,1610612747,Los Angeles Lakers,change,drtg,2.0285,18,False,1.4382
-2026-27,1610612756,Phoenix Suns,change,drtg,2.7903,19,False,1.4382
-2026-27,1610612761,Toronto Raptors,change,drtg,2.9073,20,False,1.4382
-2026-27,1610612760,Oklahoma City Thunder,change,drtg,3.4926,21,False,1.4382
-2026-27,1610612748,Miami Heat,change,drtg,3.8973,22,False,1.4382
-2026-27,1610612743,Denver Nuggets,change,drtg,5.9345,23,False,1.4382
-2026-27,1610612739,Cleveland Cavaliers,change,drtg,6.5819,24,False,1.4382
-2026-27,1610612749,Milwaukee Bucks,change,drtg,7.8742,25,False,1.4382
-2026-27,1610612744,Golden State Warriors,change,drtg,8.0044,26,False,1.4382
-2026-27,1610612740,New Orleans Pelicans,change,drtg,8.9705,27,False,1.4382
-2026-27,1610612738,Boston Celtics,change,drtg,11.4211,28,False,1.4382
-2026-27,1610612746,LA Clippers,change,drtg,13.5159,29,True,1.4382
-2026-27,1610612745,Houston Rockets,change,drtg,16.2794,30,False,1.4382
-2026-27,1610612747,Los Angeles Lakers,H1,efg_pct,0.5765,1,False,0.5376
+2026-27,1610612738,Boston Celtics,H1,drtg,100.5222,1,False,112.9209
+2026-27,1610612745,Houston Rockets,H1,drtg,104.3364,2,False,112.9209
+2026-27,1610612759,San Antonio Spurs,H1,drtg,106.4804,3,False,112.9209
+2026-27,1610612750,Minnesota Timberwolves,H1,drtg,107.3477,4,False,112.9209
+2026-27,1610612746,LA Clippers,H1,drtg,109.6981,5,True,112.9209
+2026-27,1610612765,Detroit Pistons,H1,drtg,109.8361,6,False,112.9209
+2026-27,1610612744,Golden State Warriors,H1,drtg,110.5882,7,False,112.9209
+2026-27,1610612763,Memphis Grizzlies,H1,drtg,110.814,8,False,112.9209
+2026-27,1610612743,Denver Nuggets,H1,drtg,111.0377,9,False,112.9209
+2026-27,1610612760,Oklahoma City Thunder,H1,drtg,111.2934,10,False,112.9209
+2026-27,1610612752,New York Knicks,H1,drtg,111.8523,11,False,112.9209
+2026-27,1610612740,New Orleans Pelicans,H1,drtg,112.2024,12,False,112.9209
+2026-27,1610612757,Portland Trail Blazers,H1,drtg,112.4151,13,False,112.9209
+2026-27,1610612747,Los Angeles Lakers,H1,drtg,112.7712,14,False,112.9209
+2026-27,1610612753,Orlando Magic,H1,drtg,113.2844,15,False,112.9209
+2026-27,1610612761,Toronto Raptors,H1,drtg,113.3686,16,False,112.9209
+2026-27,1610612754,Indiana Pacers,H1,drtg,113.4969,17,False,112.9209
+2026-27,1610612739,Cleveland Cavaliers,H1,drtg,113.6335,18,False,112.9209
+2026-27,1610612748,Miami Heat,H1,drtg,114.0308,19,False,112.9209
+2026-27,1610612742,Dallas Mavericks,H1,drtg,114.0374,20,False,112.9209
+2026-27,1610612737,Atlanta Hawks,H1,drtg,114.5101,21,False,112.9209
+2026-27,1610612756,Phoenix Suns,H1,drtg,115.3242,22,False,112.9209
+2026-27,1610612749,Milwaukee Bucks,H1,drtg,115.7831,23,False,112.9209
+2026-27,1610612766,Charlotte Hornets,H1,drtg,116.0834,24,False,112.9209
+2026-27,1610612755,Philadelphia 76ers,H1,drtg,116.8125,25,False,112.9209
+2026-27,1610612762,Utah Jazz,H1,drtg,117.0717,26,False,112.9209
+2026-27,1610612751,Brooklyn Nets,H1,drtg,118.0359,27,False,112.9209
+2026-27,1610612764,Washington Wizards,H1,drtg,118.2588,28,False,112.9209
+2026-27,1610612741,Chicago Bulls,H1,drtg,118.5587,29,False,112.9209
+2026-27,1610612758,Sacramento Kings,H1,drtg,124.1425,30,False,112.9209
+2026-27,1610612759,San Antonio Spurs,H2,drtg,106.2086,1,False,114.3703
+2026-27,1610612737,Atlanta Hawks,H2,drtg,107.2037,2,False,114.3703
+2026-27,1610612757,Portland Trail Blazers,H2,drtg,107.873,3,False,114.3703
+2026-27,1610612750,Minnesota Timberwolves,H2,drtg,108.1907,4,False,114.3703
+2026-27,1610612763,Memphis Grizzlies,H2,drtg,109.6735,5,False,114.3703
+2026-27,1610612753,Orlando Magic,H2,drtg,110.1283,6,False,114.3703
+2026-27,1610612752,New York Knicks,H2,drtg,110.8394,7,False,114.3703
+2026-27,1610612765,Detroit Pistons,H2,drtg,111.0236,8,False,114.3703
+2026-27,1610612755,Philadelphia 76ers,H2,drtg,111.1613,9,False,114.3703
+2026-27,1610612738,Boston Celtics,H2,drtg,111.9433,10,False,114.3703
+2026-27,1610612742,Dallas Mavericks,H2,drtg,112.1935,11,False,114.3703
+2026-27,1610612754,Indiana Pacers,H2,drtg,113.0268,12,False,114.3703
+2026-27,1610612764,Washington Wizards,H2,drtg,113.5034,13,False,114.3703
+2026-27,1610612758,Sacramento Kings,H2,drtg,113.9472,14,False,114.3703
+2026-27,1610612747,Los Angeles Lakers,H2,drtg,114.0836,15,False,114.3703
+2026-27,1610612766,Charlotte Hornets,H2,drtg,114.1661,16,False,114.3703
+2026-27,1610612762,Utah Jazz,H2,drtg,114.5221,17,False,114.3703
+2026-27,1610612760,Oklahoma City Thunder,H2,drtg,114.786,18,False,114.3703
+2026-27,1610612741,Chicago Bulls,H2,drtg,114.9904,19,False,114.3703
+2026-27,1610612751,Brooklyn Nets,H2,drtg,115.2858,20,False,114.3703
+2026-27,1610612761,Toronto Raptors,H2,drtg,116.276,21,False,114.3703
+2026-27,1610612743,Denver Nuggets,H2,drtg,116.9722,22,False,114.3703
+2026-27,1610612748,Miami Heat,H2,drtg,117.928,23,False,114.3703
+2026-27,1610612756,Phoenix Suns,H2,drtg,118.1145,24,False,114.3703
+2026-27,1610612744,Golden State Warriors,H2,drtg,118.5926,25,False,114.3703
+2026-27,1610612739,Cleveland Cavaliers,H2,drtg,120.2155,26,False,114.3703
+2026-27,1610612745,Houston Rockets,H2,drtg,120.6158,27,False,114.3703
+2026-27,1610612740,New Orleans Pelicans,H2,drtg,121.1728,28,False,114.3703
+2026-27,1610612746,LA Clippers,H2,drtg,122.8139,29,True,114.3703
+2026-27,1610612749,Milwaukee Bucks,H2,drtg,123.6572,30,False,114.3703
+2026-27,1610612758,Sacramento Kings,change,drtg,-10.1953,1,False,1.4494
+2026-27,1610612737,Atlanta Hawks,change,drtg,-7.3064,2,False,1.4494
+2026-27,1610612755,Philadelphia 76ers,change,drtg,-5.6512,3,False,1.4494
+2026-27,1610612764,Washington Wizards,change,drtg,-4.7553,4,False,1.4494
+2026-27,1610612757,Portland Trail Blazers,change,drtg,-4.5421,5,False,1.4494
+2026-27,1610612741,Chicago Bulls,change,drtg,-3.5683,6,False,1.4494
+2026-27,1610612753,Orlando Magic,change,drtg,-3.1561,7,False,1.4494
+2026-27,1610612751,Brooklyn Nets,change,drtg,-2.7501,8,False,1.4494
+2026-27,1610612762,Utah Jazz,change,drtg,-2.5497,9,False,1.4494
+2026-27,1610612766,Charlotte Hornets,change,drtg,-1.9174,10,False,1.4494
+2026-27,1610612742,Dallas Mavericks,change,drtg,-1.844,11,False,1.4494
+2026-27,1610612763,Memphis Grizzlies,change,drtg,-1.1405,12,False,1.4494
+2026-27,1610612752,New York Knicks,change,drtg,-1.0129,13,False,1.4494
+2026-27,1610612754,Indiana Pacers,change,drtg,-0.4701,14,False,1.4494
+2026-27,1610612759,San Antonio Spurs,change,drtg,-0.2718,15,False,1.4494
+2026-27,1610612750,Minnesota Timberwolves,change,drtg,0.843,16,False,1.4494
+2026-27,1610612765,Detroit Pistons,change,drtg,1.1876,17,False,1.4494
+2026-27,1610612747,Los Angeles Lakers,change,drtg,1.3124,18,False,1.4494
+2026-27,1610612756,Phoenix Suns,change,drtg,2.7903,19,False,1.4494
+2026-27,1610612761,Toronto Raptors,change,drtg,2.9073,20,False,1.4494
+2026-27,1610612760,Oklahoma City Thunder,change,drtg,3.4926,21,False,1.4494
+2026-27,1610612748,Miami Heat,change,drtg,3.8973,22,False,1.4494
+2026-27,1610612743,Denver Nuggets,change,drtg,5.9345,23,False,1.4494
+2026-27,1610612739,Cleveland Cavaliers,change,drtg,6.5819,24,False,1.4494
+2026-27,1610612749,Milwaukee Bucks,change,drtg,7.8742,25,False,1.4494
+2026-27,1610612744,Golden State Warriors,change,drtg,8.0044,26,False,1.4494
+2026-27,1610612740,New Orleans Pelicans,change,drtg,8.9705,27,False,1.4494
+2026-27,1610612738,Boston Celtics,change,drtg,11.4211,28,False,1.4494
+2026-27,1610612746,LA Clippers,change,drtg,13.1158,29,True,1.4494
+2026-27,1610612745,Houston Rockets,change,drtg,16.2794,30,False,1.4494
+2026-27,1610612747,Los Angeles Lakers,H1,efg_pct,0.5732,1,False,0.5376
 2026-27,1610612748,Miami Heat,H1,efg_pct,0.5718,2,False,0.5376
 2026-27,1610612745,Houston Rockets,H1,efg_pct,0.5619,3,False,0.5376
 2026-27,1610612738,Boston Celtics,H1,efg_pct,0.5594,4,False,0.5376
-2026-27,1610612763,Memphis Grizzlies,H1,efg_pct,0.5579,5,False,0.5376
-2026-27,1610612739,Cleveland Cavaliers,H1,efg_pct,0.5571,6,False,0.5376
+2026-27,1610612739,Cleveland Cavaliers,H1,efg_pct,0.5571,5,False,0.5376
+2026-27,1610612763,Memphis Grizzlies,H1,efg_pct,0.5569,6,False,0.5376
 2026-27,1610612750,Minnesota Timberwolves,H1,efg_pct,0.5565,7,False,0.5376
 2026-27,1610612743,Denver Nuggets,H1,efg_pct,0.5519,8,False,0.5376
 2026-27,1610612751,Brooklyn Nets,H1,efg_pct,0.5512,9,False,0.5376
 2026-27,1610612754,Indiana Pacers,H1,efg_pct,0.5423,10,False,0.5376
 2026-27,1610612762,Utah Jazz,H1,efg_pct,0.5416,11,False,0.5376
 2026-27,1610612753,Orlando Magic,H1,efg_pct,0.5397,12,False,0.5376
-2026-27,1610612765,Detroit Pistons,H1,efg_pct,0.5391,13,False,0.5376
-2026-27,1610612741,Chicago Bulls,H1,efg_pct,0.5383,14,False,0.5376
-2026-27,1610612755,Philadelphia 76ers,H1,efg_pct,0.5365,15,False,0.5376
+2026-27,1610612755,Philadelphia 76ers,H1,efg_pct,0.5393,13,False,0.5376
+2026-27,1610612765,Detroit Pistons,H1,efg_pct,0.5391,14,False,0.5376
+2026-27,1610612741,Chicago Bulls,H1,efg_pct,0.5383,15,False,0.5376
 2026-27,1610612756,Phoenix Suns,H1,efg_pct,0.5364,16,False,0.5376
 2026-27,1610612737,Atlanta Hawks,H1,efg_pct,0.5359,17,False,0.5376
-2026-27,1610612746,LA Clippers,H1,efg_pct,0.5334,18,True,0.5376
+2026-27,1610612746,LA Clippers,H1,efg_pct,0.5341,18,True,0.5376
 2026-27,1610612760,Oklahoma City Thunder,H1,efg_pct,0.532,19,False,0.5376
 2026-27,1610612759,San Antonio Spurs,H1,efg_pct,0.5298,20,False,0.5376
 2026-27,1610612752,New York Knicks,H1,efg_pct,0.5272,21,False,0.5376
@@ -1109,156 +1109,156 @@ season,team_id,team_name,split,metric,value,rank,is_team,league_mean
 2026-27,1610612757,Portland Trail Blazers,H1,efg_pct,0.5162,28,False,0.5376
 2026-27,1610612740,New Orleans Pelicans,H1,efg_pct,0.5044,29,False,0.5376
 2026-27,1610612749,Milwaukee Bucks,H1,efg_pct,0.4949,30,False,0.5376
-2026-27,1610612742,Dallas Mavericks,H2,efg_pct,0.5678,1,False,0.5364
-2026-27,1610612745,Houston Rockets,H2,efg_pct,0.561,2,False,0.5364
-2026-27,1610612750,Minnesota Timberwolves,H2,efg_pct,0.5564,3,False,0.5364
-2026-27,1610612754,Indiana Pacers,H2,efg_pct,0.5521,4,False,0.5364
-2026-27,1610612744,Golden State Warriors,H2,efg_pct,0.551,5,False,0.5364
-2026-27,1610612741,Chicago Bulls,H2,efg_pct,0.5509,6,False,0.5364
-2026-27,1610612739,Cleveland Cavaliers,H2,efg_pct,0.5494,7,False,0.5364
-2026-27,1610612743,Denver Nuggets,H2,efg_pct,0.5491,8,False,0.5364
-2026-27,1610612749,Milwaukee Bucks,H2,efg_pct,0.549,9,False,0.5364
-2026-27,1610612763,Memphis Grizzlies,H2,efg_pct,0.5484,10,False,0.5364
-2026-27,1610612756,Phoenix Suns,H2,efg_pct,0.5447,11,False,0.5364
-2026-27,1610612765,Detroit Pistons,H2,efg_pct,0.5447,12,False,0.5364
-2026-27,1610612753,Orlando Magic,H2,efg_pct,0.543,13,False,0.5364
-2026-27,1610612762,Utah Jazz,H2,efg_pct,0.542,14,False,0.5364
-2026-27,1610612747,Los Angeles Lakers,H2,efg_pct,0.5411,15,False,0.5364
-2026-27,1610612738,Boston Celtics,H2,efg_pct,0.5392,16,False,0.5364
-2026-27,1610612760,Oklahoma City Thunder,H2,efg_pct,0.5381,17,False,0.5364
-2026-27,1610612752,New York Knicks,H2,efg_pct,0.5339,18,False,0.5364
-2026-27,1610612759,San Antonio Spurs,H2,efg_pct,0.5325,19,False,0.5364
-2026-27,1610612764,Washington Wizards,H2,efg_pct,0.5308,20,False,0.5364
-2026-27,1610612748,Miami Heat,H2,efg_pct,0.5297,21,False,0.5364
-2026-27,1610612757,Portland Trail Blazers,H2,efg_pct,0.528,22,False,0.5364
-2026-27,1610612751,Brooklyn Nets,H2,efg_pct,0.5239,23,False,0.5364
-2026-27,1610612746,LA Clippers,H2,efg_pct,0.5177,24,True,0.5364
-2026-27,1610612766,Charlotte Hornets,H2,efg_pct,0.5156,25,False,0.5364
-2026-27,1610612758,Sacramento Kings,H2,efg_pct,0.5139,26,False,0.5364
-2026-27,1610612755,Philadelphia 76ers,H2,efg_pct,0.5126,27,False,0.5364
-2026-27,1610612737,Atlanta Hawks,H2,efg_pct,0.5089,28,False,0.5364
-2026-27,1610612740,New Orleans Pelicans,H2,efg_pct,0.5088,29,False,0.5364
-2026-27,1610612761,Toronto Raptors,H2,efg_pct,0.5082,30,False,0.5364
-2026-27,1610612749,Milwaukee Bucks,change,efg_pct,0.0541,1,False,-0.0012
-2026-27,1610612742,Dallas Mavericks,change,efg_pct,0.0418,2,False,-0.0012
-2026-27,1610612744,Golden State Warriors,change,efg_pct,0.0283,3,False,-0.0012
-2026-27,1610612741,Chicago Bulls,change,efg_pct,0.0126,4,False,-0.0012
-2026-27,1610612757,Portland Trail Blazers,change,efg_pct,0.0118,5,False,-0.0012
-2026-27,1610612754,Indiana Pacers,change,efg_pct,0.0097,6,False,-0.0012
-2026-27,1610612756,Phoenix Suns,change,efg_pct,0.0083,7,False,-0.0012
-2026-27,1610612752,New York Knicks,change,efg_pct,0.0066,8,False,-0.0012
-2026-27,1610612760,Oklahoma City Thunder,change,efg_pct,0.0061,9,False,-0.0012
-2026-27,1610612765,Detroit Pistons,change,efg_pct,0.0055,10,False,-0.0012
-2026-27,1610612764,Washington Wizards,change,efg_pct,0.0054,11,False,-0.0012
-2026-27,1610612740,New Orleans Pelicans,change,efg_pct,0.0044,12,False,-0.0012
-2026-27,1610612753,Orlando Magic,change,efg_pct,0.0033,13,False,-0.0012
-2026-27,1610612759,San Antonio Spurs,change,efg_pct,0.0027,14,False,-0.0012
-2026-27,1610612762,Utah Jazz,change,efg_pct,0.0004,15,False,-0.0012
-2026-27,1610612750,Minnesota Timberwolves,change,efg_pct,-0.0001,16,False,-0.0012
-2026-27,1610612745,Houston Rockets,change,efg_pct,-0.0008,17,False,-0.0012
-2026-27,1610612743,Denver Nuggets,change,efg_pct,-0.0028,18,False,-0.0012
-2026-27,1610612758,Sacramento Kings,change,efg_pct,-0.0043,19,False,-0.0012
-2026-27,1610612739,Cleveland Cavaliers,change,efg_pct,-0.0077,20,False,-0.0012
-2026-27,1610612766,Charlotte Hornets,change,efg_pct,-0.008,21,False,-0.0012
-2026-27,1610612763,Memphis Grizzlies,change,efg_pct,-0.0096,22,False,-0.0012
-2026-27,1610612761,Toronto Raptors,change,efg_pct,-0.0122,23,False,-0.0012
-2026-27,1610612746,LA Clippers,change,efg_pct,-0.0157,24,True,-0.0012
-2026-27,1610612738,Boston Celtics,change,efg_pct,-0.0202,25,False,-0.0012
-2026-27,1610612755,Philadelphia 76ers,change,efg_pct,-0.024,26,False,-0.0012
-2026-27,1610612737,Atlanta Hawks,change,efg_pct,-0.027,27,False,-0.0012
-2026-27,1610612751,Brooklyn Nets,change,efg_pct,-0.0273,28,False,-0.0012
-2026-27,1610612747,Los Angeles Lakers,change,efg_pct,-0.0353,29,False,-0.0012
-2026-27,1610612748,Miami Heat,change,efg_pct,-0.0421,30,False,-0.0012
-2026-27,1610612738,Boston Celtics,H1,net_rtg,18.2115,1,False,0.0332
-2026-27,1610612745,Houston Rockets,H1,net_rtg,17.4113,2,False,0.0332
-2026-27,1610612759,San Antonio Spurs,H1,net_rtg,10.7015,3,False,0.0332
-2026-27,1610612747,Los Angeles Lakers,H1,net_rtg,8.5623,4,False,0.0332
-2026-27,1610612763,Memphis Grizzlies,H1,net_rtg,6.2347,5,False,0.0332
-2026-27,1610612748,Miami Heat,H1,net_rtg,5.7846,6,False,0.0332
-2026-27,1610612750,Minnesota Timberwolves,H1,net_rtg,4.3011,7,False,0.0332
-2026-27,1610612743,Denver Nuggets,H1,net_rtg,3.1725,8,False,0.0332
-2026-27,1610612765,Detroit Pistons,H1,net_rtg,3.0265,9,False,0.0332
-2026-27,1610612760,Oklahoma City Thunder,H1,net_rtg,1.9558,10,False,0.0332
-2026-27,1610612739,Cleveland Cavaliers,H1,net_rtg,1.8762,11,False,0.0332
-2026-27,1610612752,New York Knicks,H1,net_rtg,1.2953,12,False,0.0332
-2026-27,1610612761,Toronto Raptors,H1,net_rtg,-0.3309,13,False,0.0332
-2026-27,1610612753,Orlando Magic,H1,net_rtg,-0.4005,14,False,0.0332
-2026-27,1610612746,LA Clippers,H1,net_rtg,-0.7304,15,True,0.0332
-2026-27,1610612757,Portland Trail Blazers,H1,net_rtg,-0.9883,16,False,0.0332
-2026-27,1610612737,Atlanta Hawks,H1,net_rtg,-1.1935,17,False,0.0332
-2026-27,1610612756,Phoenix Suns,H1,net_rtg,-1.4407,18,False,0.0332
-2026-27,1610612766,Charlotte Hornets,H1,net_rtg,-1.6824,19,False,0.0332
-2026-27,1610612755,Philadelphia 76ers,H1,net_rtg,-2.0013,20,False,0.0332
-2026-27,1610612742,Dallas Mavericks,H1,net_rtg,-2.139,21,False,0.0332
-2026-27,1610612751,Brooklyn Nets,H1,net_rtg,-2.5032,22,False,0.0332
-2026-27,1610612740,New Orleans Pelicans,H1,net_rtg,-2.7976,23,False,0.0332
-2026-27,1610612744,Golden State Warriors,H1,net_rtg,-4.1486,24,False,0.0332
-2026-27,1610612754,Indiana Pacers,H1,net_rtg,-4.1718,25,False,0.0332
-2026-27,1610612741,Chicago Bulls,H1,net_rtg,-4.5918,26,False,0.0332
-2026-27,1610612764,Washington Wizards,H1,net_rtg,-9.1294,27,False,0.0332
-2026-27,1610612762,Utah Jazz,H1,net_rtg,-10.3142,28,False,0.0332
-2026-27,1610612749,Milwaukee Bucks,H1,net_rtg,-14.5034,29,False,0.0332
-2026-27,1610612758,Sacramento Kings,H1,net_rtg,-18.4697,30,False,0.0332
-2026-27,1610612759,San Antonio Spurs,H2,net_rtg,9.8855,1,False,-0.0301
-2026-27,1610612750,Minnesota Timberwolves,H2,net_rtg,8.6797,2,False,-0.0301
-2026-27,1610612763,Memphis Grizzlies,H2,net_rtg,8.504,3,False,-0.0301
-2026-27,1610612742,Dallas Mavericks,H2,net_rtg,7.6294,4,False,-0.0301
-2026-27,1610612754,Indiana Pacers,H2,net_rtg,5.1724,5,False,-0.0301
-2026-27,1610612737,Atlanta Hawks,H2,net_rtg,4.4532,6,False,-0.0301
-2026-27,1610612760,Oklahoma City Thunder,H2,net_rtg,4.2153,7,False,-0.0301
-2026-27,1610612757,Portland Trail Blazers,H2,net_rtg,4.1905,8,False,-0.0301
-2026-27,1610612753,Orlando Magic,H2,net_rtg,3.6462,9,False,-0.0301
-2026-27,1610612765,Detroit Pistons,H2,net_rtg,3.4121,10,False,-0.0301
-2026-27,1610612752,New York Knicks,H2,net_rtg,2.7098,11,False,-0.0301
-2026-27,1610612744,Golden State Warriors,H2,net_rtg,2.4532,12,False,-0.0301
-2026-27,1610612738,Boston Celtics,H2,net_rtg,2.4291,13,False,-0.0301
-2026-27,1610612743,Denver Nuggets,H2,net_rtg,0.4073,14,False,-0.0301
-2026-27,1610612762,Utah Jazz,H2,net_rtg,0.1838,15,False,-0.0301
-2026-27,1610612745,Houston Rockets,H2,net_rtg,-0.4016,16,False,-0.0301
-2026-27,1610612755,Philadelphia 76ers,H2,net_rtg,-0.6662,17,False,-0.0301
-2026-27,1610612747,Los Angeles Lakers,H2,net_rtg,-1.1905,18,False,-0.0301
-2026-27,1610612741,Chicago Bulls,H2,net_rtg,-1.8578,19,False,-0.0301
-2026-27,1610612761,Toronto Raptors,H2,net_rtg,-2.2773,20,False,-0.0301
-2026-27,1610612756,Phoenix Suns,H2,net_rtg,-2.4916,21,False,-0.0301
-2026-27,1610612764,Washington Wizards,H2,net_rtg,-2.8002,22,False,-0.0301
-2026-27,1610612739,Cleveland Cavaliers,H2,net_rtg,-3.8023,23,False,-0.0301
-2026-27,1610612766,Charlotte Hornets,H2,net_rtg,-4.3266,24,False,-0.0301
-2026-27,1610612758,Sacramento Kings,H2,net_rtg,-4.807,25,False,-0.0301
-2026-27,1610612748,Miami Heat,H2,net_rtg,-5.8933,26,False,-0.0301
-2026-27,1610612751,Brooklyn Nets,H2,net_rtg,-6.4868,27,False,-0.0301
-2026-27,1610612749,Milwaukee Bucks,H2,net_rtg,-7.5438,28,False,-0.0301
-2026-27,1610612740,New Orleans Pelicans,H2,net_rtg,-9.2593,29,False,-0.0301
-2026-27,1610612746,LA Clippers,H2,net_rtg,-15.0713,30,True,-0.0301
-2026-27,1610612758,Sacramento Kings,change,net_rtg,13.6626,1,False,-0.0634
-2026-27,1610612762,Utah Jazz,change,net_rtg,10.498,2,False,-0.0634
-2026-27,1610612742,Dallas Mavericks,change,net_rtg,9.7685,3,False,-0.0634
-2026-27,1610612754,Indiana Pacers,change,net_rtg,9.3442,4,False,-0.0634
-2026-27,1610612749,Milwaukee Bucks,change,net_rtg,6.9596,5,False,-0.0634
-2026-27,1610612744,Golden State Warriors,change,net_rtg,6.6018,6,False,-0.0634
-2026-27,1610612764,Washington Wizards,change,net_rtg,6.3291,7,False,-0.0634
-2026-27,1610612737,Atlanta Hawks,change,net_rtg,5.6466,8,False,-0.0634
-2026-27,1610612757,Portland Trail Blazers,change,net_rtg,5.1787,9,False,-0.0634
-2026-27,1610612750,Minnesota Timberwolves,change,net_rtg,4.3786,10,False,-0.0634
-2026-27,1610612753,Orlando Magic,change,net_rtg,4.0467,11,False,-0.0634
-2026-27,1610612741,Chicago Bulls,change,net_rtg,2.7341,12,False,-0.0634
-2026-27,1610612763,Memphis Grizzlies,change,net_rtg,2.2693,13,False,-0.0634
-2026-27,1610612760,Oklahoma City Thunder,change,net_rtg,2.2595,14,False,-0.0634
-2026-27,1610612752,New York Knicks,change,net_rtg,1.4145,15,False,-0.0634
-2026-27,1610612755,Philadelphia 76ers,change,net_rtg,1.3351,16,False,-0.0634
-2026-27,1610612765,Detroit Pistons,change,net_rtg,0.3856,17,False,-0.0634
-2026-27,1610612759,San Antonio Spurs,change,net_rtg,-0.8161,18,False,-0.0634
-2026-27,1610612756,Phoenix Suns,change,net_rtg,-1.0508,19,False,-0.0634
-2026-27,1610612761,Toronto Raptors,change,net_rtg,-1.9464,20,False,-0.0634
-2026-27,1610612766,Charlotte Hornets,change,net_rtg,-2.6442,21,False,-0.0634
-2026-27,1610612743,Denver Nuggets,change,net_rtg,-2.7652,22,False,-0.0634
-2026-27,1610612751,Brooklyn Nets,change,net_rtg,-3.9836,23,False,-0.0634
-2026-27,1610612739,Cleveland Cavaliers,change,net_rtg,-5.6785,24,False,-0.0634
-2026-27,1610612740,New Orleans Pelicans,change,net_rtg,-6.4616,25,False,-0.0634
-2026-27,1610612747,Los Angeles Lakers,change,net_rtg,-9.7528,26,False,-0.0634
-2026-27,1610612748,Miami Heat,change,net_rtg,-11.6779,27,False,-0.0634
-2026-27,1610612746,LA Clippers,change,net_rtg,-14.3409,28,True,-0.0634
-2026-27,1610612738,Boston Celtics,change,net_rtg,-15.7823,29,False,-0.0634
-2026-27,1610612745,Houston Rockets,change,net_rtg,-17.8129,30,False,-0.0634
+2026-27,1610612742,Dallas Mavericks,H2,efg_pct,0.5678,1,False,0.5365
+2026-27,1610612745,Houston Rockets,H2,efg_pct,0.561,2,False,0.5365
+2026-27,1610612750,Minnesota Timberwolves,H2,efg_pct,0.5564,3,False,0.5365
+2026-27,1610612754,Indiana Pacers,H2,efg_pct,0.5521,4,False,0.5365
+2026-27,1610612744,Golden State Warriors,H2,efg_pct,0.551,5,False,0.5365
+2026-27,1610612741,Chicago Bulls,H2,efg_pct,0.5509,6,False,0.5365
+2026-27,1610612739,Cleveland Cavaliers,H2,efg_pct,0.5494,7,False,0.5365
+2026-27,1610612743,Denver Nuggets,H2,efg_pct,0.5491,8,False,0.5365
+2026-27,1610612749,Milwaukee Bucks,H2,efg_pct,0.549,9,False,0.5365
+2026-27,1610612763,Memphis Grizzlies,H2,efg_pct,0.5447,10,False,0.5365
+2026-27,1610612756,Phoenix Suns,H2,efg_pct,0.5447,11,False,0.5365
+2026-27,1610612765,Detroit Pistons,H2,efg_pct,0.5447,12,False,0.5365
+2026-27,1610612747,Los Angeles Lakers,H2,efg_pct,0.544,13,False,0.5365
+2026-27,1610612753,Orlando Magic,H2,efg_pct,0.543,14,False,0.5365
+2026-27,1610612762,Utah Jazz,H2,efg_pct,0.542,15,False,0.5365
+2026-27,1610612738,Boston Celtics,H2,efg_pct,0.5392,16,False,0.5365
+2026-27,1610612760,Oklahoma City Thunder,H2,efg_pct,0.5381,17,False,0.5365
+2026-27,1610612752,New York Knicks,H2,efg_pct,0.5339,18,False,0.5365
+2026-27,1610612759,San Antonio Spurs,H2,efg_pct,0.5325,19,False,0.5365
+2026-27,1610612764,Washington Wizards,H2,efg_pct,0.5308,20,False,0.5365
+2026-27,1610612748,Miami Heat,H2,efg_pct,0.5297,21,False,0.5365
+2026-27,1610612757,Portland Trail Blazers,H2,efg_pct,0.528,22,False,0.5365
+2026-27,1610612751,Brooklyn Nets,H2,efg_pct,0.5239,23,False,0.5365
+2026-27,1610612746,LA Clippers,H2,efg_pct,0.5186,24,True,0.5365
+2026-27,1610612766,Charlotte Hornets,H2,efg_pct,0.5156,25,False,0.5365
+2026-27,1610612755,Philadelphia 76ers,H2,efg_pct,0.5152,26,False,0.5365
+2026-27,1610612758,Sacramento Kings,H2,efg_pct,0.5139,27,False,0.5365
+2026-27,1610612737,Atlanta Hawks,H2,efg_pct,0.5089,28,False,0.5365
+2026-27,1610612740,New Orleans Pelicans,H2,efg_pct,0.5088,29,False,0.5365
+2026-27,1610612761,Toronto Raptors,H2,efg_pct,0.5082,30,False,0.5365
+2026-27,1610612749,Milwaukee Bucks,change,efg_pct,0.0541,1,False,-0.0011
+2026-27,1610612742,Dallas Mavericks,change,efg_pct,0.0418,2,False,-0.0011
+2026-27,1610612744,Golden State Warriors,change,efg_pct,0.0283,3,False,-0.0011
+2026-27,1610612741,Chicago Bulls,change,efg_pct,0.0126,4,False,-0.0011
+2026-27,1610612757,Portland Trail Blazers,change,efg_pct,0.0118,5,False,-0.0011
+2026-27,1610612754,Indiana Pacers,change,efg_pct,0.0097,6,False,-0.0011
+2026-27,1610612756,Phoenix Suns,change,efg_pct,0.0083,7,False,-0.0011
+2026-27,1610612752,New York Knicks,change,efg_pct,0.0066,8,False,-0.0011
+2026-27,1610612760,Oklahoma City Thunder,change,efg_pct,0.0061,9,False,-0.0011
+2026-27,1610612765,Detroit Pistons,change,efg_pct,0.0055,10,False,-0.0011
+2026-27,1610612764,Washington Wizards,change,efg_pct,0.0054,11,False,-0.0011
+2026-27,1610612740,New Orleans Pelicans,change,efg_pct,0.0044,12,False,-0.0011
+2026-27,1610612753,Orlando Magic,change,efg_pct,0.0033,13,False,-0.0011
+2026-27,1610612759,San Antonio Spurs,change,efg_pct,0.0027,14,False,-0.0011
+2026-27,1610612762,Utah Jazz,change,efg_pct,0.0004,15,False,-0.0011
+2026-27,1610612750,Minnesota Timberwolves,change,efg_pct,-0.0001,16,False,-0.0011
+2026-27,1610612745,Houston Rockets,change,efg_pct,-0.0008,17,False,-0.0011
+2026-27,1610612743,Denver Nuggets,change,efg_pct,-0.0028,18,False,-0.0011
+2026-27,1610612758,Sacramento Kings,change,efg_pct,-0.0043,19,False,-0.0011
+2026-27,1610612739,Cleveland Cavaliers,change,efg_pct,-0.0077,20,False,-0.0011
+2026-27,1610612766,Charlotte Hornets,change,efg_pct,-0.008,21,False,-0.0011
+2026-27,1610612763,Memphis Grizzlies,change,efg_pct,-0.0122,22,False,-0.0011
+2026-27,1610612761,Toronto Raptors,change,efg_pct,-0.0122,23,False,-0.0011
+2026-27,1610612746,LA Clippers,change,efg_pct,-0.0155,24,True,-0.0011
+2026-27,1610612738,Boston Celtics,change,efg_pct,-0.0202,25,False,-0.0011
+2026-27,1610612755,Philadelphia 76ers,change,efg_pct,-0.0241,26,False,-0.0011
+2026-27,1610612737,Atlanta Hawks,change,efg_pct,-0.027,27,False,-0.0011
+2026-27,1610612751,Brooklyn Nets,change,efg_pct,-0.0273,28,False,-0.0011
+2026-27,1610612747,Los Angeles Lakers,change,efg_pct,-0.0292,29,False,-0.0011
+2026-27,1610612748,Miami Heat,change,efg_pct,-0.0421,30,False,-0.0011
+2026-27,1610612738,Boston Celtics,H1,net_rtg,18.2115,1,False,0.021
+2026-27,1610612745,Houston Rockets,H1,net_rtg,17.4113,2,False,0.021
+2026-27,1610612759,San Antonio Spurs,H1,net_rtg,10.7015,3,False,0.021
+2026-27,1610612747,Los Angeles Lakers,H1,net_rtg,7.8115,4,False,0.021
+2026-27,1610612763,Memphis Grizzlies,H1,net_rtg,6.5359,5,False,0.021
+2026-27,1610612748,Miami Heat,H1,net_rtg,5.7846,6,False,0.021
+2026-27,1610612750,Minnesota Timberwolves,H1,net_rtg,4.3011,7,False,0.021
+2026-27,1610612743,Denver Nuggets,H1,net_rtg,3.1725,8,False,0.021
+2026-27,1610612765,Detroit Pistons,H1,net_rtg,3.0265,9,False,0.021
+2026-27,1610612760,Oklahoma City Thunder,H1,net_rtg,1.9558,10,False,0.021
+2026-27,1610612739,Cleveland Cavaliers,H1,net_rtg,1.8762,11,False,0.021
+2026-27,1610612752,New York Knicks,H1,net_rtg,1.2953,12,False,0.021
+2026-27,1610612761,Toronto Raptors,H1,net_rtg,-0.3309,13,False,0.021
+2026-27,1610612753,Orlando Magic,H1,net_rtg,-0.4005,14,False,0.021
+2026-27,1610612746,LA Clippers,H1,net_rtg,-0.8992,15,True,0.021
+2026-27,1610612757,Portland Trail Blazers,H1,net_rtg,-0.9883,16,False,0.021
+2026-27,1610612737,Atlanta Hawks,H1,net_rtg,-1.1935,17,False,0.021
+2026-27,1610612756,Phoenix Suns,H1,net_rtg,-1.4407,18,False,0.021
+2026-27,1610612766,Charlotte Hornets,H1,net_rtg,-1.6824,19,False,0.021
+2026-27,1610612755,Philadelphia 76ers,H1,net_rtg,-1.75,20,False,0.021
+2026-27,1610612742,Dallas Mavericks,H1,net_rtg,-2.139,21,False,0.021
+2026-27,1610612751,Brooklyn Nets,H1,net_rtg,-2.5032,22,False,0.021
+2026-27,1610612740,New Orleans Pelicans,H1,net_rtg,-2.7976,23,False,0.021
+2026-27,1610612744,Golden State Warriors,H1,net_rtg,-4.1486,24,False,0.021
+2026-27,1610612754,Indiana Pacers,H1,net_rtg,-4.1718,25,False,0.021
+2026-27,1610612741,Chicago Bulls,H1,net_rtg,-4.5918,26,False,0.021
+2026-27,1610612764,Washington Wizards,H1,net_rtg,-9.1294,27,False,0.021
+2026-27,1610612762,Utah Jazz,H1,net_rtg,-10.3142,28,False,0.021
+2026-27,1610612749,Milwaukee Bucks,H1,net_rtg,-14.5034,29,False,0.021
+2026-27,1610612758,Sacramento Kings,H1,net_rtg,-18.4697,30,False,0.021
+2026-27,1610612759,San Antonio Spurs,H2,net_rtg,9.8855,1,False,-0.0172
+2026-27,1610612750,Minnesota Timberwolves,H2,net_rtg,8.6797,2,False,-0.0172
+2026-27,1610612742,Dallas Mavericks,H2,net_rtg,7.6294,3,False,-0.0172
+2026-27,1610612763,Memphis Grizzlies,H2,net_rtg,7.0738,4,False,-0.0172
+2026-27,1610612754,Indiana Pacers,H2,net_rtg,5.1724,5,False,-0.0172
+2026-27,1610612737,Atlanta Hawks,H2,net_rtg,4.4532,6,False,-0.0172
+2026-27,1610612760,Oklahoma City Thunder,H2,net_rtg,4.2153,7,False,-0.0172
+2026-27,1610612757,Portland Trail Blazers,H2,net_rtg,4.1905,8,False,-0.0172
+2026-27,1610612753,Orlando Magic,H2,net_rtg,3.6462,9,False,-0.0172
+2026-27,1610612765,Detroit Pistons,H2,net_rtg,3.4121,10,False,-0.0172
+2026-27,1610612752,New York Knicks,H2,net_rtg,2.7098,11,False,-0.0172
+2026-27,1610612744,Golden State Warriors,H2,net_rtg,2.4532,12,False,-0.0172
+2026-27,1610612738,Boston Celtics,H2,net_rtg,2.4291,13,False,-0.0172
+2026-27,1610612743,Denver Nuggets,H2,net_rtg,0.4073,14,False,-0.0172
+2026-27,1610612762,Utah Jazz,H2,net_rtg,0.1838,15,False,-0.0172
+2026-27,1610612747,Los Angeles Lakers,H2,net_rtg,0.1286,16,False,-0.0172
+2026-27,1610612745,Houston Rockets,H2,net_rtg,-0.4016,17,False,-0.0172
+2026-27,1610612755,Philadelphia 76ers,H2,net_rtg,-0.7097,18,False,-0.0172
+2026-27,1610612741,Chicago Bulls,H2,net_rtg,-1.8578,19,False,-0.0172
+2026-27,1610612761,Toronto Raptors,H2,net_rtg,-2.2773,20,False,-0.0172
+2026-27,1610612756,Phoenix Suns,H2,net_rtg,-2.4916,21,False,-0.0172
+2026-27,1610612764,Washington Wizards,H2,net_rtg,-2.8002,22,False,-0.0172
+2026-27,1610612739,Cleveland Cavaliers,H2,net_rtg,-3.8023,23,False,-0.0172
+2026-27,1610612766,Charlotte Hornets,H2,net_rtg,-4.3266,24,False,-0.0172
+2026-27,1610612758,Sacramento Kings,H2,net_rtg,-4.807,25,False,-0.0172
+2026-27,1610612748,Miami Heat,H2,net_rtg,-5.8933,26,False,-0.0172
+2026-27,1610612751,Brooklyn Nets,H2,net_rtg,-6.4868,27,False,-0.0172
+2026-27,1610612749,Milwaukee Bucks,H2,net_rtg,-7.5438,28,False,-0.0172
+2026-27,1610612740,New Orleans Pelicans,H2,net_rtg,-9.2593,29,False,-0.0172
+2026-27,1610612746,LA Clippers,H2,net_rtg,-14.5299,30,True,-0.0172
+2026-27,1610612758,Sacramento Kings,change,net_rtg,13.6626,1,False,-0.0382
+2026-27,1610612762,Utah Jazz,change,net_rtg,10.498,2,False,-0.0382
+2026-27,1610612742,Dallas Mavericks,change,net_rtg,9.7685,3,False,-0.0382
+2026-27,1610612754,Indiana Pacers,change,net_rtg,9.3442,4,False,-0.0382
+2026-27,1610612749,Milwaukee Bucks,change,net_rtg,6.9596,5,False,-0.0382
+2026-27,1610612744,Golden State Warriors,change,net_rtg,6.6018,6,False,-0.0382
+2026-27,1610612764,Washington Wizards,change,net_rtg,6.3291,7,False,-0.0382
+2026-27,1610612737,Atlanta Hawks,change,net_rtg,5.6466,8,False,-0.0382
+2026-27,1610612757,Portland Trail Blazers,change,net_rtg,5.1787,9,False,-0.0382
+2026-27,1610612750,Minnesota Timberwolves,change,net_rtg,4.3786,10,False,-0.0382
+2026-27,1610612753,Orlando Magic,change,net_rtg,4.0467,11,False,-0.0382
+2026-27,1610612741,Chicago Bulls,change,net_rtg,2.7341,12,False,-0.0382
+2026-27,1610612760,Oklahoma City Thunder,change,net_rtg,2.2595,13,False,-0.0382
+2026-27,1610612752,New York Knicks,change,net_rtg,1.4145,14,False,-0.0382
+2026-27,1610612755,Philadelphia 76ers,change,net_rtg,1.0403,15,False,-0.0382
+2026-27,1610612763,Memphis Grizzlies,change,net_rtg,0.5378,16,False,-0.0382
+2026-27,1610612765,Detroit Pistons,change,net_rtg,0.3856,17,False,-0.0382
+2026-27,1610612759,San Antonio Spurs,change,net_rtg,-0.8161,18,False,-0.0382
+2026-27,1610612756,Phoenix Suns,change,net_rtg,-1.0508,19,False,-0.0382
+2026-27,1610612761,Toronto Raptors,change,net_rtg,-1.9464,20,False,-0.0382
+2026-27,1610612766,Charlotte Hornets,change,net_rtg,-2.6442,21,False,-0.0382
+2026-27,1610612743,Denver Nuggets,change,net_rtg,-2.7652,22,False,-0.0382
+2026-27,1610612751,Brooklyn Nets,change,net_rtg,-3.9836,23,False,-0.0382
+2026-27,1610612739,Cleveland Cavaliers,change,net_rtg,-5.6785,24,False,-0.0382
+2026-27,1610612740,New Orleans Pelicans,change,net_rtg,-6.4616,25,False,-0.0382
+2026-27,1610612747,Los Angeles Lakers,change,net_rtg,-7.6829,26,False,-0.0382
+2026-27,1610612748,Miami Heat,change,net_rtg,-11.6779,27,False,-0.0382
+2026-27,1610612746,LA Clippers,change,net_rtg,-13.6307,28,True,-0.0382
+2026-27,1610612738,Boston Celtics,change,net_rtg,-15.7823,29,False,-0.0382
+2026-27,1610612745,Houston Rockets,change,net_rtg,-17.8129,30,False,-0.0382
 2026-27,1610612738,Boston Celtics,H1,opp_efg_pct,0.4809,1,False,0.5376
 2026-27,1610612745,Houston Rockets,H1,opp_efg_pct,0.5004,2,False,0.5376
 2026-27,1610612759,San Antonio Spurs,H1,opp_efg_pct,0.5052,3,False,0.5376
@@ -1266,11 +1266,11 @@ season,team_id,team_name,split,metric,value,rank,is_team,league_mean
 2026-27,1610612750,Minnesota Timberwolves,H1,opp_efg_pct,0.519,5,False,0.5376
 2026-27,1610612765,Detroit Pistons,H1,opp_efg_pct,0.519,6,False,0.5376
 2026-27,1610612753,Orlando Magic,H1,opp_efg_pct,0.5207,7,False,0.5376
-2026-27,1610612760,Oklahoma City Thunder,H1,opp_efg_pct,0.5223,8,False,0.5376
-2026-27,1610612752,New York Knicks,H1,opp_efg_pct,0.5226,9,False,0.5376
-2026-27,1610612763,Memphis Grizzlies,H1,opp_efg_pct,0.5233,10,False,0.5376
+2026-27,1610612763,Memphis Grizzlies,H1,opp_efg_pct,0.5216,8,False,0.5376
+2026-27,1610612760,Oklahoma City Thunder,H1,opp_efg_pct,0.5223,9,False,0.5376
+2026-27,1610612752,New York Knicks,H1,opp_efg_pct,0.5226,10,False,0.5376
 2026-27,1610612749,Milwaukee Bucks,H1,opp_efg_pct,0.533,11,False,0.5376
-2026-27,1610612746,LA Clippers,H1,opp_efg_pct,0.5332,12,True,0.5376
+2026-27,1610612746,LA Clippers,H1,opp_efg_pct,0.5362,12,True,0.5376
 2026-27,1610612756,Phoenix Suns,H1,opp_efg_pct,0.5427,13,False,0.5376
 2026-27,1610612740,New Orleans Pelicans,H1,opp_efg_pct,0.5433,14,False,0.5376
 2026-27,1610612764,Washington Wizards,H1,opp_efg_pct,0.5445,15,False,0.5376
@@ -1280,75 +1280,75 @@ season,team_id,team_name,split,metric,value,rank,is_team,league_mean
 2026-27,1610612739,Cleveland Cavaliers,H1,opp_efg_pct,0.5479,19,False,0.5376
 2026-27,1610612762,Utah Jazz,H1,opp_efg_pct,0.5496,20,False,0.5376
 2026-27,1610612748,Miami Heat,H1,opp_efg_pct,0.5503,21,False,0.5376
-2026-27,1610612755,Philadelphia 76ers,H1,opp_efg_pct,0.5505,22,False,0.5376
+2026-27,1610612755,Philadelphia 76ers,H1,opp_efg_pct,0.5506,22,False,0.5376
 2026-27,1610612744,Golden State Warriors,H1,opp_efg_pct,0.5508,23,False,0.5376
 2026-27,1610612754,Indiana Pacers,H1,opp_efg_pct,0.5529,24,False,0.5376
 2026-27,1610612751,Brooklyn Nets,H1,opp_efg_pct,0.5544,25,False,0.5376
 2026-27,1610612761,Toronto Raptors,H1,opp_efg_pct,0.5559,26,False,0.5376
-2026-27,1610612747,Los Angeles Lakers,H1,opp_efg_pct,0.5572,27,False,0.5376
+2026-27,1610612747,Los Angeles Lakers,H1,opp_efg_pct,0.5561,27,False,0.5376
 2026-27,1610612737,Atlanta Hawks,H1,opp_efg_pct,0.5573,28,False,0.5376
 2026-27,1610612766,Charlotte Hornets,H1,opp_efg_pct,0.5647,29,False,0.5376
 2026-27,1610612758,Sacramento Kings,H1,opp_efg_pct,0.574,30,False,0.5376
-2026-27,1610612750,Minnesota Timberwolves,H2,opp_efg_pct,0.4969,1,False,0.5367
-2026-27,1610612757,Portland Trail Blazers,H2,opp_efg_pct,0.5011,2,False,0.5367
-2026-27,1610612759,San Antonio Spurs,H2,opp_efg_pct,0.5027,3,False,0.5367
-2026-27,1610612763,Memphis Grizzlies,H2,opp_efg_pct,0.512,4,False,0.5367
-2026-27,1610612752,New York Knicks,H2,opp_efg_pct,0.5154,5,False,0.5367
-2026-27,1610612754,Indiana Pacers,H2,opp_efg_pct,0.5219,6,False,0.5367
-2026-27,1610612737,Atlanta Hawks,H2,opp_efg_pct,0.5248,7,False,0.5367
-2026-27,1610612762,Utah Jazz,H2,opp_efg_pct,0.525,8,False,0.5367
-2026-27,1610612764,Washington Wizards,H2,opp_efg_pct,0.5272,9,False,0.5367
-2026-27,1610612760,Oklahoma City Thunder,H2,opp_efg_pct,0.5287,10,False,0.5367
-2026-27,1610612747,Los Angeles Lakers,H2,opp_efg_pct,0.5289,11,False,0.5367
-2026-27,1610612738,Boston Celtics,H2,opp_efg_pct,0.5324,12,False,0.5367
-2026-27,1610612765,Detroit Pistons,H2,opp_efg_pct,0.5332,13,False,0.5367
-2026-27,1610612742,Dallas Mavericks,H2,opp_efg_pct,0.5353,14,False,0.5367
-2026-27,1610612753,Orlando Magic,H2,opp_efg_pct,0.5372,15,False,0.5367
-2026-27,1610612741,Chicago Bulls,H2,opp_efg_pct,0.5386,16,False,0.5367
-2026-27,1610612766,Charlotte Hornets,H2,opp_efg_pct,0.5388,17,False,0.5367
-2026-27,1610612755,Philadelphia 76ers,H2,opp_efg_pct,0.5405,18,False,0.5367
-2026-27,1610612758,Sacramento Kings,H2,opp_efg_pct,0.5425,19,False,0.5367
-2026-27,1610612751,Brooklyn Nets,H2,opp_efg_pct,0.543,20,False,0.5367
-2026-27,1610612743,Denver Nuggets,H2,opp_efg_pct,0.5447,21,False,0.5367
-2026-27,1610612744,Golden State Warriors,H2,opp_efg_pct,0.5448,22,False,0.5367
-2026-27,1610612756,Phoenix Suns,H2,opp_efg_pct,0.5531,23,False,0.5367
-2026-27,1610612745,Houston Rockets,H2,opp_efg_pct,0.5535,24,False,0.5367
-2026-27,1610612739,Cleveland Cavaliers,H2,opp_efg_pct,0.5537,25,False,0.5367
-2026-27,1610612740,New Orleans Pelicans,H2,opp_efg_pct,0.5573,26,False,0.5367
-2026-27,1610612761,Toronto Raptors,H2,opp_efg_pct,0.559,27,False,0.5367
-2026-27,1610612748,Miami Heat,H2,opp_efg_pct,0.5593,28,False,0.5367
-2026-27,1610612746,LA Clippers,H2,opp_efg_pct,0.5723,29,True,0.5367
-2026-27,1610612749,Milwaukee Bucks,H2,opp_efg_pct,0.5783,30,False,0.5367
-2026-27,1610612737,Atlanta Hawks,change,opp_efg_pct,-0.0325,1,False,-0.0009
-2026-27,1610612758,Sacramento Kings,change,opp_efg_pct,-0.0314,2,False,-0.0009
-2026-27,1610612754,Indiana Pacers,change,opp_efg_pct,-0.031,3,False,-0.0009
-2026-27,1610612747,Los Angeles Lakers,change,opp_efg_pct,-0.0282,4,False,-0.0009
-2026-27,1610612766,Charlotte Hornets,change,opp_efg_pct,-0.0259,5,False,-0.0009
-2026-27,1610612762,Utah Jazz,change,opp_efg_pct,-0.0246,6,False,-0.0009
-2026-27,1610612750,Minnesota Timberwolves,change,opp_efg_pct,-0.0221,7,False,-0.0009
-2026-27,1610612764,Washington Wizards,change,opp_efg_pct,-0.0173,8,False,-0.0009
-2026-27,1610612751,Brooklyn Nets,change,opp_efg_pct,-0.0115,9,False,-0.0009
-2026-27,1610612742,Dallas Mavericks,change,opp_efg_pct,-0.0114,10,False,-0.0009
-2026-27,1610612763,Memphis Grizzlies,change,opp_efg_pct,-0.0113,11,False,-0.0009
-2026-27,1610612757,Portland Trail Blazers,change,opp_efg_pct,-0.0108,12,False,-0.0009
-2026-27,1610612755,Philadelphia 76ers,change,opp_efg_pct,-0.0101,13,False,-0.0009
-2026-27,1610612741,Chicago Bulls,change,opp_efg_pct,-0.0092,14,False,-0.0009
-2026-27,1610612752,New York Knicks,change,opp_efg_pct,-0.0073,15,False,-0.0009
-2026-27,1610612744,Golden State Warriors,change,opp_efg_pct,-0.0059,16,False,-0.0009
-2026-27,1610612759,San Antonio Spurs,change,opp_efg_pct,-0.0025,17,False,-0.0009
-2026-27,1610612743,Denver Nuggets,change,opp_efg_pct,-0.0014,18,False,-0.0009
-2026-27,1610612761,Toronto Raptors,change,opp_efg_pct,0.0031,19,False,-0.0009
-2026-27,1610612739,Cleveland Cavaliers,change,opp_efg_pct,0.0058,20,False,-0.0009
-2026-27,1610612760,Oklahoma City Thunder,change,opp_efg_pct,0.0064,21,False,-0.0009
-2026-27,1610612748,Miami Heat,change,opp_efg_pct,0.009,22,False,-0.0009
-2026-27,1610612756,Phoenix Suns,change,opp_efg_pct,0.0103,23,False,-0.0009
-2026-27,1610612740,New Orleans Pelicans,change,opp_efg_pct,0.014,24,False,-0.0009
-2026-27,1610612765,Detroit Pistons,change,opp_efg_pct,0.0141,25,False,-0.0009
-2026-27,1610612753,Orlando Magic,change,opp_efg_pct,0.0165,26,False,-0.0009
-2026-27,1610612746,LA Clippers,change,opp_efg_pct,0.0391,27,True,-0.0009
-2026-27,1610612749,Milwaukee Bucks,change,opp_efg_pct,0.0452,28,False,-0.0009
-2026-27,1610612738,Boston Celtics,change,opp_efg_pct,0.0515,29,False,-0.0009
-2026-27,1610612745,Houston Rockets,change,opp_efg_pct,0.0532,30,False,-0.0009
+2026-27,1610612750,Minnesota Timberwolves,H2,opp_efg_pct,0.4969,1,False,0.5368
+2026-27,1610612757,Portland Trail Blazers,H2,opp_efg_pct,0.5011,2,False,0.5368
+2026-27,1610612759,San Antonio Spurs,H2,opp_efg_pct,0.5027,3,False,0.5368
+2026-27,1610612752,New York Knicks,H2,opp_efg_pct,0.5154,4,False,0.5368
+2026-27,1610612763,Memphis Grizzlies,H2,opp_efg_pct,0.5154,5,False,0.5368
+2026-27,1610612754,Indiana Pacers,H2,opp_efg_pct,0.5219,6,False,0.5368
+2026-27,1610612737,Atlanta Hawks,H2,opp_efg_pct,0.5248,7,False,0.5368
+2026-27,1610612762,Utah Jazz,H2,opp_efg_pct,0.525,8,False,0.5368
+2026-27,1610612747,Los Angeles Lakers,H2,opp_efg_pct,0.5256,9,False,0.5368
+2026-27,1610612764,Washington Wizards,H2,opp_efg_pct,0.5272,10,False,0.5368
+2026-27,1610612760,Oklahoma City Thunder,H2,opp_efg_pct,0.5287,11,False,0.5368
+2026-27,1610612738,Boston Celtics,H2,opp_efg_pct,0.5324,12,False,0.5368
+2026-27,1610612765,Detroit Pistons,H2,opp_efg_pct,0.5332,13,False,0.5368
+2026-27,1610612742,Dallas Mavericks,H2,opp_efg_pct,0.5353,14,False,0.5368
+2026-27,1610612753,Orlando Magic,H2,opp_efg_pct,0.5372,15,False,0.5368
+2026-27,1610612741,Chicago Bulls,H2,opp_efg_pct,0.5386,16,False,0.5368
+2026-27,1610612766,Charlotte Hornets,H2,opp_efg_pct,0.5388,17,False,0.5368
+2026-27,1610612755,Philadelphia 76ers,H2,opp_efg_pct,0.5406,18,False,0.5368
+2026-27,1610612758,Sacramento Kings,H2,opp_efg_pct,0.5425,19,False,0.5368
+2026-27,1610612751,Brooklyn Nets,H2,opp_efg_pct,0.543,20,False,0.5368
+2026-27,1610612743,Denver Nuggets,H2,opp_efg_pct,0.5447,21,False,0.5368
+2026-27,1610612744,Golden State Warriors,H2,opp_efg_pct,0.5448,22,False,0.5368
+2026-27,1610612756,Phoenix Suns,H2,opp_efg_pct,0.5531,23,False,0.5368
+2026-27,1610612745,Houston Rockets,H2,opp_efg_pct,0.5535,24,False,0.5368
+2026-27,1610612739,Cleveland Cavaliers,H2,opp_efg_pct,0.5537,25,False,0.5368
+2026-27,1610612740,New Orleans Pelicans,H2,opp_efg_pct,0.5573,26,False,0.5368
+2026-27,1610612761,Toronto Raptors,H2,opp_efg_pct,0.559,27,False,0.5368
+2026-27,1610612748,Miami Heat,H2,opp_efg_pct,0.5593,28,False,0.5368
+2026-27,1610612746,LA Clippers,H2,opp_efg_pct,0.5731,29,True,0.5368
+2026-27,1610612749,Milwaukee Bucks,H2,opp_efg_pct,0.5783,30,False,0.5368
+2026-27,1610612737,Atlanta Hawks,change,opp_efg_pct,-0.0325,1,False,-0.0008
+2026-27,1610612758,Sacramento Kings,change,opp_efg_pct,-0.0314,2,False,-0.0008
+2026-27,1610612754,Indiana Pacers,change,opp_efg_pct,-0.031,3,False,-0.0008
+2026-27,1610612747,Los Angeles Lakers,change,opp_efg_pct,-0.0305,4,False,-0.0008
+2026-27,1610612766,Charlotte Hornets,change,opp_efg_pct,-0.0259,5,False,-0.0008
+2026-27,1610612762,Utah Jazz,change,opp_efg_pct,-0.0246,6,False,-0.0008
+2026-27,1610612750,Minnesota Timberwolves,change,opp_efg_pct,-0.0221,7,False,-0.0008
+2026-27,1610612764,Washington Wizards,change,opp_efg_pct,-0.0173,8,False,-0.0008
+2026-27,1610612751,Brooklyn Nets,change,opp_efg_pct,-0.0115,9,False,-0.0008
+2026-27,1610612742,Dallas Mavericks,change,opp_efg_pct,-0.0114,10,False,-0.0008
+2026-27,1610612757,Portland Trail Blazers,change,opp_efg_pct,-0.0108,11,False,-0.0008
+2026-27,1610612755,Philadelphia 76ers,change,opp_efg_pct,-0.01,12,False,-0.0008
+2026-27,1610612741,Chicago Bulls,change,opp_efg_pct,-0.0092,13,False,-0.0008
+2026-27,1610612752,New York Knicks,change,opp_efg_pct,-0.0073,14,False,-0.0008
+2026-27,1610612763,Memphis Grizzlies,change,opp_efg_pct,-0.0062,15,False,-0.0008
+2026-27,1610612744,Golden State Warriors,change,opp_efg_pct,-0.0059,16,False,-0.0008
+2026-27,1610612759,San Antonio Spurs,change,opp_efg_pct,-0.0025,17,False,-0.0008
+2026-27,1610612743,Denver Nuggets,change,opp_efg_pct,-0.0014,18,False,-0.0008
+2026-27,1610612761,Toronto Raptors,change,opp_efg_pct,0.0031,19,False,-0.0008
+2026-27,1610612739,Cleveland Cavaliers,change,opp_efg_pct,0.0058,20,False,-0.0008
+2026-27,1610612760,Oklahoma City Thunder,change,opp_efg_pct,0.0064,21,False,-0.0008
+2026-27,1610612748,Miami Heat,change,opp_efg_pct,0.009,22,False,-0.0008
+2026-27,1610612756,Phoenix Suns,change,opp_efg_pct,0.0103,23,False,-0.0008
+2026-27,1610612740,New Orleans Pelicans,change,opp_efg_pct,0.014,24,False,-0.0008
+2026-27,1610612765,Detroit Pistons,change,opp_efg_pct,0.0141,25,False,-0.0008
+2026-27,1610612753,Orlando Magic,change,opp_efg_pct,0.0165,26,False,-0.0008
+2026-27,1610612746,LA Clippers,change,opp_efg_pct,0.0369,27,True,-0.0008
+2026-27,1610612749,Milwaukee Bucks,change,opp_efg_pct,0.0452,28,False,-0.0008
+2026-27,1610612738,Boston Celtics,change,opp_efg_pct,0.0515,29,False,-0.0008
+2026-27,1610612745,Houston Rockets,change,opp_efg_pct,0.0532,30,False,-0.0008
 2026-27,1610612743,Denver Nuggets,H1,opp_ft_rate,0.1866,1,False,0.2451
 2026-27,1610612759,San Antonio Spurs,H1,opp_ft_rate,0.1971,2,False,0.2451
 2026-27,1610612748,Miami Heat,H1,opp_ft_rate,0.198,3,False,0.2451
@@ -1360,10 +1360,10 @@ season,team_id,team_name,split,metric,value,rank,is_team,league_mean
 2026-27,1610612750,Minnesota Timberwolves,H1,opp_ft_rate,0.2227,9,False,0.2451
 2026-27,1610612764,Washington Wizards,H1,opp_ft_rate,0.2253,10,False,0.2451
 2026-27,1610612742,Dallas Mavericks,H1,opp_ft_rate,0.2257,11,False,0.2451
-2026-27,1610612755,Philadelphia 76ers,H1,opp_ft_rate,0.2353,12,False,0.2451
-2026-27,1610612746,LA Clippers,H1,opp_ft_rate,0.2364,13,True,0.2451
-2026-27,1610612747,Los Angeles Lakers,H1,opp_ft_rate,0.2368,14,False,0.2451
-2026-27,1610612766,Charlotte Hornets,H1,opp_ft_rate,0.2374,15,False,0.2451
+2026-27,1610612755,Philadelphia 76ers,H1,opp_ft_rate,0.2319,12,False,0.2451
+2026-27,1610612746,LA Clippers,H1,opp_ft_rate,0.233,13,True,0.2451
+2026-27,1610612766,Charlotte Hornets,H1,opp_ft_rate,0.2374,14,False,0.2451
+2026-27,1610612747,Los Angeles Lakers,H1,opp_ft_rate,0.2386,15,False,0.2451
 2026-27,1610612741,Chicago Bulls,H1,opp_ft_rate,0.242,16,False,0.2451
 2026-27,1610612737,Atlanta Hawks,H1,opp_ft_rate,0.2434,17,False,0.2451
 2026-27,1610612753,Orlando Magic,H1,opp_ft_rate,0.246,18,False,0.2451
@@ -1373,7 +1373,7 @@ season,team_id,team_name,split,metric,value,rank,is_team,league_mean
 2026-27,1610612752,New York Knicks,H1,opp_ft_rate,0.255,22,False,0.2451
 2026-27,1610612756,Phoenix Suns,H1,opp_ft_rate,0.2659,23,False,0.2451
 2026-27,1610612761,Toronto Raptors,H1,opp_ft_rate,0.2733,24,False,0.2451
-2026-27,1610612763,Memphis Grizzlies,H1,opp_ft_rate,0.2792,25,False,0.2451
+2026-27,1610612763,Memphis Grizzlies,H1,opp_ft_rate,0.2824,25,False,0.2451
 2026-27,1610612751,Brooklyn Nets,H1,opp_ft_rate,0.2922,26,False,0.2451
 2026-27,1610612758,Sacramento Kings,H1,opp_ft_rate,0.2945,27,False,0.2451
 2026-27,1610612765,Detroit Pistons,H1,opp_ft_rate,0.3011,28,False,0.2451
@@ -1382,16 +1382,16 @@ season,team_id,team_name,split,metric,value,rank,is_team,league_mean
 2026-27,1610612764,Washington Wizards,H2,opp_ft_rate,0.2546,1,False,0.3066
 2026-27,1610612760,Oklahoma City Thunder,H2,opp_ft_rate,0.2644,2,False,0.3066
 2026-27,1610612759,San Antonio Spurs,H2,opp_ft_rate,0.2656,3,False,0.3066
-2026-27,1610612763,Memphis Grizzlies,H2,opp_ft_rate,0.2708,4,False,0.3066
+2026-27,1610612763,Memphis Grizzlies,H2,opp_ft_rate,0.2683,4,False,0.3066
 2026-27,1610612742,Dallas Mavericks,H2,opp_ft_rate,0.2733,5,False,0.3066
 2026-27,1610612739,Cleveland Cavaliers,H2,opp_ft_rate,0.2786,6,False,0.3066
 2026-27,1610612745,Houston Rockets,H2,opp_ft_rate,0.2799,7,False,0.3066
 2026-27,1610612737,Atlanta Hawks,H2,opp_ft_rate,0.2833,8,False,0.3066
 2026-27,1610612754,Indiana Pacers,H2,opp_ft_rate,0.2875,9,False,0.3066
 2026-27,1610612738,Boston Celtics,H2,opp_ft_rate,0.2883,10,False,0.3066
-2026-27,1610612755,Philadelphia 76ers,H2,opp_ft_rate,0.2887,11,False,0.3066
-2026-27,1610612744,Golden State Warriors,H2,opp_ft_rate,0.2898,12,False,0.3066
-2026-27,1610612750,Minnesota Timberwolves,H2,opp_ft_rate,0.2905,13,False,0.3066
+2026-27,1610612744,Golden State Warriors,H2,opp_ft_rate,0.2898,11,False,0.3066
+2026-27,1610612750,Minnesota Timberwolves,H2,opp_ft_rate,0.2905,12,False,0.3066
+2026-27,1610612755,Philadelphia 76ers,H2,opp_ft_rate,0.2927,13,False,0.3066
 2026-27,1610612765,Detroit Pistons,H2,opp_ft_rate,0.2942,14,False,0.3066
 2026-27,1610612743,Denver Nuggets,H2,opp_ft_rate,0.3,15,False,0.3066
 2026-27,1610612766,Charlotte Hornets,H2,opp_ft_rate,0.3018,16,False,0.3066
@@ -1399,9 +1399,9 @@ season,team_id,team_name,split,metric,value,rank,is_team,league_mean
 2026-27,1610612756,Phoenix Suns,H2,opp_ft_rate,0.3023,18,False,0.3066
 2026-27,1610612757,Portland Trail Blazers,H2,opp_ft_rate,0.3045,19,False,0.3066
 2026-27,1610612748,Miami Heat,H2,opp_ft_rate,0.3085,20,False,0.3066
-2026-27,1610612746,LA Clippers,H2,opp_ft_rate,0.312,21,True,0.3066
-2026-27,1610612747,Los Angeles Lakers,H2,opp_ft_rate,0.3226,22,False,0.3066
-2026-27,1610612753,Orlando Magic,H2,opp_ft_rate,0.3231,23,False,0.3066
+2026-27,1610612746,LA Clippers,H2,opp_ft_rate,0.3092,21,True,0.3066
+2026-27,1610612753,Orlando Magic,H2,opp_ft_rate,0.3231,22,False,0.3066
+2026-27,1610612747,Los Angeles Lakers,H2,opp_ft_rate,0.325,23,False,0.3066
 2026-27,1610612741,Chicago Bulls,H2,opp_ft_rate,0.3267,24,False,0.3066
 2026-27,1610612762,Utah Jazz,H2,opp_ft_rate,0.3354,25,False,0.3066
 2026-27,1610612758,Sacramento Kings,H2,opp_ft_rate,0.3501,26,False,0.3066
@@ -1409,74 +1409,74 @@ season,team_id,team_name,split,metric,value,rank,is_team,league_mean
 2026-27,1610612749,Milwaukee Bucks,H2,opp_ft_rate,0.3641,28,False,0.3066
 2026-27,1610612740,New Orleans Pelicans,H2,opp_ft_rate,0.3782,29,False,0.3066
 2026-27,1610612761,Toronto Raptors,H2,opp_ft_rate,0.3965,30,False,0.3066
-2026-27,1610612757,Portland Trail Blazers,change,opp_ft_rate,-0.0097,1,False,0.0615
-2026-27,1610612763,Memphis Grizzlies,change,opp_ft_rate,-0.0084,2,False,0.0615
-2026-27,1610612765,Detroit Pistons,change,opp_ft_rate,-0.0069,3,False,0.0615
-2026-27,1610612762,Utah Jazz,change,opp_ft_rate,0.0249,4,False,0.0615
-2026-27,1610612739,Cleveland Cavaliers,change,opp_ft_rate,0.0266,5,False,0.0615
-2026-27,1610612764,Washington Wizards,change,opp_ft_rate,0.0293,6,False,0.0615
-2026-27,1610612756,Phoenix Suns,change,opp_ft_rate,0.0364,7,False,0.0615
-2026-27,1610612738,Boston Celtics,change,opp_ft_rate,0.0387,8,False,0.0615
-2026-27,1610612737,Atlanta Hawks,change,opp_ft_rate,0.0399,9,False,0.0615
-2026-27,1610612752,New York Knicks,change,opp_ft_rate,0.0468,10,False,0.0615
-2026-27,1610612742,Dallas Mavericks,change,opp_ft_rate,0.0476,11,False,0.0615
-2026-27,1610612755,Philadelphia 76ers,change,opp_ft_rate,0.0534,12,False,0.0615
-2026-27,1610612760,Oklahoma City Thunder,change,opp_ft_rate,0.0541,13,False,0.0615
-2026-27,1610612758,Sacramento Kings,change,opp_ft_rate,0.0556,14,False,0.0615
-2026-27,1610612766,Charlotte Hornets,change,opp_ft_rate,0.0644,15,False,0.0615
-2026-27,1610612754,Indiana Pacers,change,opp_ft_rate,0.0655,16,False,0.0615
-2026-27,1610612745,Houston Rockets,change,opp_ft_rate,0.067,17,False,0.0615
-2026-27,1610612750,Minnesota Timberwolves,change,opp_ft_rate,0.0677,18,False,0.0615
-2026-27,1610612759,San Antonio Spurs,change,opp_ft_rate,0.0684,19,False,0.0615
-2026-27,1610612744,Golden State Warriors,change,opp_ft_rate,0.0689,20,False,0.0615
-2026-27,1610612751,Brooklyn Nets,change,opp_ft_rate,0.069,21,False,0.0615
-2026-27,1610612746,LA Clippers,change,opp_ft_rate,0.0756,22,True,0.0615
-2026-27,1610612753,Orlando Magic,change,opp_ft_rate,0.0771,23,False,0.0615
-2026-27,1610612741,Chicago Bulls,change,opp_ft_rate,0.0847,24,False,0.0615
-2026-27,1610612747,Los Angeles Lakers,change,opp_ft_rate,0.0858,25,False,0.0615
-2026-27,1610612748,Miami Heat,change,opp_ft_rate,0.1105,26,False,0.0615
-2026-27,1610612743,Denver Nuggets,change,opp_ft_rate,0.1134,27,False,0.0615
-2026-27,1610612761,Toronto Raptors,change,opp_ft_rate,0.1232,28,False,0.0615
-2026-27,1610612740,New Orleans Pelicans,change,opp_ft_rate,0.1235,29,False,0.0615
-2026-27,1610612749,Milwaukee Bucks,change,opp_ft_rate,0.1516,30,False,0.0615
-2026-27,1610612759,San Antonio Spurs,H1,opp_oreb_pct,0.2236,1,False,0.2691
-2026-27,1610612745,Houston Rockets,H1,opp_oreb_pct,0.2376,2,False,0.2691
-2026-27,1610612750,Minnesota Timberwolves,H1,opp_oreb_pct,0.239,3,False,0.2691
-2026-27,1610612752,New York Knicks,H1,opp_oreb_pct,0.2392,4,False,0.2691
-2026-27,1610612739,Cleveland Cavaliers,H1,opp_oreb_pct,0.2424,5,False,0.2691
-2026-27,1610612762,Utah Jazz,H1,opp_oreb_pct,0.243,6,False,0.2691
-2026-27,1610612738,Boston Celtics,H1,opp_oreb_pct,0.2431,7,False,0.2691
-2026-27,1610612766,Charlotte Hornets,H1,opp_oreb_pct,0.2512,8,False,0.2691
-2026-27,1610612754,Indiana Pacers,H1,opp_oreb_pct,0.2551,9,False,0.2691
-2026-27,1610612753,Orlando Magic,H1,opp_oreb_pct,0.259,10,False,0.2691
-2026-27,1610612746,LA Clippers,H1,opp_oreb_pct,0.261,11,True,0.2691
-2026-27,1610612743,Denver Nuggets,H1,opp_oreb_pct,0.2625,12,False,0.2691
-2026-27,1610612744,Golden State Warriors,H1,opp_oreb_pct,0.2659,13,False,0.2691
-2026-27,1610612740,New Orleans Pelicans,H1,opp_oreb_pct,0.268,14,False,0.2691
-2026-27,1610612761,Toronto Raptors,H1,opp_oreb_pct,0.269,15,False,0.2691
-2026-27,1610612760,Oklahoma City Thunder,H1,opp_oreb_pct,0.269,16,False,0.2691
-2026-27,1610612757,Portland Trail Blazers,H1,opp_oreb_pct,0.2708,17,False,0.2691
-2026-27,1610612737,Atlanta Hawks,H1,opp_oreb_pct,0.2719,18,False,0.2691
-2026-27,1610612751,Brooklyn Nets,H1,opp_oreb_pct,0.2742,19,False,0.2691
-2026-27,1610612749,Milwaukee Bucks,H1,opp_oreb_pct,0.2746,20,False,0.2691
-2026-27,1610612763,Memphis Grizzlies,H1,opp_oreb_pct,0.2804,21,False,0.2691
-2026-27,1610612748,Miami Heat,H1,opp_oreb_pct,0.2815,22,False,0.2691
-2026-27,1610612758,Sacramento Kings,H1,opp_oreb_pct,0.2857,23,False,0.2691
-2026-27,1610612741,Chicago Bulls,H1,opp_oreb_pct,0.2891,24,False,0.2691
-2026-27,1610612747,Los Angeles Lakers,H1,opp_oreb_pct,0.2895,25,False,0.2691
-2026-27,1610612756,Phoenix Suns,H1,opp_oreb_pct,0.2991,26,False,0.2691
-2026-27,1610612764,Washington Wizards,H1,opp_oreb_pct,0.2997,27,False,0.2691
-2026-27,1610612765,Detroit Pistons,H1,opp_oreb_pct,0.3004,28,False,0.2691
-2026-27,1610612755,Philadelphia 76ers,H1,opp_oreb_pct,0.3129,29,False,0.2691
-2026-27,1610612742,Dallas Mavericks,H1,opp_oreb_pct,0.3152,30,False,0.2691
+2026-27,1610612763,Memphis Grizzlies,change,opp_ft_rate,-0.0141,1,False,0.0616
+2026-27,1610612757,Portland Trail Blazers,change,opp_ft_rate,-0.0097,2,False,0.0616
+2026-27,1610612765,Detroit Pistons,change,opp_ft_rate,-0.0069,3,False,0.0616
+2026-27,1610612762,Utah Jazz,change,opp_ft_rate,0.0249,4,False,0.0616
+2026-27,1610612739,Cleveland Cavaliers,change,opp_ft_rate,0.0266,5,False,0.0616
+2026-27,1610612764,Washington Wizards,change,opp_ft_rate,0.0293,6,False,0.0616
+2026-27,1610612756,Phoenix Suns,change,opp_ft_rate,0.0364,7,False,0.0616
+2026-27,1610612738,Boston Celtics,change,opp_ft_rate,0.0387,8,False,0.0616
+2026-27,1610612737,Atlanta Hawks,change,opp_ft_rate,0.0399,9,False,0.0616
+2026-27,1610612752,New York Knicks,change,opp_ft_rate,0.0468,10,False,0.0616
+2026-27,1610612742,Dallas Mavericks,change,opp_ft_rate,0.0476,11,False,0.0616
+2026-27,1610612760,Oklahoma City Thunder,change,opp_ft_rate,0.0541,12,False,0.0616
+2026-27,1610612758,Sacramento Kings,change,opp_ft_rate,0.0556,13,False,0.0616
+2026-27,1610612755,Philadelphia 76ers,change,opp_ft_rate,0.0608,14,False,0.0616
+2026-27,1610612766,Charlotte Hornets,change,opp_ft_rate,0.0644,15,False,0.0616
+2026-27,1610612754,Indiana Pacers,change,opp_ft_rate,0.0655,16,False,0.0616
+2026-27,1610612745,Houston Rockets,change,opp_ft_rate,0.067,17,False,0.0616
+2026-27,1610612750,Minnesota Timberwolves,change,opp_ft_rate,0.0677,18,False,0.0616
+2026-27,1610612759,San Antonio Spurs,change,opp_ft_rate,0.0684,19,False,0.0616
+2026-27,1610612744,Golden State Warriors,change,opp_ft_rate,0.0689,20,False,0.0616
+2026-27,1610612751,Brooklyn Nets,change,opp_ft_rate,0.069,21,False,0.0616
+2026-27,1610612746,LA Clippers,change,opp_ft_rate,0.0762,22,True,0.0616
+2026-27,1610612753,Orlando Magic,change,opp_ft_rate,0.0771,23,False,0.0616
+2026-27,1610612741,Chicago Bulls,change,opp_ft_rate,0.0847,24,False,0.0616
+2026-27,1610612747,Los Angeles Lakers,change,opp_ft_rate,0.0864,25,False,0.0616
+2026-27,1610612748,Miami Heat,change,opp_ft_rate,0.1105,26,False,0.0616
+2026-27,1610612743,Denver Nuggets,change,opp_ft_rate,0.1134,27,False,0.0616
+2026-27,1610612761,Toronto Raptors,change,opp_ft_rate,0.1232,28,False,0.0616
+2026-27,1610612740,New Orleans Pelicans,change,opp_ft_rate,0.1235,29,False,0.0616
+2026-27,1610612749,Milwaukee Bucks,change,opp_ft_rate,0.1516,30,False,0.0616
+2026-27,1610612759,San Antonio Spurs,H1,opp_oreb_pct,0.2236,1,False,0.2689
+2026-27,1610612745,Houston Rockets,H1,opp_oreb_pct,0.2376,2,False,0.2689
+2026-27,1610612750,Minnesota Timberwolves,H1,opp_oreb_pct,0.239,3,False,0.2689
+2026-27,1610612752,New York Knicks,H1,opp_oreb_pct,0.2392,4,False,0.2689
+2026-27,1610612739,Cleveland Cavaliers,H1,opp_oreb_pct,0.2424,5,False,0.2689
+2026-27,1610612762,Utah Jazz,H1,opp_oreb_pct,0.243,6,False,0.2689
+2026-27,1610612738,Boston Celtics,H1,opp_oreb_pct,0.2431,7,False,0.2689
+2026-27,1610612766,Charlotte Hornets,H1,opp_oreb_pct,0.2512,8,False,0.2689
+2026-27,1610612754,Indiana Pacers,H1,opp_oreb_pct,0.2551,9,False,0.2689
+2026-27,1610612746,LA Clippers,H1,opp_oreb_pct,0.2566,10,True,0.2689
+2026-27,1610612753,Orlando Magic,H1,opp_oreb_pct,0.259,11,False,0.2689
+2026-27,1610612743,Denver Nuggets,H1,opp_oreb_pct,0.2625,12,False,0.2689
+2026-27,1610612744,Golden State Warriors,H1,opp_oreb_pct,0.2659,13,False,0.2689
+2026-27,1610612740,New Orleans Pelicans,H1,opp_oreb_pct,0.268,14,False,0.2689
+2026-27,1610612761,Toronto Raptors,H1,opp_oreb_pct,0.269,15,False,0.2689
+2026-27,1610612760,Oklahoma City Thunder,H1,opp_oreb_pct,0.269,16,False,0.2689
+2026-27,1610612757,Portland Trail Blazers,H1,opp_oreb_pct,0.2708,17,False,0.2689
+2026-27,1610612737,Atlanta Hawks,H1,opp_oreb_pct,0.2719,18,False,0.2689
+2026-27,1610612751,Brooklyn Nets,H1,opp_oreb_pct,0.2742,19,False,0.2689
+2026-27,1610612749,Milwaukee Bucks,H1,opp_oreb_pct,0.2746,20,False,0.2689
+2026-27,1610612763,Memphis Grizzlies,H1,opp_oreb_pct,0.2805,21,False,0.2689
+2026-27,1610612748,Miami Heat,H1,opp_oreb_pct,0.2815,22,False,0.2689
+2026-27,1610612758,Sacramento Kings,H1,opp_oreb_pct,0.2857,23,False,0.2689
+2026-27,1610612741,Chicago Bulls,H1,opp_oreb_pct,0.2891,24,False,0.2689
+2026-27,1610612747,Los Angeles Lakers,H1,opp_oreb_pct,0.2913,25,False,0.2689
+2026-27,1610612756,Phoenix Suns,H1,opp_oreb_pct,0.2991,26,False,0.2689
+2026-27,1610612764,Washington Wizards,H1,opp_oreb_pct,0.2997,27,False,0.2689
+2026-27,1610612765,Detroit Pistons,H1,opp_oreb_pct,0.3004,28,False,0.2689
+2026-27,1610612755,Philadelphia 76ers,H1,opp_oreb_pct,0.3098,29,False,0.2689
+2026-27,1610612742,Dallas Mavericks,H1,opp_oreb_pct,0.3152,30,False,0.2689
 2026-27,1610612753,Orlando Magic,H2,opp_oreb_pct,0.2203,1,False,0.2782
 2026-27,1610612766,Charlotte Hornets,H2,opp_oreb_pct,0.2337,2,False,0.2782
-2026-27,1610612755,Philadelphia 76ers,H2,opp_oreb_pct,0.2476,3,False,0.2782
+2026-27,1610612755,Philadelphia 76ers,H2,opp_oreb_pct,0.2459,3,False,0.2782
 2026-27,1610612757,Portland Trail Blazers,H2,opp_oreb_pct,0.2493,4,False,0.2782
 2026-27,1610612737,Atlanta Hawks,H2,opp_oreb_pct,0.253,5,False,0.2782
 2026-27,1610612754,Indiana Pacers,H2,opp_oreb_pct,0.2553,6,False,0.2782
 2026-27,1610612752,New York Knicks,H2,opp_oreb_pct,0.2563,7,False,0.2782
-2026-27,1610612763,Memphis Grizzlies,H2,opp_oreb_pct,0.2568,8,False,0.2782
+2026-27,1610612763,Memphis Grizzlies,H2,opp_oreb_pct,0.2596,8,False,0.2782
 2026-27,1610612758,Sacramento Kings,H2,opp_oreb_pct,0.2604,9,False,0.2782
 2026-27,1610612748,Miami Heat,H2,opp_oreb_pct,0.265,10,False,0.2782
 2026-27,1610612759,San Antonio Spurs,H2,opp_oreb_pct,0.2695,11,False,0.2782
@@ -1493,72 +1493,72 @@ season,team_id,team_name,split,metric,value,rank,is_team,league_mean
 2026-27,1610612744,Golden State Warriors,H2,opp_oreb_pct,0.2958,22,False,0.2782
 2026-27,1610612738,Boston Celtics,H2,opp_oreb_pct,0.2997,23,False,0.2782
 2026-27,1610612765,Detroit Pistons,H2,opp_oreb_pct,0.3006,24,False,0.2782
-2026-27,1610612743,Denver Nuggets,H2,opp_oreb_pct,0.3038,25,False,0.2782
-2026-27,1610612740,New Orleans Pelicans,H2,opp_oreb_pct,0.3042,26,False,0.2782
-2026-27,1610612746,LA Clippers,H2,opp_oreb_pct,0.3054,27,True,0.2782
+2026-27,1610612746,LA Clippers,H2,opp_oreb_pct,0.3035,25,True,0.2782
+2026-27,1610612743,Denver Nuggets,H2,opp_oreb_pct,0.3038,26,False,0.2782
+2026-27,1610612740,New Orleans Pelicans,H2,opp_oreb_pct,0.3042,27,False,0.2782
 2026-27,1610612749,Milwaukee Bucks,H2,opp_oreb_pct,0.3183,28,False,0.2782
-2026-27,1610612747,Los Angeles Lakers,H2,opp_oreb_pct,0.3186,29,False,0.2782
+2026-27,1610612747,Los Angeles Lakers,H2,opp_oreb_pct,0.3185,29,False,0.2782
 2026-27,1610612756,Phoenix Suns,H2,opp_oreb_pct,0.3254,30,False,0.2782
-2026-27,1610612755,Philadelphia 76ers,change,opp_oreb_pct,-0.0652,1,False,0.0091
-2026-27,1610612742,Dallas Mavericks,change,opp_oreb_pct,-0.0424,2,False,0.0091
-2026-27,1610612753,Orlando Magic,change,opp_oreb_pct,-0.0388,3,False,0.0091
-2026-27,1610612764,Washington Wizards,change,opp_oreb_pct,-0.0265,4,False,0.0091
-2026-27,1610612758,Sacramento Kings,change,opp_oreb_pct,-0.0253,5,False,0.0091
-2026-27,1610612763,Memphis Grizzlies,change,opp_oreb_pct,-0.0236,6,False,0.0091
-2026-27,1610612757,Portland Trail Blazers,change,opp_oreb_pct,-0.0215,7,False,0.0091
-2026-27,1610612737,Atlanta Hawks,change,opp_oreb_pct,-0.0189,8,False,0.0091
-2026-27,1610612766,Charlotte Hornets,change,opp_oreb_pct,-0.0175,9,False,0.0091
-2026-27,1610612748,Miami Heat,change,opp_oreb_pct,-0.0165,10,False,0.0091
-2026-27,1610612751,Brooklyn Nets,change,opp_oreb_pct,-0.0027,11,False,0.0091
-2026-27,1610612765,Detroit Pistons,change,opp_oreb_pct,0.0002,12,False,0.0091
-2026-27,1610612754,Indiana Pacers,change,opp_oreb_pct,0.0003,13,False,0.0091
-2026-27,1610612741,Chicago Bulls,change,opp_oreb_pct,0.0005,14,False,0.0091
-2026-27,1610612761,Toronto Raptors,change,opp_oreb_pct,0.0165,15,False,0.0091
-2026-27,1610612752,New York Knicks,change,opp_oreb_pct,0.0171,16,False,0.0091
-2026-27,1610612756,Phoenix Suns,change,opp_oreb_pct,0.0263,17,False,0.0091
-2026-27,1610612760,Oklahoma City Thunder,change,opp_oreb_pct,0.0263,18,False,0.0091
-2026-27,1610612747,Los Angeles Lakers,change,opp_oreb_pct,0.0291,19,False,0.0091
-2026-27,1610612744,Golden State Warriors,change,opp_oreb_pct,0.0299,20,False,0.0091
-2026-27,1610612762,Utah Jazz,change,opp_oreb_pct,0.0323,21,False,0.0091
-2026-27,1610612740,New Orleans Pelicans,change,opp_oreb_pct,0.0361,22,False,0.0091
-2026-27,1610612739,Cleveland Cavaliers,change,opp_oreb_pct,0.0368,23,False,0.0091
-2026-27,1610612743,Denver Nuggets,change,opp_oreb_pct,0.0412,24,False,0.0091
-2026-27,1610612750,Minnesota Timberwolves,change,opp_oreb_pct,0.0436,25,False,0.0091
-2026-27,1610612749,Milwaukee Bucks,change,opp_oreb_pct,0.0437,26,False,0.0091
-2026-27,1610612745,Houston Rockets,change,opp_oreb_pct,0.0443,27,False,0.0091
-2026-27,1610612746,LA Clippers,change,opp_oreb_pct,0.0444,28,True,0.0091
-2026-27,1610612759,San Antonio Spurs,change,opp_oreb_pct,0.0458,29,False,0.0091
-2026-27,1610612738,Boston Celtics,change,opp_oreb_pct,0.0566,30,False,0.0091
-2026-27,1610612766,Charlotte Hornets,H1,oreb_pct,0.3304,1,False,0.269
-2026-27,1610612738,Boston Celtics,H1,oreb_pct,0.3266,2,False,0.269
-2026-27,1610612745,Houston Rockets,H1,oreb_pct,0.3159,3,False,0.269
-2026-27,1610612747,Los Angeles Lakers,H1,oreb_pct,0.3146,4,False,0.269
-2026-27,1610612757,Portland Trail Blazers,H1,oreb_pct,0.305,5,False,0.269
-2026-27,1610612742,Dallas Mavericks,H1,oreb_pct,0.3049,6,False,0.269
-2026-27,1610612753,Orlando Magic,H1,oreb_pct,0.3038,7,False,0.269
-2026-27,1610612751,Brooklyn Nets,H1,oreb_pct,0.2909,8,False,0.269
-2026-27,1610612763,Memphis Grizzlies,H1,oreb_pct,0.2806,9,False,0.269
-2026-27,1610612756,Phoenix Suns,H1,oreb_pct,0.2768,10,False,0.269
-2026-27,1610612761,Toronto Raptors,H1,oreb_pct,0.2767,11,False,0.269
-2026-27,1610612759,San Antonio Spurs,H1,oreb_pct,0.2741,12,False,0.269
-2026-27,1610612750,Minnesota Timberwolves,H1,oreb_pct,0.273,13,False,0.269
-2026-27,1610612737,Atlanta Hawks,H1,oreb_pct,0.2722,14,False,0.269
-2026-27,1610612744,Golden State Warriors,H1,oreb_pct,0.2689,15,False,0.269
-2026-27,1610612741,Chicago Bulls,H1,oreb_pct,0.2672,16,False,0.269
-2026-27,1610612749,Milwaukee Bucks,H1,oreb_pct,0.2649,17,False,0.269
-2026-27,1610612748,Miami Heat,H1,oreb_pct,0.2552,18,False,0.269
-2026-27,1610612739,Cleveland Cavaliers,H1,oreb_pct,0.2537,19,False,0.269
-2026-27,1610612764,Washington Wizards,H1,oreb_pct,0.2521,20,False,0.269
-2026-27,1610612752,New York Knicks,H1,oreb_pct,0.2514,21,False,0.269
-2026-27,1610612740,New Orleans Pelicans,H1,oreb_pct,0.2513,22,False,0.269
-2026-27,1610612765,Detroit Pistons,H1,oreb_pct,0.2503,23,False,0.269
-2026-27,1610612762,Utah Jazz,H1,oreb_pct,0.2483,24,False,0.269
-2026-27,1610612760,Oklahoma City Thunder,H1,oreb_pct,0.2431,25,False,0.269
-2026-27,1610612758,Sacramento Kings,H1,oreb_pct,0.2321,26,False,0.269
-2026-27,1610612746,LA Clippers,H1,oreb_pct,0.2307,27,True,0.269
-2026-27,1610612755,Philadelphia 76ers,H1,oreb_pct,0.228,28,False,0.269
-2026-27,1610612743,Denver Nuggets,H1,oreb_pct,0.2224,29,False,0.269
-2026-27,1610612754,Indiana Pacers,H1,oreb_pct,0.2048,30,False,0.269
+2026-27,1610612755,Philadelphia 76ers,change,opp_oreb_pct,-0.0639,1,False,0.0092
+2026-27,1610612742,Dallas Mavericks,change,opp_oreb_pct,-0.0424,2,False,0.0092
+2026-27,1610612753,Orlando Magic,change,opp_oreb_pct,-0.0388,3,False,0.0092
+2026-27,1610612764,Washington Wizards,change,opp_oreb_pct,-0.0265,4,False,0.0092
+2026-27,1610612758,Sacramento Kings,change,opp_oreb_pct,-0.0253,5,False,0.0092
+2026-27,1610612757,Portland Trail Blazers,change,opp_oreb_pct,-0.0215,6,False,0.0092
+2026-27,1610612763,Memphis Grizzlies,change,opp_oreb_pct,-0.0209,7,False,0.0092
+2026-27,1610612737,Atlanta Hawks,change,opp_oreb_pct,-0.0189,8,False,0.0092
+2026-27,1610612766,Charlotte Hornets,change,opp_oreb_pct,-0.0175,9,False,0.0092
+2026-27,1610612748,Miami Heat,change,opp_oreb_pct,-0.0165,10,False,0.0092
+2026-27,1610612751,Brooklyn Nets,change,opp_oreb_pct,-0.0027,11,False,0.0092
+2026-27,1610612765,Detroit Pistons,change,opp_oreb_pct,0.0002,12,False,0.0092
+2026-27,1610612754,Indiana Pacers,change,opp_oreb_pct,0.0003,13,False,0.0092
+2026-27,1610612741,Chicago Bulls,change,opp_oreb_pct,0.0005,14,False,0.0092
+2026-27,1610612761,Toronto Raptors,change,opp_oreb_pct,0.0165,15,False,0.0092
+2026-27,1610612752,New York Knicks,change,opp_oreb_pct,0.0171,16,False,0.0092
+2026-27,1610612756,Phoenix Suns,change,opp_oreb_pct,0.0263,17,False,0.0092
+2026-27,1610612760,Oklahoma City Thunder,change,opp_oreb_pct,0.0263,18,False,0.0092
+2026-27,1610612747,Los Angeles Lakers,change,opp_oreb_pct,0.0272,19,False,0.0092
+2026-27,1610612744,Golden State Warriors,change,opp_oreb_pct,0.0299,20,False,0.0092
+2026-27,1610612762,Utah Jazz,change,opp_oreb_pct,0.0323,21,False,0.0092
+2026-27,1610612740,New Orleans Pelicans,change,opp_oreb_pct,0.0361,22,False,0.0092
+2026-27,1610612739,Cleveland Cavaliers,change,opp_oreb_pct,0.0368,23,False,0.0092
+2026-27,1610612743,Denver Nuggets,change,opp_oreb_pct,0.0412,24,False,0.0092
+2026-27,1610612750,Minnesota Timberwolves,change,opp_oreb_pct,0.0436,25,False,0.0092
+2026-27,1610612749,Milwaukee Bucks,change,opp_oreb_pct,0.0437,26,False,0.0092
+2026-27,1610612745,Houston Rockets,change,opp_oreb_pct,0.0443,27,False,0.0092
+2026-27,1610612759,San Antonio Spurs,change,opp_oreb_pct,0.0458,28,False,0.0092
+2026-27,1610612746,LA Clippers,change,opp_oreb_pct,0.0469,29,True,0.0092
+2026-27,1610612738,Boston Celtics,change,opp_oreb_pct,0.0566,30,False,0.0092
+2026-27,1610612766,Charlotte Hornets,H1,oreb_pct,0.3304,1,False,0.2689
+2026-27,1610612738,Boston Celtics,H1,oreb_pct,0.3266,2,False,0.2689
+2026-27,1610612745,Houston Rockets,H1,oreb_pct,0.3159,3,False,0.2689
+2026-27,1610612747,Los Angeles Lakers,H1,oreb_pct,0.3137,4,False,0.2689
+2026-27,1610612757,Portland Trail Blazers,H1,oreb_pct,0.305,5,False,0.2689
+2026-27,1610612742,Dallas Mavericks,H1,oreb_pct,0.3049,6,False,0.2689
+2026-27,1610612753,Orlando Magic,H1,oreb_pct,0.3038,7,False,0.2689
+2026-27,1610612751,Brooklyn Nets,H1,oreb_pct,0.2909,8,False,0.2689
+2026-27,1610612763,Memphis Grizzlies,H1,oreb_pct,0.2825,9,False,0.2689
+2026-27,1610612756,Phoenix Suns,H1,oreb_pct,0.2768,10,False,0.2689
+2026-27,1610612761,Toronto Raptors,H1,oreb_pct,0.2767,11,False,0.2689
+2026-27,1610612759,San Antonio Spurs,H1,oreb_pct,0.2741,12,False,0.2689
+2026-27,1610612750,Minnesota Timberwolves,H1,oreb_pct,0.273,13,False,0.2689
+2026-27,1610612737,Atlanta Hawks,H1,oreb_pct,0.2722,14,False,0.2689
+2026-27,1610612744,Golden State Warriors,H1,oreb_pct,0.2689,15,False,0.2689
+2026-27,1610612741,Chicago Bulls,H1,oreb_pct,0.2672,16,False,0.2689
+2026-27,1610612749,Milwaukee Bucks,H1,oreb_pct,0.2649,17,False,0.2689
+2026-27,1610612748,Miami Heat,H1,oreb_pct,0.2552,18,False,0.2689
+2026-27,1610612739,Cleveland Cavaliers,H1,oreb_pct,0.2537,19,False,0.2689
+2026-27,1610612764,Washington Wizards,H1,oreb_pct,0.2521,20,False,0.2689
+2026-27,1610612752,New York Knicks,H1,oreb_pct,0.2514,21,False,0.2689
+2026-27,1610612740,New Orleans Pelicans,H1,oreb_pct,0.2513,22,False,0.2689
+2026-27,1610612765,Detroit Pistons,H1,oreb_pct,0.2503,23,False,0.2689
+2026-27,1610612762,Utah Jazz,H1,oreb_pct,0.2483,24,False,0.2689
+2026-27,1610612760,Oklahoma City Thunder,H1,oreb_pct,0.2431,25,False,0.2689
+2026-27,1610612758,Sacramento Kings,H1,oreb_pct,0.2321,26,False,0.2689
+2026-27,1610612746,LA Clippers,H1,oreb_pct,0.2302,27,True,0.2689
+2026-27,1610612755,Philadelphia 76ers,H1,oreb_pct,0.2248,28,False,0.2689
+2026-27,1610612743,Denver Nuggets,H1,oreb_pct,0.2224,29,False,0.2689
+2026-27,1610612754,Indiana Pacers,H1,oreb_pct,0.2048,30,False,0.2689
 2026-27,1610612744,Golden State Warriors,H2,oreb_pct,0.3368,1,False,0.2783
 2026-27,1610612766,Charlotte Hornets,H2,oreb_pct,0.3241,2,False,0.2783
 2026-27,1610612745,Houston Rockets,H2,oreb_pct,0.3168,3,False,0.2783
@@ -1576,9 +1576,9 @@ season,team_id,team_name,split,metric,value,rank,is_team,league_mean
 2026-27,1610612759,San Antonio Spurs,H2,oreb_pct,0.2752,15,False,0.2783
 2026-27,1610612740,New Orleans Pelicans,H2,oreb_pct,0.2748,16,False,0.2783
 2026-27,1610612756,Phoenix Suns,H2,oreb_pct,0.2742,17,False,0.2783
-2026-27,1610612741,Chicago Bulls,H2,oreb_pct,0.2729,18,False,0.2783
-2026-27,1610612754,Indiana Pacers,H2,oreb_pct,0.2729,19,False,0.2783
-2026-27,1610612747,Los Angeles Lakers,H2,oreb_pct,0.2704,20,False,0.2783
+2026-27,1610612747,Los Angeles Lakers,H2,oreb_pct,0.2733,18,False,0.2783
+2026-27,1610612741,Chicago Bulls,H2,oreb_pct,0.2729,19,False,0.2783
+2026-27,1610612754,Indiana Pacers,H2,oreb_pct,0.2729,20,False,0.2783
 2026-27,1610612751,Brooklyn Nets,H2,oreb_pct,0.2672,21,False,0.2783
 2026-27,1610612753,Orlando Magic,H2,oreb_pct,0.2652,22,False,0.2783
 2026-27,1610612739,Cleveland Cavaliers,H2,oreb_pct,0.2616,23,False,0.2783
@@ -1586,396 +1586,396 @@ season,team_id,team_name,split,metric,value,rank,is_team,league_mean
 2026-27,1610612743,Denver Nuggets,H2,oreb_pct,0.2504,25,False,0.2783
 2026-27,1610612765,Detroit Pistons,H2,oreb_pct,0.2485,26,False,0.2783
 2026-27,1610612748,Miami Heat,H2,oreb_pct,0.2472,27,False,0.2783
-2026-27,1610612746,LA Clippers,H2,oreb_pct,0.2435,28,True,0.2783
-2026-27,1610612755,Philadelphia 76ers,H2,oreb_pct,0.2217,29,False,0.2783
+2026-27,1610612746,LA Clippers,H2,oreb_pct,0.2418,28,True,0.2783
+2026-27,1610612755,Philadelphia 76ers,H2,oreb_pct,0.2221,29,False,0.2783
 2026-27,1610612764,Washington Wizards,H2,oreb_pct,0.2058,30,False,0.2783
-2026-27,1610612754,Indiana Pacers,change,oreb_pct,0.0681,1,False,0.0093
-2026-27,1610612744,Golden State Warriors,change,oreb_pct,0.0679,2,False,0.0093
-2026-27,1610612760,Oklahoma City Thunder,change,oreb_pct,0.0673,3,False,0.0093
-2026-27,1610612758,Sacramento Kings,change,oreb_pct,0.0528,4,False,0.0093
-2026-27,1610612750,Minnesota Timberwolves,change,oreb_pct,0.0396,5,False,0.0093
-2026-27,1610612761,Toronto Raptors,change,oreb_pct,0.0385,6,False,0.0093
-2026-27,1610612763,Memphis Grizzlies,change,oreb_pct,0.0351,7,False,0.0093
-2026-27,1610612737,Atlanta Hawks,change,oreb_pct,0.0302,8,False,0.0093
-2026-27,1610612743,Denver Nuggets,change,oreb_pct,0.028,9,False,0.0093
-2026-27,1610612752,New York Knicks,change,oreb_pct,0.0251,10,False,0.0093
-2026-27,1610612740,New Orleans Pelicans,change,oreb_pct,0.0235,11,False,0.0093
-2026-27,1610612749,Milwaukee Bucks,change,oreb_pct,0.0156,12,False,0.0093
-2026-27,1610612746,LA Clippers,change,oreb_pct,0.0128,13,True,0.0093
-2026-27,1610612739,Cleveland Cavaliers,change,oreb_pct,0.0079,14,False,0.0093
-2026-27,1610612762,Utah Jazz,change,oreb_pct,0.0067,15,False,0.0093
-2026-27,1610612741,Chicago Bulls,change,oreb_pct,0.0056,16,False,0.0093
-2026-27,1610612759,San Antonio Spurs,change,oreb_pct,0.0011,17,False,0.0093
-2026-27,1610612745,Houston Rockets,change,oreb_pct,0.0009,18,False,0.0093
-2026-27,1610612765,Detroit Pistons,change,oreb_pct,-0.0018,19,False,0.0093
-2026-27,1610612742,Dallas Mavericks,change,oreb_pct,-0.0025,20,False,0.0093
-2026-27,1610612756,Phoenix Suns,change,oreb_pct,-0.0026,21,False,0.0093
-2026-27,1610612755,Philadelphia 76ers,change,oreb_pct,-0.0063,22,False,0.0093
-2026-27,1610612766,Charlotte Hornets,change,oreb_pct,-0.0063,23,False,0.0093
-2026-27,1610612748,Miami Heat,change,oreb_pct,-0.008,24,False,0.0093
-2026-27,1610612757,Portland Trail Blazers,change,oreb_pct,-0.0183,25,False,0.0093
-2026-27,1610612751,Brooklyn Nets,change,oreb_pct,-0.0237,26,False,0.0093
-2026-27,1610612753,Orlando Magic,change,oreb_pct,-0.0386,27,False,0.0093
-2026-27,1610612747,Los Angeles Lakers,change,oreb_pct,-0.0442,28,False,0.0093
-2026-27,1610612764,Washington Wizards,change,oreb_pct,-0.0463,29,False,0.0093
-2026-27,1610612738,Boston Celtics,change,oreb_pct,-0.0495,30,False,0.0093
-2026-27,1610612745,Houston Rockets,H1,ortg,121.7477,1,False,112.9465
-2026-27,1610612747,Los Angeles Lakers,H1,ortg,121.1502,2,False,112.9465
-2026-27,1610612748,Miami Heat,H1,ortg,119.8154,3,False,112.9465
-2026-27,1610612738,Boston Celtics,H1,ortg,118.7337,4,False,112.9465
-2026-27,1610612763,Memphis Grizzlies,H1,ortg,117.2372,5,False,112.9465
-2026-27,1610612759,San Antonio Spurs,H1,ortg,117.1819,6,False,112.9465
-2026-27,1610612751,Brooklyn Nets,H1,ortg,115.5327,7,False,112.9465
-2026-27,1610612739,Cleveland Cavaliers,H1,ortg,115.5097,8,False,112.9465
-2026-27,1610612755,Philadelphia 76ers,H1,ortg,114.9128,9,False,112.9465
-2026-27,1610612766,Charlotte Hornets,H1,ortg,114.4011,10,False,112.9465
-2026-27,1610612743,Denver Nuggets,H1,ortg,114.2102,11,False,112.9465
-2026-27,1610612741,Chicago Bulls,H1,ortg,113.9668,12,False,112.9465
-2026-27,1610612756,Phoenix Suns,H1,ortg,113.8834,13,False,112.9465
-2026-27,1610612737,Atlanta Hawks,H1,ortg,113.3166,14,False,112.9465
-2026-27,1610612760,Oklahoma City Thunder,H1,ortg,113.2492,15,False,112.9465
-2026-27,1610612752,New York Knicks,H1,ortg,113.1477,16,False,112.9465
-2026-27,1610612761,Toronto Raptors,H1,ortg,113.0377,17,False,112.9465
-2026-27,1610612753,Orlando Magic,H1,ortg,112.8838,18,False,112.9465
-2026-27,1610612765,Detroit Pistons,H1,ortg,112.8625,19,False,112.9465
-2026-27,1610612742,Dallas Mavericks,H1,ortg,111.8984,20,False,112.9465
-2026-27,1610612750,Minnesota Timberwolves,H1,ortg,111.6487,21,False,112.9465
-2026-27,1610612757,Portland Trail Blazers,H1,ortg,111.4268,22,False,112.9465
-2026-27,1610612740,New Orleans Pelicans,H1,ortg,109.4048,23,False,112.9465
-2026-27,1610612754,Indiana Pacers,H1,ortg,109.3252,24,False,112.9465
-2026-27,1610612764,Washington Wizards,H1,ortg,109.1294,25,False,112.9465
-2026-27,1610612746,LA Clippers,H1,ortg,108.6321,26,True,112.9465
-2026-27,1610612762,Utah Jazz,H1,ortg,106.7576,27,False,112.9465
-2026-27,1610612744,Golden State Warriors,H1,ortg,106.4396,28,False,112.9465
-2026-27,1610612758,Sacramento Kings,H1,ortg,105.6728,29,False,112.9465
-2026-27,1610612749,Milwaukee Bucks,H1,ortg,101.2797,30,False,112.9465
-2026-27,1610612744,Golden State Warriors,H2,ortg,121.0458,1,False,114.3214
-2026-27,1610612745,Houston Rockets,H2,ortg,120.2142,2,False,114.3214
-2026-27,1610612742,Dallas Mavericks,H2,ortg,119.8229,3,False,114.3214
-2026-27,1610612760,Oklahoma City Thunder,H2,ortg,119.0013,4,False,114.3214
-2026-27,1610612754,Indiana Pacers,H2,ortg,118.1992,5,False,114.3214
-2026-27,1610612743,Denver Nuggets,H2,ortg,117.3795,6,False,114.3214
-2026-27,1610612763,Memphis Grizzlies,H2,ortg,117.3184,7,False,114.3214
-2026-27,1610612750,Minnesota Timberwolves,H2,ortg,116.8704,8,False,114.3214
-2026-27,1610612739,Cleveland Cavaliers,H2,ortg,116.4132,9,False,114.3214
-2026-27,1610612749,Milwaukee Bucks,H2,ortg,116.1135,10,False,114.3214
-2026-27,1610612759,San Antonio Spurs,H2,ortg,116.094,11,False,114.3214
-2026-27,1610612756,Phoenix Suns,H2,ortg,115.6229,12,False,114.3214
-2026-27,1610612762,Utah Jazz,H2,ortg,114.7059,13,False,114.3214
-2026-27,1610612765,Detroit Pistons,H2,ortg,114.4357,14,False,114.3214
-2026-27,1610612738,Boston Celtics,H2,ortg,114.3725,15,False,114.3214
-2026-27,1610612761,Toronto Raptors,H2,ortg,113.9987,16,False,114.3214
-2026-27,1610612753,Orlando Magic,H2,ortg,113.7745,17,False,114.3214
-2026-27,1610612752,New York Knicks,H2,ortg,113.5492,18,False,114.3214
-2026-27,1610612747,Los Angeles Lakers,H2,ortg,113.4259,19,False,114.3214
-2026-27,1610612741,Chicago Bulls,H2,ortg,113.1326,20,False,114.3214
-2026-27,1610612757,Portland Trail Blazers,H2,ortg,112.0635,21,False,114.3214
-2026-27,1610612748,Miami Heat,H2,ortg,112.0347,22,False,114.3214
-2026-27,1610612740,New Orleans Pelicans,H2,ortg,111.9136,23,False,114.3214
-2026-27,1610612737,Atlanta Hawks,H2,ortg,111.6568,24,False,114.3214
-2026-27,1610612764,Washington Wizards,H2,ortg,110.7032,25,False,114.3214
-2026-27,1610612755,Philadelphia 76ers,H2,ortg,110.1932,26,False,114.3214
-2026-27,1610612766,Charlotte Hornets,H2,ortg,109.8395,27,False,114.3214
-2026-27,1610612758,Sacramento Kings,H2,ortg,109.1401,28,False,114.3214
-2026-27,1610612751,Brooklyn Nets,H2,ortg,108.799,29,False,114.3214
-2026-27,1610612746,LA Clippers,H2,ortg,107.8072,30,True,114.3214
-2026-27,1610612749,Milwaukee Bucks,change,ortg,14.8338,1,False,1.3749
-2026-27,1610612744,Golden State Warriors,change,ortg,14.6062,2,False,1.3749
-2026-27,1610612754,Indiana Pacers,change,ortg,8.8741,3,False,1.3749
-2026-27,1610612762,Utah Jazz,change,ortg,7.9483,4,False,1.3749
-2026-27,1610612742,Dallas Mavericks,change,ortg,7.9245,5,False,1.3749
-2026-27,1610612760,Oklahoma City Thunder,change,ortg,5.7521,6,False,1.3749
-2026-27,1610612750,Minnesota Timberwolves,change,ortg,5.2217,7,False,1.3749
-2026-27,1610612758,Sacramento Kings,change,ortg,3.4673,8,False,1.3749
-2026-27,1610612743,Denver Nuggets,change,ortg,3.1693,9,False,1.3749
-2026-27,1610612740,New Orleans Pelicans,change,ortg,2.5088,10,False,1.3749
-2026-27,1610612756,Phoenix Suns,change,ortg,1.7395,11,False,1.3749
-2026-27,1610612764,Washington Wizards,change,ortg,1.5738,12,False,1.3749
-2026-27,1610612765,Detroit Pistons,change,ortg,1.5731,13,False,1.3749
-2026-27,1610612761,Toronto Raptors,change,ortg,0.9609,14,False,1.3749
-2026-27,1610612739,Cleveland Cavaliers,change,ortg,0.9035,15,False,1.3749
-2026-27,1610612753,Orlando Magic,change,ortg,0.8906,16,False,1.3749
-2026-27,1610612757,Portland Trail Blazers,change,ortg,0.6367,17,False,1.3749
-2026-27,1610612752,New York Knicks,change,ortg,0.4016,18,False,1.3749
-2026-27,1610612763,Memphis Grizzlies,change,ortg,0.0813,19,False,1.3749
-2026-27,1610612746,LA Clippers,change,ortg,-0.8249,20,True,1.3749
-2026-27,1610612741,Chicago Bulls,change,ortg,-0.8342,21,False,1.3749
-2026-27,1610612759,San Antonio Spurs,change,ortg,-1.0879,22,False,1.3749
-2026-27,1610612745,Houston Rockets,change,ortg,-1.5335,23,False,1.3749
-2026-27,1610612737,Atlanta Hawks,change,ortg,-1.6597,24,False,1.3749
-2026-27,1610612738,Boston Celtics,change,ortg,-4.3612,25,False,1.3749
-2026-27,1610612766,Charlotte Hornets,change,ortg,-4.5616,26,False,1.3749
-2026-27,1610612755,Philadelphia 76ers,change,ortg,-4.7196,27,False,1.3749
-2026-27,1610612751,Brooklyn Nets,change,ortg,-6.7338,28,False,1.3749
-2026-27,1610612747,Los Angeles Lakers,change,ortg,-7.7242,29,False,1.3749
-2026-27,1610612748,Miami Heat,change,ortg,-7.7806,30,False,1.3749
-2026-27,1610612737,Atlanta Hawks,H1,pace,102.7097,1,False,99.7752
-2026-27,1610612762,Utah Jazz,H1,pace,102.2424,2,False,99.7752
-2026-27,1610612754,Indiana Pacers,H1,pace,101.875,3,False,99.7752
-2026-27,1610612740,New Orleans Pelicans,H1,pace,101.8182,4,False,99.7752
-2026-27,1610612748,Miami Heat,H1,pace,101.5625,5,False,99.7752
-2026-27,1610612750,Minnesota Timberwolves,H1,pace,101.4545,6,False,99.7752
-2026-27,1610612757,Portland Trail Blazers,H1,pace,101.1875,7,False,99.7752
-2026-27,1610612741,Chicago Bulls,H1,pace,101.1613,8,False,99.7752
-2026-27,1610612758,Sacramento Kings,H1,pace,101.0667,9,False,99.7752
-2026-27,1610612747,Los Angeles Lakers,H1,pace,100.9677,10,False,99.7752
-2026-27,1610612744,Golden State Warriors,H1,pace,100.9375,11,False,99.7752
-2026-27,1610612743,Denver Nuggets,H1,pace,100.8667,12,False,99.7752
-2026-27,1610612746,LA Clippers,H1,pace,100.4,13,True,99.7752
-2026-27,1610612764,Washington Wizards,H1,pace,100.2424,14,False,99.7752
-2026-27,1610612739,Cleveland Cavaliers,H1,pace,99.9375,15,False,99.7752
-2026-27,1610612755,Philadelphia 76ers,H1,pace,99.9355,16,False,99.7752
-2026-27,1610612742,Dallas Mavericks,H1,pace,99.7333,17,False,99.7752
-2026-27,1610612749,Milwaukee Bucks,H1,pace,99.4545,18,False,99.7752
-2026-27,1610612763,Memphis Grizzlies,H1,pace,99.1515,19,False,99.7752
-2026-27,1610612765,Detroit Pistons,H1,pace,99.125,20,False,99.7752
-2026-27,1610612760,Oklahoma City Thunder,H1,pace,99.0625,21,False,99.7752
-2026-27,1610612759,San Antonio Spurs,H1,pace,98.9412,22,False,99.7752
-2026-27,1610612738,Boston Celtics,H1,pace,98.8387,23,False,99.7752
-2026-27,1610612756,Phoenix Suns,H1,pace,98.5161,24,False,99.7752
-2026-27,1610612745,Houston Rockets,H1,pace,98.1935,25,False,99.7752
-2026-27,1610612761,Toronto Raptors,H1,pace,97.4839,26,False,99.7752
-2026-27,1610612751,Brooklyn Nets,H1,pace,97.375,27,False,99.7752
-2026-27,1610612753,Orlando Magic,H1,pace,96.6452,28,False,99.7752
-2026-27,1610612752,New York Knicks,H1,pace,96.5,29,False,99.7752
-2026-27,1610612766,Charlotte Hornets,H1,pace,95.871,30,False,99.7752
-2026-27,1610612748,Miami Heat,H2,pace,100.75,1,False,97.4587
-2026-27,1610612741,Chicago Bulls,H2,pace,100.7097,2,False,97.4587
-2026-27,1610612749,Milwaukee Bucks,H2,pace,100.4242,3,False,97.4587
-2026-27,1610612750,Minnesota Timberwolves,H2,pace,99.1515,4,False,97.4587
-2026-27,1610612762,Utah Jazz,H2,pace,98.9091,5,False,97.4587
-2026-27,1610612739,Cleveland Cavaliers,H2,pace,98.625,6,False,97.4587
-2026-27,1610612737,Atlanta Hawks,H2,pace,98.5161,7,False,97.4587
-2026-27,1610612758,Sacramento Kings,H2,pace,98.4667,8,False,97.4587
-2026-27,1610612757,Portland Trail Blazers,H2,pace,98.4375,9,False,97.4587
-2026-27,1610612743,Denver Nuggets,H2,pace,98.2,10,False,97.4587
-2026-27,1610612746,LA Clippers,H2,pace,98.2,10,True,97.4587
-2026-27,1610612740,New Orleans Pelicans,H2,pace,98.1818,12,False,97.4587
-2026-27,1610612754,Indiana Pacers,H2,pace,97.875,13,False,97.4587
-2026-27,1610612742,Dallas Mavericks,H2,pace,97.8667,14,False,97.4587
-2026-27,1610612763,Memphis Grizzlies,H2,pace,97.6364,15,False,97.4587
-2026-27,1610612759,San Antonio Spurs,H2,pace,97.5882,16,False,97.4587
-2026-27,1610612747,Los Angeles Lakers,H2,pace,97.5484,17,False,97.4587
-2026-27,1610612764,Washington Wizards,H2,pace,97.3939,18,False,97.4587
-2026-27,1610612751,Brooklyn Nets,H2,pace,97.3125,19,False,97.4587
-2026-27,1610612755,Philadelphia 76ers,H2,pace,96.8387,20,False,97.4587
-2026-27,1610612744,Golden State Warriors,H2,pace,96.8125,21,False,97.4587
-2026-27,1610612745,Houston Rockets,H2,pace,96.3871,22,False,97.4587
-2026-27,1610612760,Oklahoma City Thunder,H2,pace,96.375,23,False,97.4587
-2026-27,1610612761,Toronto Raptors,H2,pace,96.3226,24,False,97.4587
-2026-27,1610612756,Phoenix Suns,H2,pace,95.8065,25,False,97.4587
-2026-27,1610612738,Boston Celtics,H2,pace,95.6129,26,False,97.4587
-2026-27,1610612753,Orlando Magic,H2,pace,95.5484,27,False,97.4587
-2026-27,1610612765,Detroit Pistons,H2,pace,95.25,28,False,97.4587
-2026-27,1610612752,New York Knicks,H2,pace,94.5625,29,False,97.4587
-2026-27,1610612766,Charlotte Hornets,H2,pace,92.4516,30,False,97.4587
-2026-27,1610612749,Milwaukee Bucks,change,pace,0.9697,1,False,-2.3165
-2026-27,1610612751,Brooklyn Nets,change,pace,-0.0625,2,False,-2.3165
-2026-27,1610612741,Chicago Bulls,change,pace,-0.4516,3,False,-2.3165
-2026-27,1610612748,Miami Heat,change,pace,-0.8125,4,False,-2.3165
-2026-27,1610612753,Orlando Magic,change,pace,-1.0968,5,False,-2.3165
-2026-27,1610612761,Toronto Raptors,change,pace,-1.1613,6,False,-2.3165
-2026-27,1610612739,Cleveland Cavaliers,change,pace,-1.3125,7,False,-2.3165
-2026-27,1610612759,San Antonio Spurs,change,pace,-1.3529,8,False,-2.3165
-2026-27,1610612763,Memphis Grizzlies,change,pace,-1.5152,9,False,-2.3165
-2026-27,1610612745,Houston Rockets,change,pace,-1.8065,10,False,-2.3165
-2026-27,1610612742,Dallas Mavericks,change,pace,-1.8667,11,False,-2.3165
-2026-27,1610612752,New York Knicks,change,pace,-1.9375,12,False,-2.3165
-2026-27,1610612746,LA Clippers,change,pace,-2.2,13,True,-2.3165
-2026-27,1610612750,Minnesota Timberwolves,change,pace,-2.303,14,False,-2.3165
-2026-27,1610612758,Sacramento Kings,change,pace,-2.6,15,False,-2.3165
-2026-27,1610612743,Denver Nuggets,change,pace,-2.6667,16,False,-2.3165
-2026-27,1610612760,Oklahoma City Thunder,change,pace,-2.6875,17,False,-2.3165
-2026-27,1610612756,Phoenix Suns,change,pace,-2.7097,18,False,-2.3165
-2026-27,1610612757,Portland Trail Blazers,change,pace,-2.75,19,False,-2.3165
-2026-27,1610612764,Washington Wizards,change,pace,-2.8485,20,False,-2.3165
-2026-27,1610612755,Philadelphia 76ers,change,pace,-3.0968,21,False,-2.3165
-2026-27,1610612738,Boston Celtics,change,pace,-3.2258,22,False,-2.3165
-2026-27,1610612762,Utah Jazz,change,pace,-3.3333,23,False,-2.3165
-2026-27,1610612747,Los Angeles Lakers,change,pace,-3.4194,24,False,-2.3165
-2026-27,1610612766,Charlotte Hornets,change,pace,-3.4194,24,False,-2.3165
-2026-27,1610612740,New Orleans Pelicans,change,pace,-3.6364,26,False,-2.3165
-2026-27,1610612765,Detroit Pistons,change,pace,-3.875,27,False,-2.3165
-2026-27,1610612754,Indiana Pacers,change,pace,-4.0,28,False,-2.3165
-2026-27,1610612744,Golden State Warriors,change,pace,-4.125,29,False,-2.3165
-2026-27,1610612737,Atlanta Hawks,change,pace,-4.1935,30,False,-2.3165
-2026-27,1610612759,San Antonio Spurs,H1,pf_per100,16.9441,1,False,19.7326
-2026-27,1610612760,Oklahoma City Thunder,H1,pf_per100,17.224,2,False,19.7326
-2026-27,1610612743,Denver Nuggets,H1,pf_per100,17.2505,3,False,19.7326
-2026-27,1610612754,Indiana Pacers,H1,pf_per100,17.3006,4,False,19.7326
-2026-27,1610612745,Houston Rockets,H1,pf_per100,17.477,5,False,19.7326
-2026-27,1610612748,Miami Heat,H1,pf_per100,17.6,6,False,19.7326
-2026-27,1610612749,Milwaukee Bucks,H1,pf_per100,18.0987,7,False,19.7326
-2026-27,1610612744,Golden State Warriors,H1,pf_per100,18.3901,8,False,19.7326
-2026-27,1610612755,Philadelphia 76ers,H1,pf_per100,18.4635,9,False,19.7326
-2026-27,1610612742,Dallas Mavericks,H1,pf_per100,18.5829,10,False,19.7326
-2026-27,1610612737,Atlanta Hawks,H1,pf_per100,18.7814,11,False,19.7326
-2026-27,1610612750,Minnesota Timberwolves,H1,pf_per100,19.2951,12,False,19.7326
-2026-27,1610612740,New Orleans Pelicans,H1,pf_per100,19.4643,13,False,19.7326
-2026-27,1610612746,LA Clippers,H1,pf_per100,19.5883,14,True,19.7326
-2026-27,1610612739,Cleveland Cavaliers,H1,pf_per100,19.6998,15,False,19.7326
-2026-27,1610612741,Chicago Bulls,H1,pf_per100,19.7066,16,False,19.7326
-2026-27,1610612764,Washington Wizards,H1,pf_per100,19.7703,17,False,19.7326
-2026-27,1610612738,Boston Celtics,H1,pf_per100,19.9739,18,False,19.7326
-2026-27,1610612747,Los Angeles Lakers,H1,pf_per100,20.0,19,False,19.7326
-2026-27,1610612766,Charlotte Hornets,H1,pf_per100,20.323,20,False,19.7326
-2026-27,1610612753,Orlando Magic,H1,pf_per100,20.9613,21,False,19.7326
-2026-27,1610612758,Sacramento Kings,H1,pf_per100,21.1082,22,False,19.7326
-2026-27,1610612752,New York Knicks,H1,pf_per100,21.114,23,False,19.7326
-2026-27,1610612761,Toronto Raptors,H1,pf_per100,21.178,24,False,19.7326
-2026-27,1610612762,Utah Jazz,H1,pf_per100,21.2211,25,False,19.7326
-2026-27,1610612756,Phoenix Suns,H1,pf_per100,21.3491,26,False,19.7326
-2026-27,1610612757,Portland Trail Blazers,H1,pf_per100,21.8036,27,False,19.7326
-2026-27,1610612765,Detroit Pistons,H1,pf_per100,22.4464,28,False,19.7326
-2026-27,1610612763,Memphis Grizzlies,H1,pf_per100,22.9218,29,False,19.7326
-2026-27,1610612751,Brooklyn Nets,H1,pf_per100,23.9409,30,False,19.7326
-2026-27,1610612759,San Antonio Spurs,H2,pf_per100,20.7354,1,False,23.2289
-2026-27,1610612755,Philadelphia 76ers,H2,pf_per100,20.8528,2,False,23.2289
-2026-27,1610612754,Indiana Pacers,H2,pf_per100,20.8812,3,False,23.2289
-2026-27,1610612757,Portland Trail Blazers,H2,pf_per100,21.4603,4,False,23.2289
-2026-27,1610612748,Miami Heat,H2,pf_per100,21.7122,5,False,23.2289
-2026-27,1610612764,Washington Wizards,H2,pf_per100,21.7175,6,False,23.2289
-2026-27,1610612737,Atlanta Hawks,H2,pf_per100,21.8075,7,False,23.2289
-2026-27,1610612756,Phoenix Suns,H2,pf_per100,21.8855,8,False,23.2289
-2026-27,1610612760,Oklahoma City Thunder,H2,pf_per100,21.9196,9,False,23.2289
-2026-27,1610612766,Charlotte Hornets,H2,pf_per100,22.6797,10,False,23.2289
-2026-27,1610612739,Cleveland Cavaliers,H2,pf_per100,22.7503,11,False,23.2289
-2026-27,1610612750,Minnesota Timberwolves,H2,pf_per100,22.7995,12,False,23.2289
-2026-27,1610612742,Dallas Mavericks,H2,pf_per100,22.8202,13,False,23.2289
-2026-27,1610612738,Boston Celtics,H2,pf_per100,22.8745,14,False,23.2289
-2026-27,1610612762,Utah Jazz,H2,pf_per100,22.9779,15,False,23.2289
-2026-27,1610612765,Detroit Pistons,H2,pf_per100,23.0315,16,False,23.2289
-2026-27,1610612744,Golden State Warriors,H2,pf_per100,23.1117,17,False,23.2289
-2026-27,1610612743,Denver Nuggets,H2,pf_per100,23.15,18,False,23.2289
-2026-27,1610612763,Memphis Grizzlies,H2,pf_per100,23.1533,19,False,23.2289
-2026-27,1610612745,Houston Rockets,H2,pf_per100,23.2262,20,False,23.2289
-2026-27,1610612746,LA Clippers,H2,pf_per100,23.4216,21,True,23.2289
-2026-27,1610612747,Los Angeles Lakers,H2,pf_per100,23.6111,22,False,23.2289
-2026-27,1610612741,Chicago Bulls,H2,pf_per100,23.959,23,False,23.2289
-2026-27,1610612752,New York Knicks,H2,pf_per100,24.1904,24,False,23.2289
-2026-27,1610612753,Orlando Magic,H2,pf_per100,24.5105,25,False,23.2289
-2026-27,1610612758,Sacramento Kings,H2,pf_per100,25.457,26,False,23.2289
-2026-27,1610612740,New Orleans Pelicans,H2,pf_per100,25.7407,27,False,23.2289
-2026-27,1610612749,Milwaukee Bucks,H2,pf_per100,26.1316,28,False,23.2289
-2026-27,1610612751,Brooklyn Nets,H2,pf_per100,27.1034,29,False,23.2289
-2026-27,1610612761,Toronto Raptors,H2,pf_per100,27.1936,30,False,23.2289
-2026-27,1610612757,Portland Trail Blazers,change,pf_per100,-0.3433,1,False,3.4962
-2026-27,1610612763,Memphis Grizzlies,change,pf_per100,0.2316,2,False,3.4962
-2026-27,1610612756,Phoenix Suns,change,pf_per100,0.5365,3,False,3.4962
-2026-27,1610612765,Detroit Pistons,change,pf_per100,0.5851,4,False,3.4962
-2026-27,1610612762,Utah Jazz,change,pf_per100,1.7568,5,False,3.4962
-2026-27,1610612764,Washington Wizards,change,pf_per100,1.9472,6,False,3.4962
-2026-27,1610612766,Charlotte Hornets,change,pf_per100,2.3567,7,False,3.4962
-2026-27,1610612755,Philadelphia 76ers,change,pf_per100,2.3892,8,False,3.4962
-2026-27,1610612738,Boston Celtics,change,pf_per100,2.9006,9,False,3.4962
-2026-27,1610612737,Atlanta Hawks,change,pf_per100,3.0261,10,False,3.4962
-2026-27,1610612739,Cleveland Cavaliers,change,pf_per100,3.0505,11,False,3.4962
-2026-27,1610612752,New York Knicks,change,pf_per100,3.0764,12,False,3.4962
-2026-27,1610612751,Brooklyn Nets,change,pf_per100,3.1625,13,False,3.4962
-2026-27,1610612750,Minnesota Timberwolves,change,pf_per100,3.5044,14,False,3.4962
-2026-27,1610612753,Orlando Magic,change,pf_per100,3.5492,15,False,3.4962
-2026-27,1610612754,Indiana Pacers,change,pf_per100,3.5806,16,False,3.4962
-2026-27,1610612747,Los Angeles Lakers,change,pf_per100,3.6111,17,False,3.4962
-2026-27,1610612759,San Antonio Spurs,change,pf_per100,3.7913,18,False,3.4962
-2026-27,1610612746,LA Clippers,change,pf_per100,3.8333,19,True,3.4962
-2026-27,1610612748,Miami Heat,change,pf_per100,4.1122,20,False,3.4962
-2026-27,1610612742,Dallas Mavericks,change,pf_per100,4.2373,21,False,3.4962
-2026-27,1610612741,Chicago Bulls,change,pf_per100,4.2524,22,False,3.4962
-2026-27,1610612758,Sacramento Kings,change,pf_per100,4.3488,23,False,3.4962
-2026-27,1610612760,Oklahoma City Thunder,change,pf_per100,4.6956,24,False,3.4962
-2026-27,1610612744,Golden State Warriors,change,pf_per100,4.7216,25,False,3.4962
-2026-27,1610612745,Houston Rockets,change,pf_per100,5.7492,26,False,3.4962
-2026-27,1610612743,Denver Nuggets,change,pf_per100,5.8995,27,False,3.4962
-2026-27,1610612761,Toronto Raptors,change,pf_per100,6.0155,28,False,3.4962
-2026-27,1610612740,New Orleans Pelicans,change,pf_per100,6.2765,29,False,3.4962
-2026-27,1610612749,Milwaukee Bucks,change,pf_per100,8.0328,30,False,3.4962
-2026-27,1610612760,Oklahoma City Thunder,H1,tov_pct,12.1767,1,False,15.1464
-2026-27,1610612755,Philadelphia 76ers,H1,tov_pct,12.266,2,False,15.1464
-2026-27,1610612759,San Antonio Spurs,H1,tov_pct,12.6635,3,False,15.1464
-2026-27,1610612761,Toronto Raptors,H1,tov_pct,13.1701,4,False,15.1464
-2026-27,1610612752,New York Knicks,H1,tov_pct,13.342,5,False,15.1464
-2026-27,1610612743,Denver Nuggets,H1,tov_pct,13.7475,6,False,15.1464
-2026-27,1610612748,Miami Heat,H1,tov_pct,13.8462,7,False,15.1464
-2026-27,1610612765,Detroit Pistons,H1,tov_pct,14.0605,8,False,15.1464
-2026-27,1610612741,Chicago Bulls,H1,tov_pct,14.1582,9,False,15.1464
-2026-27,1610612756,Phoenix Suns,H1,tov_pct,14.2109,10,False,15.1464
-2026-27,1610612745,Houston Rockets,H1,tov_pct,14.389,11,False,15.1464
-2026-27,1610612740,New Orleans Pelicans,H1,tov_pct,14.7024,12,False,15.1464
-2026-27,1610612754,Indiana Pacers,H1,tov_pct,14.7239,13,False,15.1464
-2026-27,1610612739,Cleveland Cavaliers,H1,tov_pct,14.8218,14,False,15.1464
-2026-27,1610612737,Atlanta Hawks,H1,tov_pct,14.8869,15,False,15.1464
-2026-27,1610612738,Boston Celtics,H1,tov_pct,15.47,16,False,15.1464
-2026-27,1610612763,Memphis Grizzlies,H1,tov_pct,15.5868,17,False,15.1464
-2026-27,1610612764,Washington Wizards,H1,tov_pct,15.9008,18,False,15.1464
-2026-27,1610612758,Sacramento Kings,H1,tov_pct,16.029,19,False,15.1464
-2026-27,1610612742,Dallas Mavericks,H1,tov_pct,16.0428,20,False,15.1464
-2026-27,1610612766,Charlotte Hornets,H1,tov_pct,16.218,21,False,15.1464
-2026-27,1610612751,Brooklyn Nets,H1,tov_pct,16.2388,22,False,15.1464
-2026-27,1610612746,LA Clippers,H1,tov_pct,16.2683,23,True,15.1464
-2026-27,1610612747,Los Angeles Lakers,H1,tov_pct,16.2939,24,False,15.1464
-2026-27,1610612749,Milwaukee Bucks,H1,tov_pct,16.6362,25,False,15.1464
-2026-27,1610612750,Minnesota Timberwolves,H1,tov_pct,16.9654,26,False,15.1464
-2026-27,1610612753,Orlando Magic,H1,tov_pct,17.0895,27,False,15.1464
-2026-27,1610612757,Portland Trail Blazers,H1,tov_pct,17.1711,28,False,15.1464
-2026-27,1610612762,Utah Jazz,H1,tov_pct,17.5459,29,False,15.1464
-2026-27,1610612744,Golden State Warriors,H1,tov_pct,17.7709,30,False,15.1464
-2026-27,1610612755,Philadelphia 76ers,H2,tov_pct,12.2585,1,False,15.225
-2026-27,1610612743,Denver Nuggets,H2,tov_pct,13.3062,2,False,15.225
-2026-27,1610612764,Washington Wizards,H2,tov_pct,13.4412,3,False,15.225
-2026-27,1610612754,Indiana Pacers,H2,tov_pct,13.4738,4,False,15.225
-2026-27,1610612759,San Antonio Spurs,H2,tov_pct,13.5021,5,False,15.225
-2026-27,1610612737,Atlanta Hawks,H2,tov_pct,13.6215,6,False,15.225
-2026-27,1610612760,Oklahoma City Thunder,H2,tov_pct,13.7484,7,False,15.225
-2026-27,1610612739,Cleveland Cavaliers,H2,tov_pct,13.9417,8,False,15.225
-2026-27,1610612765,Detroit Pistons,H2,tov_pct,14.3045,9,False,15.225
-2026-27,1610612750,Minnesota Timberwolves,H2,tov_pct,14.4254,10,False,15.225
-2026-27,1610612748,Miami Heat,H2,tov_pct,14.7022,11,False,15.225
-2026-27,1610612756,Phoenix Suns,H2,tov_pct,14.8148,12,False,15.225
-2026-27,1610612761,Toronto Raptors,H2,tov_pct,14.9364,13,False,15.225
-2026-27,1610612740,New Orleans Pelicans,H2,tov_pct,15.0617,14,False,15.225
-2026-27,1610612749,Milwaukee Bucks,H2,tov_pct,15.0875,15,False,15.225
-2026-27,1610612742,Dallas Mavericks,H2,tov_pct,15.1226,16,False,15.225
-2026-27,1610612752,New York Knicks,H2,tov_pct,15.3999,17,False,15.225
-2026-27,1610612738,Boston Celtics,H2,tov_pct,15.5196,18,False,15.225
-2026-27,1610612745,Houston Rockets,H2,tov_pct,15.5288,19,False,15.225
-2026-27,1610612753,Orlando Magic,H2,tov_pct,15.6651,20,False,15.225
-2026-27,1610612762,Utah Jazz,H2,tov_pct,15.6863,21,False,15.225
-2026-27,1610612744,Golden State Warriors,H2,tov_pct,15.6875,22,False,15.225
-2026-27,1610612757,Portland Trail Blazers,H2,tov_pct,15.873,23,False,15.225
-2026-27,1610612747,Los Angeles Lakers,H2,tov_pct,16.336,24,False,15.225
-2026-27,1610612746,LA Clippers,H2,tov_pct,16.3612,25,True,15.225
-2026-27,1610612758,Sacramento Kings,H2,tov_pct,16.6554,26,False,15.225
-2026-27,1610612763,Memphis Grizzlies,H2,tov_pct,17.0701,27,False,15.225
-2026-27,1610612741,Chicago Bulls,H2,tov_pct,17.4247,28,False,15.225
-2026-27,1610612751,Brooklyn Nets,H2,tov_pct,18.8825,29,False,15.225
-2026-27,1610612766,Charlotte Hornets,H2,tov_pct,18.9114,30,False,15.225
-2026-27,1610612750,Minnesota Timberwolves,change,tov_pct,-2.5399,1,False,0.0786
-2026-27,1610612764,Washington Wizards,change,tov_pct,-2.4597,2,False,0.0786
-2026-27,1610612744,Golden State Warriors,change,tov_pct,-2.0834,3,False,0.0786
-2026-27,1610612762,Utah Jazz,change,tov_pct,-1.8597,4,False,0.0786
-2026-27,1610612749,Milwaukee Bucks,change,tov_pct,-1.5487,5,False,0.0786
-2026-27,1610612753,Orlando Magic,change,tov_pct,-1.4244,6,False,0.0786
-2026-27,1610612757,Portland Trail Blazers,change,tov_pct,-1.2981,7,False,0.0786
-2026-27,1610612737,Atlanta Hawks,change,tov_pct,-1.2655,8,False,0.0786
-2026-27,1610612754,Indiana Pacers,change,tov_pct,-1.2501,9,False,0.0786
-2026-27,1610612742,Dallas Mavericks,change,tov_pct,-0.9202,10,False,0.0786
-2026-27,1610612739,Cleveland Cavaliers,change,tov_pct,-0.8801,11,False,0.0786
-2026-27,1610612743,Denver Nuggets,change,tov_pct,-0.4413,12,False,0.0786
-2026-27,1610612755,Philadelphia 76ers,change,tov_pct,-0.0075,13,False,0.0786
-2026-27,1610612747,Los Angeles Lakers,change,tov_pct,0.042,14,False,0.0786
-2026-27,1610612738,Boston Celtics,change,tov_pct,0.0496,15,False,0.0786
-2026-27,1610612746,LA Clippers,change,tov_pct,0.0929,16,True,0.0786
-2026-27,1610612765,Detroit Pistons,change,tov_pct,0.2439,17,False,0.0786
-2026-27,1610612740,New Orleans Pelicans,change,tov_pct,0.3593,18,False,0.0786
-2026-27,1610612756,Phoenix Suns,change,tov_pct,0.6039,19,False,0.0786
-2026-27,1610612758,Sacramento Kings,change,tov_pct,0.6264,20,False,0.0786
-2026-27,1610612759,San Antonio Spurs,change,tov_pct,0.8386,21,False,0.0786
-2026-27,1610612748,Miami Heat,change,tov_pct,0.8561,22,False,0.0786
-2026-27,1610612745,Houston Rockets,change,tov_pct,1.1398,23,False,0.0786
-2026-27,1610612763,Memphis Grizzlies,change,tov_pct,1.4833,24,False,0.0786
-2026-27,1610612760,Oklahoma City Thunder,change,tov_pct,1.5717,25,False,0.0786
-2026-27,1610612761,Toronto Raptors,change,tov_pct,1.7663,26,False,0.0786
-2026-27,1610612752,New York Knicks,change,tov_pct,2.0579,27,False,0.0786
-2026-27,1610612751,Brooklyn Nets,change,tov_pct,2.6437,28,False,0.0786
-2026-27,1610612766,Charlotte Hornets,change,tov_pct,2.6933,29,False,0.0786
-2026-27,1610612741,Chicago Bulls,change,tov_pct,3.2666,30,False,0.0786
+2026-27,1610612754,Indiana Pacers,change,oreb_pct,0.0681,1,False,0.0094
+2026-27,1610612744,Golden State Warriors,change,oreb_pct,0.0679,2,False,0.0094
+2026-27,1610612760,Oklahoma City Thunder,change,oreb_pct,0.0673,3,False,0.0094
+2026-27,1610612758,Sacramento Kings,change,oreb_pct,0.0528,4,False,0.0094
+2026-27,1610612750,Minnesota Timberwolves,change,oreb_pct,0.0396,5,False,0.0094
+2026-27,1610612761,Toronto Raptors,change,oreb_pct,0.0385,6,False,0.0094
+2026-27,1610612763,Memphis Grizzlies,change,oreb_pct,0.0331,7,False,0.0094
+2026-27,1610612737,Atlanta Hawks,change,oreb_pct,0.0302,8,False,0.0094
+2026-27,1610612743,Denver Nuggets,change,oreb_pct,0.028,9,False,0.0094
+2026-27,1610612752,New York Knicks,change,oreb_pct,0.0251,10,False,0.0094
+2026-27,1610612740,New Orleans Pelicans,change,oreb_pct,0.0235,11,False,0.0094
+2026-27,1610612749,Milwaukee Bucks,change,oreb_pct,0.0156,12,False,0.0094
+2026-27,1610612746,LA Clippers,change,oreb_pct,0.0116,13,True,0.0094
+2026-27,1610612739,Cleveland Cavaliers,change,oreb_pct,0.0079,14,False,0.0094
+2026-27,1610612762,Utah Jazz,change,oreb_pct,0.0067,15,False,0.0094
+2026-27,1610612741,Chicago Bulls,change,oreb_pct,0.0056,16,False,0.0094
+2026-27,1610612759,San Antonio Spurs,change,oreb_pct,0.0011,17,False,0.0094
+2026-27,1610612745,Houston Rockets,change,oreb_pct,0.0009,18,False,0.0094
+2026-27,1610612765,Detroit Pistons,change,oreb_pct,-0.0018,19,False,0.0094
+2026-27,1610612742,Dallas Mavericks,change,oreb_pct,-0.0025,20,False,0.0094
+2026-27,1610612756,Phoenix Suns,change,oreb_pct,-0.0026,21,False,0.0094
+2026-27,1610612755,Philadelphia 76ers,change,oreb_pct,-0.0027,22,False,0.0094
+2026-27,1610612766,Charlotte Hornets,change,oreb_pct,-0.0063,23,False,0.0094
+2026-27,1610612748,Miami Heat,change,oreb_pct,-0.008,24,False,0.0094
+2026-27,1610612757,Portland Trail Blazers,change,oreb_pct,-0.0183,25,False,0.0094
+2026-27,1610612751,Brooklyn Nets,change,oreb_pct,-0.0237,26,False,0.0094
+2026-27,1610612753,Orlando Magic,change,oreb_pct,-0.0386,27,False,0.0094
+2026-27,1610612747,Los Angeles Lakers,change,oreb_pct,-0.0404,28,False,0.0094
+2026-27,1610612764,Washington Wizards,change,oreb_pct,-0.0463,29,False,0.0094
+2026-27,1610612738,Boston Celtics,change,oreb_pct,-0.0495,30,False,0.0094
+2026-27,1610612745,Houston Rockets,H1,ortg,121.7477,1,False,112.9419
+2026-27,1610612747,Los Angeles Lakers,H1,ortg,120.5828,2,False,112.9419
+2026-27,1610612748,Miami Heat,H1,ortg,119.8154,3,False,112.9419
+2026-27,1610612738,Boston Celtics,H1,ortg,118.7337,4,False,112.9419
+2026-27,1610612763,Memphis Grizzlies,H1,ortg,117.35,5,False,112.9419
+2026-27,1610612759,San Antonio Spurs,H1,ortg,117.1819,6,False,112.9419
+2026-27,1610612751,Brooklyn Nets,H1,ortg,115.5327,7,False,112.9419
+2026-27,1610612739,Cleveland Cavaliers,H1,ortg,115.5097,8,False,112.9419
+2026-27,1610612755,Philadelphia 76ers,H1,ortg,115.0625,9,False,112.9419
+2026-27,1610612766,Charlotte Hornets,H1,ortg,114.4011,10,False,112.9419
+2026-27,1610612743,Denver Nuggets,H1,ortg,114.2102,11,False,112.9419
+2026-27,1610612741,Chicago Bulls,H1,ortg,113.9668,12,False,112.9419
+2026-27,1610612756,Phoenix Suns,H1,ortg,113.8834,13,False,112.9419
+2026-27,1610612737,Atlanta Hawks,H1,ortg,113.3166,14,False,112.9419
+2026-27,1610612760,Oklahoma City Thunder,H1,ortg,113.2492,15,False,112.9419
+2026-27,1610612752,New York Knicks,H1,ortg,113.1477,16,False,112.9419
+2026-27,1610612761,Toronto Raptors,H1,ortg,113.0377,17,False,112.9419
+2026-27,1610612753,Orlando Magic,H1,ortg,112.8838,18,False,112.9419
+2026-27,1610612765,Detroit Pistons,H1,ortg,112.8625,19,False,112.9419
+2026-27,1610612742,Dallas Mavericks,H1,ortg,111.8984,20,False,112.9419
+2026-27,1610612750,Minnesota Timberwolves,H1,ortg,111.6487,21,False,112.9419
+2026-27,1610612757,Portland Trail Blazers,H1,ortg,111.4268,22,False,112.9419
+2026-27,1610612740,New Orleans Pelicans,H1,ortg,109.4048,23,False,112.9419
+2026-27,1610612754,Indiana Pacers,H1,ortg,109.3252,24,False,112.9419
+2026-27,1610612764,Washington Wizards,H1,ortg,109.1294,25,False,112.9419
+2026-27,1610612746,LA Clippers,H1,ortg,108.799,26,True,112.9419
+2026-27,1610612762,Utah Jazz,H1,ortg,106.7576,27,False,112.9419
+2026-27,1610612744,Golden State Warriors,H1,ortg,106.4396,28,False,112.9419
+2026-27,1610612758,Sacramento Kings,H1,ortg,105.6728,29,False,112.9419
+2026-27,1610612749,Milwaukee Bucks,H1,ortg,101.2797,30,False,112.9419
+2026-27,1610612744,Golden State Warriors,H2,ortg,121.0458,1,False,114.3531
+2026-27,1610612745,Houston Rockets,H2,ortg,120.2142,2,False,114.3531
+2026-27,1610612742,Dallas Mavericks,H2,ortg,119.8229,3,False,114.3531
+2026-27,1610612760,Oklahoma City Thunder,H2,ortg,119.0013,4,False,114.3531
+2026-27,1610612754,Indiana Pacers,H2,ortg,118.1992,5,False,114.3531
+2026-27,1610612743,Denver Nuggets,H2,ortg,117.3795,6,False,114.3531
+2026-27,1610612750,Minnesota Timberwolves,H2,ortg,116.8704,7,False,114.3531
+2026-27,1610612763,Memphis Grizzlies,H2,ortg,116.7473,8,False,114.3531
+2026-27,1610612739,Cleveland Cavaliers,H2,ortg,116.4132,9,False,114.3531
+2026-27,1610612749,Milwaukee Bucks,H2,ortg,116.1135,10,False,114.3531
+2026-27,1610612759,San Antonio Spurs,H2,ortg,116.094,11,False,114.3531
+2026-27,1610612756,Phoenix Suns,H2,ortg,115.6229,12,False,114.3531
+2026-27,1610612762,Utah Jazz,H2,ortg,114.7059,13,False,114.3531
+2026-27,1610612765,Detroit Pistons,H2,ortg,114.4357,14,False,114.3531
+2026-27,1610612738,Boston Celtics,H2,ortg,114.3725,15,False,114.3531
+2026-27,1610612747,Los Angeles Lakers,H2,ortg,114.2122,16,False,114.3531
+2026-27,1610612761,Toronto Raptors,H2,ortg,113.9987,17,False,114.3531
+2026-27,1610612753,Orlando Magic,H2,ortg,113.7745,18,False,114.3531
+2026-27,1610612752,New York Knicks,H2,ortg,113.5492,19,False,114.3531
+2026-27,1610612741,Chicago Bulls,H2,ortg,113.1326,20,False,114.3531
+2026-27,1610612757,Portland Trail Blazers,H2,ortg,112.0635,21,False,114.3531
+2026-27,1610612748,Miami Heat,H2,ortg,112.0347,22,False,114.3531
+2026-27,1610612740,New Orleans Pelicans,H2,ortg,111.9136,23,False,114.3531
+2026-27,1610612737,Atlanta Hawks,H2,ortg,111.6568,24,False,114.3531
+2026-27,1610612764,Washington Wizards,H2,ortg,110.7032,25,False,114.3531
+2026-27,1610612755,Philadelphia 76ers,H2,ortg,110.4516,26,False,114.3531
+2026-27,1610612766,Charlotte Hornets,H2,ortg,109.8395,27,False,114.3531
+2026-27,1610612758,Sacramento Kings,H2,ortg,109.1401,28,False,114.3531
+2026-27,1610612751,Brooklyn Nets,H2,ortg,108.799,29,False,114.3531
+2026-27,1610612746,LA Clippers,H2,ortg,108.284,30,True,114.3531
+2026-27,1610612749,Milwaukee Bucks,change,ortg,14.8338,1,False,1.4111
+2026-27,1610612744,Golden State Warriors,change,ortg,14.6062,2,False,1.4111
+2026-27,1610612754,Indiana Pacers,change,ortg,8.8741,3,False,1.4111
+2026-27,1610612762,Utah Jazz,change,ortg,7.9483,4,False,1.4111
+2026-27,1610612742,Dallas Mavericks,change,ortg,7.9245,5,False,1.4111
+2026-27,1610612760,Oklahoma City Thunder,change,ortg,5.7521,6,False,1.4111
+2026-27,1610612750,Minnesota Timberwolves,change,ortg,5.2217,7,False,1.4111
+2026-27,1610612758,Sacramento Kings,change,ortg,3.4673,8,False,1.4111
+2026-27,1610612743,Denver Nuggets,change,ortg,3.1693,9,False,1.4111
+2026-27,1610612740,New Orleans Pelicans,change,ortg,2.5088,10,False,1.4111
+2026-27,1610612756,Phoenix Suns,change,ortg,1.7395,11,False,1.4111
+2026-27,1610612764,Washington Wizards,change,ortg,1.5738,12,False,1.4111
+2026-27,1610612765,Detroit Pistons,change,ortg,1.5731,13,False,1.4111
+2026-27,1610612761,Toronto Raptors,change,ortg,0.9609,14,False,1.4111
+2026-27,1610612739,Cleveland Cavaliers,change,ortg,0.9035,15,False,1.4111
+2026-27,1610612753,Orlando Magic,change,ortg,0.8906,16,False,1.4111
+2026-27,1610612757,Portland Trail Blazers,change,ortg,0.6367,17,False,1.4111
+2026-27,1610612752,New York Knicks,change,ortg,0.4016,18,False,1.4111
+2026-27,1610612746,LA Clippers,change,ortg,-0.5149,19,True,1.4111
+2026-27,1610612763,Memphis Grizzlies,change,ortg,-0.6027,20,False,1.4111
+2026-27,1610612741,Chicago Bulls,change,ortg,-0.8342,21,False,1.4111
+2026-27,1610612759,San Antonio Spurs,change,ortg,-1.0879,22,False,1.4111
+2026-27,1610612745,Houston Rockets,change,ortg,-1.5335,23,False,1.4111
+2026-27,1610612737,Atlanta Hawks,change,ortg,-1.6597,24,False,1.4111
+2026-27,1610612738,Boston Celtics,change,ortg,-4.3612,25,False,1.4111
+2026-27,1610612766,Charlotte Hornets,change,ortg,-4.5616,26,False,1.4111
+2026-27,1610612755,Philadelphia 76ers,change,ortg,-4.6109,27,False,1.4111
+2026-27,1610612747,Los Angeles Lakers,change,ortg,-6.3705,28,False,1.4111
+2026-27,1610612751,Brooklyn Nets,change,ortg,-6.7338,29,False,1.4111
+2026-27,1610612748,Miami Heat,change,ortg,-7.7806,30,False,1.4111
+2026-27,1610612737,Atlanta Hawks,H1,pace,102.7097,1,False,99.7689
+2026-27,1610612762,Utah Jazz,H1,pace,102.2424,2,False,99.7689
+2026-27,1610612754,Indiana Pacers,H1,pace,101.875,3,False,99.7689
+2026-27,1610612740,New Orleans Pelicans,H1,pace,101.8182,4,False,99.7689
+2026-27,1610612748,Miami Heat,H1,pace,101.5625,5,False,99.7689
+2026-27,1610612750,Minnesota Timberwolves,H1,pace,101.4545,6,False,99.7689
+2026-27,1610612757,Portland Trail Blazers,H1,pace,101.1875,7,False,99.7689
+2026-27,1610612741,Chicago Bulls,H1,pace,101.1613,8,False,99.7689
+2026-27,1610612758,Sacramento Kings,H1,pace,101.0667,9,False,99.7689
+2026-27,1610612744,Golden State Warriors,H1,pace,100.9375,10,False,99.7689
+2026-27,1610612743,Denver Nuggets,H1,pace,100.8667,11,False,99.7689
+2026-27,1610612747,Los Angeles Lakers,H1,pace,100.8125,12,False,99.7689
+2026-27,1610612746,LA Clippers,H1,pace,100.4516,13,True,99.7689
+2026-27,1610612764,Washington Wizards,H1,pace,100.2424,14,False,99.7689
+2026-27,1610612755,Philadelphia 76ers,H1,pace,100.0,15,False,99.7689
+2026-27,1610612739,Cleveland Cavaliers,H1,pace,99.9375,16,False,99.7689
+2026-27,1610612742,Dallas Mavericks,H1,pace,99.7333,17,False,99.7689
+2026-27,1610612749,Milwaukee Bucks,H1,pace,99.4545,18,False,99.7689
+2026-27,1610612765,Detroit Pistons,H1,pace,99.125,19,False,99.7689
+2026-27,1610612760,Oklahoma City Thunder,H1,pace,99.0625,20,False,99.7689
+2026-27,1610612763,Memphis Grizzlies,H1,pace,99.0,21,False,99.7689
+2026-27,1610612759,San Antonio Spurs,H1,pace,98.9412,22,False,99.7689
+2026-27,1610612738,Boston Celtics,H1,pace,98.8387,23,False,99.7689
+2026-27,1610612756,Phoenix Suns,H1,pace,98.5161,24,False,99.7689
+2026-27,1610612745,Houston Rockets,H1,pace,98.1935,25,False,99.7689
+2026-27,1610612761,Toronto Raptors,H1,pace,97.4839,26,False,99.7689
+2026-27,1610612751,Brooklyn Nets,H1,pace,97.375,27,False,99.7689
+2026-27,1610612753,Orlando Magic,H1,pace,96.6452,28,False,99.7689
+2026-27,1610612752,New York Knicks,H1,pace,96.5,29,False,99.7689
+2026-27,1610612766,Charlotte Hornets,H1,pace,95.871,30,False,99.7689
+2026-27,1610612748,Miami Heat,H2,pace,100.75,1,False,97.4341
+2026-27,1610612741,Chicago Bulls,H2,pace,100.7097,2,False,97.4341
+2026-27,1610612749,Milwaukee Bucks,H2,pace,100.4242,3,False,97.4341
+2026-27,1610612750,Minnesota Timberwolves,H2,pace,99.1515,4,False,97.4341
+2026-27,1610612762,Utah Jazz,H2,pace,98.9091,5,False,97.4341
+2026-27,1610612739,Cleveland Cavaliers,H2,pace,98.625,6,False,97.4341
+2026-27,1610612737,Atlanta Hawks,H2,pace,98.5161,7,False,97.4341
+2026-27,1610612758,Sacramento Kings,H2,pace,98.4667,8,False,97.4341
+2026-27,1610612757,Portland Trail Blazers,H2,pace,98.4375,9,False,97.4341
+2026-27,1610612743,Denver Nuggets,H2,pace,98.2,10,False,97.4341
+2026-27,1610612740,New Orleans Pelicans,H2,pace,98.1818,11,False,97.4341
+2026-27,1610612746,LA Clippers,H2,pace,98.129,12,True,97.4341
+2026-27,1610612754,Indiana Pacers,H2,pace,97.875,13,False,97.4341
+2026-27,1610612742,Dallas Mavericks,H2,pace,97.8667,14,False,97.4341
+2026-27,1610612759,San Antonio Spurs,H2,pace,97.5882,15,False,97.4341
+2026-27,1610612764,Washington Wizards,H2,pace,97.3939,16,False,97.4341
+2026-27,1610612751,Brooklyn Nets,H2,pace,97.3125,17,False,97.4341
+2026-27,1610612763,Memphis Grizzlies,H2,pace,97.2941,18,False,97.4341
+2026-27,1610612747,Los Angeles Lakers,H2,pace,97.1875,19,False,97.4341
+2026-27,1610612755,Philadelphia 76ers,H2,pace,96.875,20,False,97.4341
+2026-27,1610612744,Golden State Warriors,H2,pace,96.8125,21,False,97.4341
+2026-27,1610612745,Houston Rockets,H2,pace,96.3871,22,False,97.4341
+2026-27,1610612760,Oklahoma City Thunder,H2,pace,96.375,23,False,97.4341
+2026-27,1610612761,Toronto Raptors,H2,pace,96.3226,24,False,97.4341
+2026-27,1610612756,Phoenix Suns,H2,pace,95.8065,25,False,97.4341
+2026-27,1610612738,Boston Celtics,H2,pace,95.6129,26,False,97.4341
+2026-27,1610612753,Orlando Magic,H2,pace,95.5484,27,False,97.4341
+2026-27,1610612765,Detroit Pistons,H2,pace,95.25,28,False,97.4341
+2026-27,1610612752,New York Knicks,H2,pace,94.5625,29,False,97.4341
+2026-27,1610612766,Charlotte Hornets,H2,pace,92.4516,30,False,97.4341
+2026-27,1610612749,Milwaukee Bucks,change,pace,0.9697,1,False,-2.3348
+2026-27,1610612751,Brooklyn Nets,change,pace,-0.0625,2,False,-2.3348
+2026-27,1610612741,Chicago Bulls,change,pace,-0.4516,3,False,-2.3348
+2026-27,1610612748,Miami Heat,change,pace,-0.8125,4,False,-2.3348
+2026-27,1610612753,Orlando Magic,change,pace,-1.0968,5,False,-2.3348
+2026-27,1610612761,Toronto Raptors,change,pace,-1.1613,6,False,-2.3348
+2026-27,1610612739,Cleveland Cavaliers,change,pace,-1.3125,7,False,-2.3348
+2026-27,1610612759,San Antonio Spurs,change,pace,-1.3529,8,False,-2.3348
+2026-27,1610612763,Memphis Grizzlies,change,pace,-1.7059,9,False,-2.3348
+2026-27,1610612745,Houston Rockets,change,pace,-1.8065,10,False,-2.3348
+2026-27,1610612742,Dallas Mavericks,change,pace,-1.8667,11,False,-2.3348
+2026-27,1610612752,New York Knicks,change,pace,-1.9375,12,False,-2.3348
+2026-27,1610612750,Minnesota Timberwolves,change,pace,-2.303,13,False,-2.3348
+2026-27,1610612746,LA Clippers,change,pace,-2.3226,14,True,-2.3348
+2026-27,1610612758,Sacramento Kings,change,pace,-2.6,15,False,-2.3348
+2026-27,1610612743,Denver Nuggets,change,pace,-2.6667,16,False,-2.3348
+2026-27,1610612760,Oklahoma City Thunder,change,pace,-2.6875,17,False,-2.3348
+2026-27,1610612756,Phoenix Suns,change,pace,-2.7097,18,False,-2.3348
+2026-27,1610612757,Portland Trail Blazers,change,pace,-2.75,19,False,-2.3348
+2026-27,1610612764,Washington Wizards,change,pace,-2.8485,20,False,-2.3348
+2026-27,1610612755,Philadelphia 76ers,change,pace,-3.125,21,False,-2.3348
+2026-27,1610612738,Boston Celtics,change,pace,-3.2258,22,False,-2.3348
+2026-27,1610612762,Utah Jazz,change,pace,-3.3333,23,False,-2.3348
+2026-27,1610612766,Charlotte Hornets,change,pace,-3.4194,24,False,-2.3348
+2026-27,1610612747,Los Angeles Lakers,change,pace,-3.625,25,False,-2.3348
+2026-27,1610612740,New Orleans Pelicans,change,pace,-3.6364,26,False,-2.3348
+2026-27,1610612765,Detroit Pistons,change,pace,-3.875,27,False,-2.3348
+2026-27,1610612754,Indiana Pacers,change,pace,-4.0,28,False,-2.3348
+2026-27,1610612744,Golden State Warriors,change,pace,-4.125,29,False,-2.3348
+2026-27,1610612737,Atlanta Hawks,change,pace,-4.1935,30,False,-2.3348
+2026-27,1610612759,San Antonio Spurs,H1,pf_per100,16.9441,1,False,19.7226
+2026-27,1610612760,Oklahoma City Thunder,H1,pf_per100,17.224,2,False,19.7226
+2026-27,1610612743,Denver Nuggets,H1,pf_per100,17.2505,3,False,19.7226
+2026-27,1610612754,Indiana Pacers,H1,pf_per100,17.3006,4,False,19.7226
+2026-27,1610612745,Houston Rockets,H1,pf_per100,17.477,5,False,19.7226
+2026-27,1610612748,Miami Heat,H1,pf_per100,17.6,6,False,19.7226
+2026-27,1610612749,Milwaukee Bucks,H1,pf_per100,18.0987,7,False,19.7226
+2026-27,1610612755,Philadelphia 76ers,H1,pf_per100,18.25,8,False,19.7226
+2026-27,1610612744,Golden State Warriors,H1,pf_per100,18.3901,9,False,19.7226
+2026-27,1610612742,Dallas Mavericks,H1,pf_per100,18.5829,10,False,19.7226
+2026-27,1610612737,Atlanta Hawks,H1,pf_per100,18.7814,11,False,19.7226
+2026-27,1610612750,Minnesota Timberwolves,H1,pf_per100,19.2951,12,False,19.7226
+2026-27,1610612746,LA Clippers,H1,pf_per100,19.4605,13,True,19.7226
+2026-27,1610612740,New Orleans Pelicans,H1,pf_per100,19.4643,14,False,19.7226
+2026-27,1610612739,Cleveland Cavaliers,H1,pf_per100,19.6998,15,False,19.7226
+2026-27,1610612741,Chicago Bulls,H1,pf_per100,19.7066,16,False,19.7226
+2026-27,1610612764,Washington Wizards,H1,pf_per100,19.7703,17,False,19.7226
+2026-27,1610612738,Boston Celtics,H1,pf_per100,19.9739,18,False,19.7226
+2026-27,1610612747,Los Angeles Lakers,H1,pf_per100,20.0868,19,False,19.7226
+2026-27,1610612766,Charlotte Hornets,H1,pf_per100,20.323,20,False,19.7226
+2026-27,1610612753,Orlando Magic,H1,pf_per100,20.9613,21,False,19.7226
+2026-27,1610612758,Sacramento Kings,H1,pf_per100,21.1082,22,False,19.7226
+2026-27,1610612752,New York Knicks,H1,pf_per100,21.114,23,False,19.7226
+2026-27,1610612761,Toronto Raptors,H1,pf_per100,21.178,24,False,19.7226
+2026-27,1610612762,Utah Jazz,H1,pf_per100,21.2211,25,False,19.7226
+2026-27,1610612756,Phoenix Suns,H1,pf_per100,21.3491,26,False,19.7226
+2026-27,1610612757,Portland Trail Blazers,H1,pf_per100,21.8036,27,False,19.7226
+2026-27,1610612765,Detroit Pistons,H1,pf_per100,22.4464,28,False,19.7226
+2026-27,1610612763,Memphis Grizzlies,H1,pf_per100,22.8758,29,False,19.7226
+2026-27,1610612751,Brooklyn Nets,H1,pf_per100,23.9409,30,False,19.7226
+2026-27,1610612759,San Antonio Spurs,H2,pf_per100,20.7354,1,False,23.2426
+2026-27,1610612754,Indiana Pacers,H2,pf_per100,20.8812,2,False,23.2426
+2026-27,1610612755,Philadelphia 76ers,H2,pf_per100,21.1613,3,False,23.2426
+2026-27,1610612757,Portland Trail Blazers,H2,pf_per100,21.4603,4,False,23.2426
+2026-27,1610612748,Miami Heat,H2,pf_per100,21.7122,5,False,23.2426
+2026-27,1610612764,Washington Wizards,H2,pf_per100,21.7175,6,False,23.2426
+2026-27,1610612737,Atlanta Hawks,H2,pf_per100,21.8075,7,False,23.2426
+2026-27,1610612756,Phoenix Suns,H2,pf_per100,21.8855,8,False,23.2426
+2026-27,1610612760,Oklahoma City Thunder,H2,pf_per100,21.9196,9,False,23.2426
+2026-27,1610612766,Charlotte Hornets,H2,pf_per100,22.6797,10,False,23.2426
+2026-27,1610612739,Cleveland Cavaliers,H2,pf_per100,22.7503,11,False,23.2426
+2026-27,1610612750,Minnesota Timberwolves,H2,pf_per100,22.7995,12,False,23.2426
+2026-27,1610612742,Dallas Mavericks,H2,pf_per100,22.8202,13,False,23.2426
+2026-27,1610612738,Boston Celtics,H2,pf_per100,22.8745,14,False,23.2426
+2026-27,1610612762,Utah Jazz,H2,pf_per100,22.9779,15,False,23.2426
+2026-27,1610612765,Detroit Pistons,H2,pf_per100,23.0315,16,False,23.2426
+2026-27,1610612744,Golden State Warriors,H2,pf_per100,23.1117,17,False,23.2426
+2026-27,1610612743,Denver Nuggets,H2,pf_per100,23.15,18,False,23.2426
+2026-27,1610612763,Memphis Grizzlies,H2,pf_per100,23.156,19,False,23.2426
+2026-27,1610612745,Houston Rockets,H2,pf_per100,23.2262,20,False,23.2426
+2026-27,1610612746,LA Clippers,H2,pf_per100,23.3399,21,True,23.2426
+2026-27,1610612747,Los Angeles Lakers,H2,pf_per100,23.7942,22,False,23.2426
+2026-27,1610612741,Chicago Bulls,H2,pf_per100,23.959,23,False,23.2426
+2026-27,1610612752,New York Knicks,H2,pf_per100,24.1904,24,False,23.2426
+2026-27,1610612753,Orlando Magic,H2,pf_per100,24.5105,25,False,23.2426
+2026-27,1610612758,Sacramento Kings,H2,pf_per100,25.457,26,False,23.2426
+2026-27,1610612740,New Orleans Pelicans,H2,pf_per100,25.7407,27,False,23.2426
+2026-27,1610612749,Milwaukee Bucks,H2,pf_per100,26.1316,28,False,23.2426
+2026-27,1610612751,Brooklyn Nets,H2,pf_per100,27.1034,29,False,23.2426
+2026-27,1610612761,Toronto Raptors,H2,pf_per100,27.1936,30,False,23.2426
+2026-27,1610612757,Portland Trail Blazers,change,pf_per100,-0.3433,1,False,3.52
+2026-27,1610612763,Memphis Grizzlies,change,pf_per100,0.2802,2,False,3.52
+2026-27,1610612756,Phoenix Suns,change,pf_per100,0.5365,3,False,3.52
+2026-27,1610612765,Detroit Pistons,change,pf_per100,0.5851,4,False,3.52
+2026-27,1610612762,Utah Jazz,change,pf_per100,1.7568,5,False,3.52
+2026-27,1610612764,Washington Wizards,change,pf_per100,1.9472,6,False,3.52
+2026-27,1610612766,Charlotte Hornets,change,pf_per100,2.3567,7,False,3.52
+2026-27,1610612738,Boston Celtics,change,pf_per100,2.9006,8,False,3.52
+2026-27,1610612755,Philadelphia 76ers,change,pf_per100,2.9113,9,False,3.52
+2026-27,1610612737,Atlanta Hawks,change,pf_per100,3.0261,10,False,3.52
+2026-27,1610612739,Cleveland Cavaliers,change,pf_per100,3.0505,11,False,3.52
+2026-27,1610612752,New York Knicks,change,pf_per100,3.0764,12,False,3.52
+2026-27,1610612751,Brooklyn Nets,change,pf_per100,3.1625,13,False,3.52
+2026-27,1610612750,Minnesota Timberwolves,change,pf_per100,3.5044,14,False,3.52
+2026-27,1610612753,Orlando Magic,change,pf_per100,3.5492,15,False,3.52
+2026-27,1610612754,Indiana Pacers,change,pf_per100,3.5806,16,False,3.52
+2026-27,1610612747,Los Angeles Lakers,change,pf_per100,3.7074,17,False,3.52
+2026-27,1610612759,San Antonio Spurs,change,pf_per100,3.7913,18,False,3.52
+2026-27,1610612746,LA Clippers,change,pf_per100,3.8794,19,True,3.52
+2026-27,1610612748,Miami Heat,change,pf_per100,4.1122,20,False,3.52
+2026-27,1610612742,Dallas Mavericks,change,pf_per100,4.2373,21,False,3.52
+2026-27,1610612741,Chicago Bulls,change,pf_per100,4.2524,22,False,3.52
+2026-27,1610612758,Sacramento Kings,change,pf_per100,4.3488,23,False,3.52
+2026-27,1610612760,Oklahoma City Thunder,change,pf_per100,4.6956,24,False,3.52
+2026-27,1610612744,Golden State Warriors,change,pf_per100,4.7216,25,False,3.52
+2026-27,1610612745,Houston Rockets,change,pf_per100,5.7492,26,False,3.52
+2026-27,1610612743,Denver Nuggets,change,pf_per100,5.8995,27,False,3.52
+2026-27,1610612761,Toronto Raptors,change,pf_per100,6.0155,28,False,3.52
+2026-27,1610612740,New Orleans Pelicans,change,pf_per100,6.2765,29,False,3.52
+2026-27,1610612749,Milwaukee Bucks,change,pf_per100,8.0328,30,False,3.52
+2026-27,1610612760,Oklahoma City Thunder,H1,tov_pct,12.1767,1,False,15.149
+2026-27,1610612755,Philadelphia 76ers,H1,tov_pct,12.25,2,False,15.149
+2026-27,1610612759,San Antonio Spurs,H1,tov_pct,12.6635,3,False,15.149
+2026-27,1610612761,Toronto Raptors,H1,tov_pct,13.1701,4,False,15.149
+2026-27,1610612752,New York Knicks,H1,tov_pct,13.342,5,False,15.149
+2026-27,1610612743,Denver Nuggets,H1,tov_pct,13.7475,6,False,15.149
+2026-27,1610612748,Miami Heat,H1,tov_pct,13.8462,7,False,15.149
+2026-27,1610612765,Detroit Pistons,H1,tov_pct,14.0605,8,False,15.149
+2026-27,1610612741,Chicago Bulls,H1,tov_pct,14.1582,9,False,15.149
+2026-27,1610612756,Phoenix Suns,H1,tov_pct,14.2109,10,False,15.149
+2026-27,1610612745,Houston Rockets,H1,tov_pct,14.389,11,False,15.149
+2026-27,1610612740,New Orleans Pelicans,H1,tov_pct,14.7024,12,False,15.149
+2026-27,1610612754,Indiana Pacers,H1,tov_pct,14.7239,13,False,15.149
+2026-27,1610612739,Cleveland Cavaliers,H1,tov_pct,14.8218,14,False,15.149
+2026-27,1610612737,Atlanta Hawks,H1,tov_pct,14.8869,15,False,15.149
+2026-27,1610612738,Boston Celtics,H1,tov_pct,15.47,16,False,15.149
+2026-27,1610612763,Memphis Grizzlies,H1,tov_pct,15.6269,17,False,15.149
+2026-27,1610612764,Washington Wizards,H1,tov_pct,15.9008,18,False,15.149
+2026-27,1610612758,Sacramento Kings,H1,tov_pct,16.029,19,False,15.149
+2026-27,1610612742,Dallas Mavericks,H1,tov_pct,16.0428,20,False,15.149
+2026-27,1610612766,Charlotte Hornets,H1,tov_pct,16.218,21,False,15.149
+2026-27,1610612751,Brooklyn Nets,H1,tov_pct,16.2388,22,False,15.149
+2026-27,1610612746,LA Clippers,H1,tov_pct,16.2492,23,True,15.149
+2026-27,1610612747,Los Angeles Lakers,H1,tov_pct,16.367,24,False,15.149
+2026-27,1610612749,Milwaukee Bucks,H1,tov_pct,16.6362,25,False,15.149
+2026-27,1610612750,Minnesota Timberwolves,H1,tov_pct,16.9654,26,False,15.149
+2026-27,1610612753,Orlando Magic,H1,tov_pct,17.0895,27,False,15.149
+2026-27,1610612757,Portland Trail Blazers,H1,tov_pct,17.1711,28,False,15.149
+2026-27,1610612762,Utah Jazz,H1,tov_pct,17.5459,29,False,15.149
+2026-27,1610612744,Golden State Warriors,H1,tov_pct,17.7709,30,False,15.149
+2026-27,1610612755,Philadelphia 76ers,H2,tov_pct,12.4516,1,False,15.2178
+2026-27,1610612743,Denver Nuggets,H2,tov_pct,13.3062,2,False,15.2178
+2026-27,1610612764,Washington Wizards,H2,tov_pct,13.4412,3,False,15.2178
+2026-27,1610612754,Indiana Pacers,H2,tov_pct,13.4738,4,False,15.2178
+2026-27,1610612759,San Antonio Spurs,H2,tov_pct,13.5021,5,False,15.2178
+2026-27,1610612737,Atlanta Hawks,H2,tov_pct,13.6215,6,False,15.2178
+2026-27,1610612760,Oklahoma City Thunder,H2,tov_pct,13.7484,7,False,15.2178
+2026-27,1610612739,Cleveland Cavaliers,H2,tov_pct,13.9417,8,False,15.2178
+2026-27,1610612765,Detroit Pistons,H2,tov_pct,14.3045,9,False,15.2178
+2026-27,1610612750,Minnesota Timberwolves,H2,tov_pct,14.4254,10,False,15.2178
+2026-27,1610612748,Miami Heat,H2,tov_pct,14.7022,11,False,15.2178
+2026-27,1610612756,Phoenix Suns,H2,tov_pct,14.8148,12,False,15.2178
+2026-27,1610612761,Toronto Raptors,H2,tov_pct,14.9364,13,False,15.2178
+2026-27,1610612740,New Orleans Pelicans,H2,tov_pct,15.0617,14,False,15.2178
+2026-27,1610612749,Milwaukee Bucks,H2,tov_pct,15.0875,15,False,15.2178
+2026-27,1610612742,Dallas Mavericks,H2,tov_pct,15.1226,16,False,15.2178
+2026-27,1610612752,New York Knicks,H2,tov_pct,15.3999,17,False,15.2178
+2026-27,1610612738,Boston Celtics,H2,tov_pct,15.5196,18,False,15.2178
+2026-27,1610612745,Houston Rockets,H2,tov_pct,15.5288,19,False,15.2178
+2026-27,1610612753,Orlando Magic,H2,tov_pct,15.6651,20,False,15.2178
+2026-27,1610612762,Utah Jazz,H2,tov_pct,15.6863,21,False,15.2178
+2026-27,1610612744,Golden State Warriors,H2,tov_pct,15.6875,22,False,15.2178
+2026-27,1610612757,Portland Trail Blazers,H2,tov_pct,15.873,23,False,15.2178
+2026-27,1610612746,LA Clippers,H2,tov_pct,16.0421,24,True,15.2178
+2026-27,1610612747,Los Angeles Lakers,H2,tov_pct,16.2058,25,False,15.2178
+2026-27,1610612758,Sacramento Kings,H2,tov_pct,16.6554,26,False,15.2178
+2026-27,1610612763,Memphis Grizzlies,H2,tov_pct,17.11,27,False,15.2178
+2026-27,1610612741,Chicago Bulls,H2,tov_pct,17.4247,28,False,15.2178
+2026-27,1610612751,Brooklyn Nets,H2,tov_pct,18.8825,29,False,15.2178
+2026-27,1610612766,Charlotte Hornets,H2,tov_pct,18.9114,30,False,15.2178
+2026-27,1610612750,Minnesota Timberwolves,change,tov_pct,-2.5399,1,False,0.0688
+2026-27,1610612764,Washington Wizards,change,tov_pct,-2.4597,2,False,0.0688
+2026-27,1610612744,Golden State Warriors,change,tov_pct,-2.0834,3,False,0.0688
+2026-27,1610612762,Utah Jazz,change,tov_pct,-1.8597,4,False,0.0688
+2026-27,1610612749,Milwaukee Bucks,change,tov_pct,-1.5487,5,False,0.0688
+2026-27,1610612753,Orlando Magic,change,tov_pct,-1.4244,6,False,0.0688
+2026-27,1610612757,Portland Trail Blazers,change,tov_pct,-1.2981,7,False,0.0688
+2026-27,1610612737,Atlanta Hawks,change,tov_pct,-1.2655,8,False,0.0688
+2026-27,1610612754,Indiana Pacers,change,tov_pct,-1.2501,9,False,0.0688
+2026-27,1610612742,Dallas Mavericks,change,tov_pct,-0.9202,10,False,0.0688
+2026-27,1610612739,Cleveland Cavaliers,change,tov_pct,-0.8801,11,False,0.0688
+2026-27,1610612743,Denver Nuggets,change,tov_pct,-0.4413,12,False,0.0688
+2026-27,1610612746,LA Clippers,change,tov_pct,-0.2071,13,True,0.0688
+2026-27,1610612747,Los Angeles Lakers,change,tov_pct,-0.1612,14,False,0.0688
+2026-27,1610612738,Boston Celtics,change,tov_pct,0.0496,15,False,0.0688
+2026-27,1610612755,Philadelphia 76ers,change,tov_pct,0.2016,16,False,0.0688
+2026-27,1610612765,Detroit Pistons,change,tov_pct,0.2439,17,False,0.0688
+2026-27,1610612740,New Orleans Pelicans,change,tov_pct,0.3593,18,False,0.0688
+2026-27,1610612756,Phoenix Suns,change,tov_pct,0.6039,19,False,0.0688
+2026-27,1610612758,Sacramento Kings,change,tov_pct,0.6264,20,False,0.0688
+2026-27,1610612759,San Antonio Spurs,change,tov_pct,0.8386,21,False,0.0688
+2026-27,1610612748,Miami Heat,change,tov_pct,0.8561,22,False,0.0688
+2026-27,1610612745,Houston Rockets,change,tov_pct,1.1398,23,False,0.0688
+2026-27,1610612763,Memphis Grizzlies,change,tov_pct,1.4832,24,False,0.0688
+2026-27,1610612760,Oklahoma City Thunder,change,tov_pct,1.5717,25,False,0.0688
+2026-27,1610612761,Toronto Raptors,change,tov_pct,1.7663,26,False,0.0688
+2026-27,1610612752,New York Knicks,change,tov_pct,2.0579,27,False,0.0688
+2026-27,1610612751,Brooklyn Nets,change,tov_pct,2.6437,28,False,0.0688
+2026-27,1610612766,Charlotte Hornets,change,tov_pct,2.6933,29,False,0.0688
+2026-27,1610612741,Chicago Bulls,change,tov_pct,3.2666,30,False,0.0688
