@@ -14,7 +14,7 @@ import typer
 from rich.console import Console
 from rich.logging import RichHandler
 
-from courtside.analysis import hypotheses
+from courtside.analysis import hypotheses, oddscheck
 from courtside.config import get_settings, settle_season
 from courtside.nba_client import CacheMissError
 from courtside.ingest import boxscores, games, injuries, league, lineups, playbyplay, players, schedule, shots, tracking
@@ -274,12 +274,35 @@ def build(season: SeasonOpt = None) -> None:
                          for s in seasons], ignore_index=True)
     against[against["game_id"].isin(set(df["game_id"]))].to_parquet(out / "opp_shots.parquet", index=False)
     _write_injuries(settings, out, sched)
+    _log_odds(settings, out, sched, player_season)
     console.print(
         f"tracking: {matchups['game_id'].nunique()} games of matchups and hustle "
         f"({len(skipped)} not published yet), matchups cover {coverage:.0%} of points; bio for {len(bio)} players"
     )
     console.print(f"wrote to {settings.processed_dir}")
 
+
+
+def _log_odds(settings, out, sched: pd.DataFrame, player_season: pd.DataFrame) -> None:
+    """Save the odds for every upcoming Clippers game (``odds_log.csv``), so they can be graded once played. A row
+    changes only when its odds do, and a played game's last odds stay as they were. Never fatal."""
+    try:
+        path = out / "odds_log.csv"
+        inj = pd.read_parquet(out / "injuries.parquet") if (out / "injuries.parquet").exists() else pd.DataFrame(
+            columns=["report_time", "game_date", "matchup", "team_name", "player_name", "status", "reason"])
+        up, previews, _ = oddscheck.upcoming(sched, pd.read_parquet(out / "league_periods.parquet"), player_season,
+                                             inj, settings.current_season, settings.comparison_season,
+                                             settings.team_id)
+        old = oddscheck.read_log(path)
+        new = oddscheck.update_log(old, up, previews, pd.Timestamp.now(tz="UTC").floor("s"))
+        key = lambda t: set(zip(t["game_id"].astype(str), t["chance"].astype(float).round(4)))  # noqa: E731
+        if key(old) == key(new):
+            console.print("odds log: no change")
+            return
+        new.to_csv(path, index=False)
+        console.print(f"odds log: {len(new)} games saved")
+    except Exception as e:  # the odds log is a record, not a dependency: a refresh never fails on it
+        console.print(f"[yellow]odds log not updated ({type(e).__name__}: {e})[/]")
 
 
 def _write_injuries(settings, out, sched: pd.DataFrame | None = None) -> None:

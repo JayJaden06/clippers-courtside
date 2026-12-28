@@ -70,6 +70,7 @@ stats.nba.com ──► courtside pull ──► data/raw/  (every response cach
 - **Rules set before the results:** a factor *drives* the drop at 40%+ of it, *contributes* at 15–40%, and is *minor* below that. A league rank of 26–30 is "among the worst." Uncertainty comes from a bootstrap that resamples whole games.
 - **Garland's share:** his second-half turnovers above his own baseline, using whichever baseline gives the theory the most credit (his first-half rate this season, or his second-half rate last season), each valued at what a lost possession costs.
 - **Win chances:** net rating blended with last season's early on (`(games × this + 10 × last) / (games + 10)`), turned into an expected margin with 2 points of home court, and a normal spread of 12.5 points. Simple models like this pick about two in three NBA games. Details: [`analysis/preview.py`](src/courtside/analysis/preview.py).
+- **Grading the odds:** every refresh saves the odds for upcoming games (`data/processed/odds_log.csv`), keeping each game's last odds before tip-off, and grades them once played. For the games before saving began, the model is rerun on results from before each game (score margins in place of possession ratings, no injury report). Both are compared with always picking the more common result, with a Brier score and a calibration chart. Details: [`analysis/oddscheck.py`](src/courtside/analysis/oddscheck.py).
 - **Injuries:** the morning refresh reads the NBA's official injury report. Each listed player is worth his on/off (team margin per 48 minutes with him on the floor minus off it, this season and last, shrunk toward zero) times the share of him already in his team's blended rating, so a player who's been out all season, or never played for the team, changes nothing. Out counts fully, Doubtful 75%, Questionable 50%; never negative, capped at 4 points a player and 8 a team. Late scratches after the morning refresh aren't caught. Details: [`analysis/availability.py`](src/courtside/analysis/availability.py).
 - **Colors** were checked with a palette validator for colorblind safety and 3:1 contrast on the light background: blue = better, orange = worse and the second half, gray = context.
 
@@ -117,7 +118,6 @@ tests/                         unit tests on recorded fixtures, plus headless pa
 ## What I'd do next
 
 - **Injury status for returning players:** use the injury report's reasons so the returning-players list knows *why* someone sat.
-- **Grade the odds:** track each game's predicted win chance against the result and show how well calibrated it is.
 - **Lineup-level odds:** use who's actually available tonight instead of team-wide ratings.
 
 ## Data and credits

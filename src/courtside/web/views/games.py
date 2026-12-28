@@ -12,6 +12,7 @@ import streamlit as st
 from courtside.analysis import availability as A
 from courtside.analysis import gameplan as GP
 from courtside.analysis import gamereport as R
+from courtside.analysis import oddscheck as O
 from courtside.analysis import preview as P
 from courtside.analysis.hypotheses import ordinal
 from courtside.names import short
@@ -46,25 +47,10 @@ def _upcoming(season: str) -> tuple[pd.DataFrame, list, pd.DataFrame, float | No
     settings = ctx.settings
     if season != season_now or data.schedule.empty or data.league_periods.empty:
         return pd.DataFrame(), [], pd.DataFrame(), None
-    teams = P.blended(P.team_table(data.league_periods, season_now), P.team_table(data.league_periods, season_prev))
     att = data.attribution.get(season_now)
     shooting = float(att.set_index("factor").loc["shooting", "per_game"]) if att is not None else None
-    tid = settings.team_id
-    up = data.schedule[((data.schedule["home_id"] == tid) | (data.schedule["away_id"] == tid))
-                       & (data.schedule["status"] < 3)].sort_values("tipoff_utc").reset_index(drop=True)
-    # the injury report: who may sit, and what it's worth (analysis.availability)
-    values = A.player_values(data.player_season, data.league_periods, season_now, season_prev)
-    names_ = teams.set_index("team_id")["team_name"]
-    previews = []
-    for _, g in up.iterrows():
-        opp_tid = int(g["away_id"] if int(g["home_id"]) == tid else g["home_id"])
-        day = g["tipoff_utc"].tz_convert("America/New_York").normalize().tz_localize(None)
-        matchup = f"{g['away']}@{g['home']}"
-        team_out = A.missing(data.injuries, values, day, matchup, names_.get(tid, ""))
-        opp_out = A.missing(data.injuries, values, day, matchup, names_.get(opp_tid, ""))
-        pv = P.preview(g, teams, tid, shooting, injury_edge=A.edge(team_out, opp_out))
-        pv.injury_report, pv.team_out, pv.opp_out = A.has_report(data.injuries, day, matchup), team_out, opp_out
-        previews.append(pv)
+    up, previews, teams = O.upcoming(data.schedule, data.league_periods, data.player_season, data.injuries,
+                                     season_now, season_prev, settings.team_id, shooting)
     return up, previews, teams, shooting
 
 
@@ -921,6 +907,63 @@ def _reset_keys(keys: list[str]) -> None:
         st.session_state[k] = False
 
 
+def _pct(v: float) -> str:
+    return f"{v:.0%}"
+
+
+def _odds_check() -> None:
+    """How good are the odds? The saved odds once games are graded, and the rebuilt ones for the season so far."""
+    ctx = current()
+    data = ctx.data
+    rebuilt = O.rebuild(data.schedule, data.league_periods, ctx.season_now, ctx.season_prev, ctx.settings.team_id)
+    g = O.grade(rebuilt)
+    if g is None:
+        return
+    kept = O.saved(data.odds_log, data.games[data.games["season"] == ctx.season_now]) if len(data.odds_log) else None
+    gk = O.grade(kept) if kept is not None else None
+    base = f"picking the Clippers to {g.baseline_side} every game"
+    verdict = ("better than" if g.right > g.baseline_right else "the same as" if g.right == g.baseline_right
+               else "worse than")
+    lean = g.calibration.assign(gap=g.calibration["actual"] - g.calibration["predicted"])
+    kind = ("too kind to the Clippers: in every range they won less often than the odds said" if (lean["gap"] < 0).all()
+            else "too hard on the Clippers: in every range they won more often than the odds said"
+            if (lean["gap"] > 0).all() else "off in both directions, depending on the range")
+    section("How good are these odds?", "oddscheck",
+            f"Rebuilt for the {g.games} games played so far, the odds picked the winner in <b>{g.right}</b> "
+            f"({_pct(g.right / g.games)}): {verdict} {base} ({g.baseline_right}). They've been {kind}.")
+    left, right = st.columns([1.6, 1], gap="large", vertical_alignment="center")
+    with left:
+        cal = g.calibration
+        fig = go.Figure()
+        fig.add_trace(go.Bar(x=cal["bucket"], y=cal["predicted"], name="The odds said", marker_color=LIGHT,
+                             text=[_pct(v) for v in cal["predicted"]], textposition="outside", cliponaxis=False,
+                             hovertemplate="%{x}: odds averaged %{y:.0%}<extra></extra>"))
+        fig.add_trace(go.Bar(x=cal["bucket"], y=cal["actual"], name="They actually won", marker_color=CLIPPERS,
+                             text=[_pct(v) for v in cal["actual"]], textposition="outside", cliponaxis=False,
+                             customdata=cal["games"],
+                             hovertemplate="%{x}: won %{y:.0%} of %{customdata} games<extra></extra>"))
+        fig.update_xaxes(ticktext=[f"{b}<br>({n} game{'s' if n != 1 else ''})" for b, n in zip(cal["bucket"], cal["games"])],
+                         tickvals=cal["bucket"], title="Win chance before the game")
+        fig.update_yaxes(range=[0, 1.12], tickformat=".0%", title="")
+        show(fig, 320, barmode="group")
+    with right:
+        rows = [("Picked the winner", f"{g.right} of {g.games}"),
+                (f"Picking the Clippers to {g.baseline_side} every game", f"{g.baseline_right} of {g.games}"),
+                ("Average miss (Brier score)", f"{g.brier:.3f}"), ("A coin flip's", "0.250")]
+        saved_line = (f"Saved before tip-off: <b>{gk.right} of {gk.games}</b> picked right "
+                      f"(Brier {gk.brier:.3f})." if gk is not None else
+                      "From now on, each refresh saves the odds before tip-off, and those games are graded here as "
+                      "they're played.")
+        st.markdown('<div class="cmp race"><div class="cmp-title">The scorecard</div>'
+                    + "".join(f'<div class="race-row"><span>{k}</span><b>{v}</b></div>' for k, v in rows)
+                    + f'<div class="race-need">{saved_line}</div></div>', unsafe_allow_html=True)
+    st.caption("Rebuilt odds: the same model run again for each past game using only results from before it, with "
+               "each team's average score margin in place of the possession ratings the live odds use, and no injury "
+               f"report, so they're close to what the site would have said, not a copy. {g.games} games is a small "
+               "sample: a few results can move every number here. Brier score: the average squared gap between the "
+               "chance and the result (0 is perfect).")
+
+
 def _game_plan(game: pd.Series, pv, teams: pd.DataFrame, shooting: float | None) -> None:
     """An upcoming game: the odds, a checklist of keys that updates them, matchups, and the tale of the tape."""
     ctx = current()
@@ -1093,6 +1136,8 @@ def _game_plan(game: pd.Series, pv, teams: pd.DataFrame, shooting: float | None)
                      title="League rank this season")
     fig.update_yaxes(autorange="reversed")
     show(fig, 90 + 58 * len(TAPE))  # room above and below each row, so the two rank labels never touch
+
+    _odds_check()
 
     with st.expander("How the odds and the game plan are worked out"):
         st.markdown(

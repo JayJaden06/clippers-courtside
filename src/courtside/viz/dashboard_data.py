@@ -84,6 +84,7 @@ class DashboardData:
     opp_shots: pd.DataFrame = field(default_factory=pd.DataFrame)  # every shot against the team
     injuries: pd.DataFrame = field(default_factory=pd.DataFrame)
     game_injuries: pd.DataFrame = field(default_factory=pd.DataFrame)
+    odds_log: pd.DataFrame = field(default_factory=pd.DataFrame)  # each game's last published odds before tip-off
 
     @property
     def seasons(self) -> list[str]:
@@ -175,6 +176,8 @@ def _load(processed_dir: Path, analysis_json: Path) -> DashboardData:
         opp_shots=optional("opp_shots"),
         injuries=optional("injuries"),
         game_injuries=optional("game_injuries"),
+        odds_log=(pd.read_csv(p / "odds_log.csv", dtype={"game_id": str}) if (p / "odds_log.csv").exists()
+                  else pd.DataFrame()),
     )
 
 

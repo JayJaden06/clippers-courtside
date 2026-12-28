@@ -238,6 +238,7 @@ TOC_LABELS = {
     # team-stat sections on Blown leads and What now?
     "quarters": "By quarter", "turnovers": "Turnovers", "boards": "Rebounding", "fixes": "The fix list",
     "well": "Playing well", "standings": "Standings", "record": "Season record",
+    "oddscheck": "Odds check",
 }
 # a heading whose pill differs from the anchor's usual label (two pages share the "watch" anchor)
 TOC_BY_TITLE = {"What to watch next": "What to watch", "The starting five after halftime": "Starting five"}
