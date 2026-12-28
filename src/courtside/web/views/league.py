@@ -8,11 +8,12 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from courtside.analysis import standings as T
 from courtside.analysis.hypotheses import ordinal
 from courtside.viz import dashboard_data as D
 from courtside.viz import story as S
 from courtside.web.context import current
-from courtside.web.theme import BAD, BG, FOCUS, GOOD, GRAY, H1C, INK_MARK, LIGHT, signed
+from courtside.web.theme import BAD, BG, CLIPPERS, FOCUS, GOOD, GRAY, H1C, INK_MARK, LIGHT, signed
 from courtside.web.ui import answer_cards, next_step, page_top, section, show
 
 
@@ -43,6 +44,94 @@ def change_fmt(metric: str):
     if metric == "tov_pct":
         return lambda v: f"{signed(v)} percentage points"
     return lambda v: f"{signed(100 * v)} percentage points"
+
+
+def _team_names() -> dict[int, str]:
+    data = current().data
+    return dict(zip(data.league_periods["team_id"].astype(int), data.league_periods["team_name"]))
+
+
+def _standings_table(t: pd.DataFrame, team_id: int) -> str:
+    """The standings as a table: the Clippers' row tinted, a solid rule under 6th and a dashed one under 10th."""
+    names = _team_names()
+    rows = []
+    for r in t.itertuples():
+        cls = " ".join(c for c in ("mine" if r.team_id == team_id else "",
+                                   "cut-po" if r.rank == T.PLAYOFF_SPOTS + 1 else "",
+                                   "cut-pi" if r.rank == T.PLAY_IN_LAST + 1 else "") if c)
+        rows.append(f'<tr class="{cls}"><td class="rk">{r.rank}</td><td class="tm"><img src="'
+                    f'{D.logo_url(r.team_id, dark=False)}" alt="">{names.get(r.team_id, r.team)}</td>'
+                    f'<td>{r.w}</td><td>{r.l}</td><td>{f"{r.pct:.3f}".removeprefix("0")}</td>'
+                    f'<td>{"—" if r.gb == 0 else f"{r.gb:g}"}</td><td>{r.last10}</td><td>{r.streak}</td></tr>')
+    return ('<table class="stand"><thead><tr><th></th><th class="tm">Team</th><th>W</th><th>L</th><th>Pct</th>'
+            '<th>Behind</th><th>Last 10</th><th>Streak</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>")
+
+
+def _standings(season: str) -> None:
+    """The Western Conference standings, from the league schedule's final scores."""
+    ctx = current()
+    west = T.table(ctx.data.schedule, season)
+    if west.empty:
+        return
+    section("Standings", "standings", T.place_line(west, ctx.settings.team_id))
+    st.markdown(_standings_table(west, ctx.settings.team_id), unsafe_allow_html=True)
+    st.caption("Top 6 go to the playoffs (solid line); 7th to 10th play in for the last two spots (dashed line). "
+               "Behind = games behind 1st. Ties are ordered by win percentage, then wins: the NBA's tiebreak rules "
+               "aren't applied.")
+    with st.expander("The Eastern Conference"):
+        st.markdown(_standings_table(T.table(ctx.data.schedule, season, west=False), ctx.settings.team_id),
+                    unsafe_allow_html=True)
+
+
+def _run_text(run: T.Run) -> str:
+    return (f"{'Won' if run.won else 'Lost'} {run.length} straight, {run.start:%b} {run.start.day} to "
+            f"{run.end:%b} {run.end.day}")
+
+
+def _season_record(season: str) -> None:
+    """The season game by game: how far over or under .500 they were after each one, longest runs shaded."""
+    path = T.record_path(current().data.games, season)
+    if path.empty:
+        return
+    last = path.iloc[-1]
+    over = int(last["over"])
+    runs = T.longest_runs(path)
+    said = [f"{int(last['w'])}-{int(last['l'])} after {len(path)} games, "
+            + ("exactly .500." if over == 0 else f"{abs(over)} game{'s' if abs(over) != 1 else ''} "
+               f"{'over' if over > 0 else 'under'} .500.")]
+    for won in (False, True):
+        r_ = runs[won]
+        if r_ is not None and r_.length >= 2:
+            said.append(f"Longest {'winning' if won else 'losing'} streak: {r_.length} "
+                        f"({r_.start:%b} {r_.start.day} to {r_.end:%b} {r_.end.day}).")
+    section("Season record", "record", " ".join(said))
+    fig = go.Figure()
+    for won, fill in ((False, "rgba(217,89,38,0.10)"), (True, "rgba(57,135,229,0.10)")):
+        r_ = runs[won]
+        if r_ is not None and r_.length >= 2:
+            fig.add_vrect(x0=r_.first_game - 0.5, x1=r_.last_game + 0.5, fillcolor=fill, line_width=0, layer="below",
+                          annotation_text=_run_text(r_), annotation_position="top left",
+                          annotation_font=dict(size=12, color=INK_MARK))
+    fig.add_hline(y=0, line=dict(color=GRAY, width=1), annotation_text=".500", annotation_position="top right",
+                  annotation_font=dict(size=12, color=INK_MARK))
+    where = ["vs" if h else "@" for h in path["home"]]
+    fig.add_trace(go.Scatter(
+        x=path["n"], y=path["over"], mode="lines+markers", showlegend=False, line=dict(color=CLIPPERS, width=2.5),
+        marker=dict(size=12, color=[GOOD if w else BAD for w in path["won"]],
+                    symbol=["triangle-up" if w else "triangle-down" for w in path["won"]],
+                    line=dict(color=BG, width=1)),
+        customdata=np.column_stack([path["date"].dt.strftime("%b %d").str.replace(" 0", " "), where, path["opp"],
+                                    np.where(path["won"], "W", "L"), path["pts"], path["opp_pts"], path["w"],
+                                    path["l"]]),
+        hovertemplate="Game %{x}, %{customdata[0]}: %{customdata[1]} %{customdata[2]}<br>"
+                      "%{customdata[3]} %{customdata[4]}-%{customdata[5]} · record %{customdata[6]}-%{customdata[7]}"
+                      "<extra></extra>"))
+    lo, hi = min(int(path["over"].min()), 0), max(int(path["over"].max()), 0)
+    fig.update_yaxes(range=[lo - 2, hi + 3], title="Games over .500", zeroline=False)
+    fig.update_xaxes(title="Game", range=[0.5, len(path) + 0.5])
+    show(fig, 320)
+    st.caption("Each mark is a game: ▲ blue = a win, ▼ orange = a loss. The line is wins minus losses so far; "
+               "shading marks the longest losing and winning streaks.")
 
 
 def page_league() -> None:
@@ -87,6 +176,8 @@ def page_league() -> None:
         st.caption("How sure: a likely range covers what chance alone could do (two standard errors, as everywhere "
                    "on this site). Only the Clippers have game-by-game halves, so their game-to-game spread stands "
                    "in for every team's.")
+    _standings(season_l)
+    _season_record(season_l)
     section("How every team changes after halftime", "teams",
             "Pick a stat. Each logo is a team: <b>left = worse after halftime, right = better</b>; higher = "
             "better in first halves. Clippers ringed in orange.")
