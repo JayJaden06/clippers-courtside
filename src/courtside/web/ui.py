@@ -18,6 +18,20 @@ from courtside.web.context import current
 from courtside.web.theme import BAD, GOOD, GRAY, MUTED_BAR, PLOTLY_CONFIG, TONE_COLOR, _minus
 
 
+COURT_LINES = ('<svg class="court" viewBox="0 0 760 300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" '
+               'fill="none" stroke="#ffffff" stroke-width="4"><rect x="2" y="2" width="756" height="296" rx="6"/>'
+               '<line x1="380" y1="2" x2="380" y2="298"/><circle cx="380" cy="150" r="45"/>'
+               '<rect x="2" y="95" width="150" height="110"/><rect x="608" y="95" width="150" height="110"/>'
+               '<circle cx="152" cy="150" r="45"/><circle cx="608" cy="150" r="45"/>'
+               '<path d="M2 30 L50 30 A140 140 0 0 1 50 270 L2 270"/>'
+               '<path d="M758 30 L710 30 A140 140 0 0 0 710 270 L758 270"/></svg>')
+
+
+def hero_court() -> None:
+    """The faint drawn court across a page's navy title band (it takes no room in the band's layout)."""
+    st.markdown(f'<div class="band-court">{COURT_LINES}</div>', unsafe_allow_html=True)
+
+
 STYLE = (Path(__file__).parent / "style.css").read_text(encoding="utf-8")
 
 
@@ -83,8 +97,10 @@ def kicker(season: str | None = None) -> str:
 
 def page_top(title: str, subtitle: str, show_kicker: bool = True, band: bool = True,
              season: str | None = None) -> None:
-    box = st.container(key="band_light_" + re.sub(r"\W+", "_", title.lower())) if band else st.container()
+    box = st.container(key="band_hero_" + re.sub(r"\W+", "_", title.lower())) if band else st.container()
     with box:
+        if band:
+            hero_court()
         if show_kicker:
             st.markdown(kicker(season), unsafe_allow_html=True)
         left, right = st.columns([3.2, 1.3], vertical_alignment="bottom")  # room for the glossary label

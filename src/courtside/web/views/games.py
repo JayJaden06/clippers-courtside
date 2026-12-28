@@ -22,7 +22,7 @@ from courtside.viz import whatnow as W
 from courtside.web.context import current
 from courtside.web.theme import (BAD, BAD_TEXT, BG, CLIPPERS, FOCUS, GOOD, GOOD_TEXT, GRAY, H1C, H2C, INK_MARK, LIGHT, MUTED_BAR,
                                   TONE_COLOR, _minus, signed, text_tone)
-from courtside.web.ui import (PHOTO_COL, answer_cards, clicked, face, fill_toc, heading, next_step, page_top, picture,
+from courtside.web.ui import (COURT_LINES, PHOTO_COL, answer_cards, hero_court, clicked, face, fill_toc, heading, next_step, page_top, picture,
                               section, show, with_photos)
 
 
@@ -68,6 +68,19 @@ def _upcoming(season: str) -> tuple[pd.DataFrame, list, pd.DataFrame, float | No
     return up, previews, teams, shooting
 
 
+FORM_GAMES = 10
+
+
+def form_strip(games: pd.DataFrame) -> str:
+    """The last ten results as a row of W and L marks, oldest first: blue for a win, orange for a loss (the
+    letter carries it too, so the row reads without color)."""
+    last = games.sort_values("game_date").tail(FORM_GAMES)
+    if last.empty:
+        return ""
+    marks = "".join(f'<span class="fm {"w" if r == "W" else "l"}">{r}</span>' for r in last["result"])
+    return f'<div class="form" aria-label="Last {len(last)} games"><span class="fm-lbl">Last {len(last)}</span>{marks}</div>'
+
+
 def _hide_intro() -> None:
     st.session_state["intro_hidden"] = True
 
@@ -88,9 +101,8 @@ def _intro_line() -> None:
 
 
 def intro() -> None:
-    """The welcome at the top of the landing page, in its light band."""
-    with st.container(key="band_light_intro"):
-        _intro()
+    """The welcome at the top of the landing page: the title in the navy band, then one tile per page."""
+    _intro()
 
 
 def _intro() -> None:
@@ -117,7 +129,7 @@ def _intro() -> None:
                     & (data.ranks["metric"] == "net_rtg") & (data.ranks["split"] == "H2")]["rank"]
 
     tiles = [("games-list", "Games", f"{wins}-{losses}",
-              "Pick any game below: a report for each one played, a game plan for each one coming up.",
+              form_strip(g) + "Pick any game below: a report for each one played, a game plan for each one coming up.",
               None, None, "info")]
     if leads:
         tiles.append(("answer", "Blown leads", f"{blown} of {leads}",
@@ -138,12 +150,14 @@ def _intro() -> None:
                       "in the second half. How every team changes after halftime.", ("rank", r, 30), None,
                       "bad" if r > 20 else "good" if r <= 10 else "warn"))
 
-    st.markdown(f'<div class="kicker">LA Clippers · {season_now} season · updated through {last:%b} {last.day}'
-                '</div><div class="hero">Clippers Courtside</div>'
-                '<div class="lede">A fan-made tracker of the Clippers\' season, built from the NBA\'s own play-by-play '
-                'data. It began with one question (why do they keep losing leads after halftime?) and now follows '
-                'every game. It updates the morning after each game. Start anywhere:</div>',
-                unsafe_allow_html=True)
+    with st.container(key="band_hero_intro"):
+        hero_court()
+        st.markdown(f'<div class="kicker">LA Clippers · {season_now} season · updated through {last:%b} {last.day}'
+                    '</div><div class="hero">Clippers Courtside</div>'
+                    '<div class="lede">A fan-made tracker of the Clippers\' season, built from the NBA\'s own '
+                    'play-by-play data. It began with one question (why do they keep losing leads after halftime?) '
+                    'and now follows every game. It updates the morning after each game. Start anywhere:</div>',
+                    unsafe_allow_html=True)
     html = "".join(
         f'<a class="vcard" href="{"#" + slug if slug == "games-list" else slug}" target="_self">'
         + (f'<img class="v-img" src="{img}" alt="" loading="lazy">' if img else "")
@@ -168,14 +182,6 @@ def _intro() -> None:
                 "**What do these words mean?** button.")
     right.button("Hide intro", icon=":material/close:", on_click=_hide_intro, width="stretch", type="tertiary")
 
-
-COURT_LINES = ('<svg class="court" viewBox="0 0 760 300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" '
-               'fill="none" stroke="#ffffff" stroke-width="4"><rect x="2" y="2" width="756" height="296" rx="6"/>'
-               '<line x1="380" y1="2" x2="380" y2="298"/><circle cx="380" cy="150" r="45"/>'
-               '<rect x="2" y="95" width="150" height="110"/><rect x="608" y="95" width="150" height="110"/>'
-               '<circle cx="152" cy="150" r="45"/><circle cx="608" cy="150" r="45"/>'
-               '<path d="M2 30 L50 30 A140 140 0 0 1 50 270 L2 270"/>'
-               '<path d="M758 30 L710 30 A140 140 0 0 0 710 270 L758 270"/></svg>')
 
 
 def _future_label(t: pd.Timestamp, pv, j: int) -> str:
@@ -331,12 +337,12 @@ def page_replay() -> None:
             st.markdown(f'<div class="gm" style="--opp:{oc}"><img class="lac" src="{D.logo_url(settings.team_id)}" '
                         f'alt="Clippers"><img class="opp" src="{D.logo_url(e["opp_id"], dark=not D.is_light(oc))}" '
                         f'alt="{e["opp"]}"></div>', unsafe_allow_html=True)
-            color = GOOD if e["won"] else BAD if e["won"] is False else INK_MARK
+            res = "w" if e["won"] else "l" if e["won"] is False else "up"  # a filled badge for a result
             is_next = e["kind"] == "future" and e["idx"] == 0 and season == season_now
             st.markdown('<div class="gc">' + ('<div class="gc-next">Next up</div>' if is_next else "")
                         + f'<div class="gc-date">{e["date"]:%a %b} {e["date"].day}</div>'
                         f'<div class="gc-opp">{"vs" if e["home"] else "@"} {e["opp"]}</div>'
-                        f'<div class="gc-status" style="color:{text_tone(color)}">{e["status"]}</div></div>',
+                        f'<div class="gc-status {res}">{e["status"]}</div></div>',
                         unsafe_allow_html=True)
             st.button("Showing" if sel else (f'{e["opp"]} report' if e["kind"] == "past" else f'{e["opp"]} plan'), key=f"open_{k}",
                       on_click=_set_game, args=(pick_key, e["label"]), disabled=sel, width="stretch")
@@ -402,6 +408,8 @@ def page_replay() -> None:
 
     # ---- the result
     opp_id_ = int(g_all.loc[gid, "opponent_id"])
+    st.markdown(_matchup_banner(opp_id_, opp, row["final_margin"] > 0, int(g_all.loc[gid, "team_pts"]),
+                                int(g_all.loc[gid, "opp_pts"])), unsafe_allow_html=True)
     # the scoreboard is its own white card, so it skips the panel padding and runs the full width
     st.markdown(G.scoreboard("LAC", opp, team_q, opp_q, row["final_margin"] > 0,
                              team_logo=D.logo_url(settings.team_id, dark=False),
@@ -692,10 +700,23 @@ def _line_text(p: pd.Series) -> str:
     return f'{fg} · {p.minutes:.0f} min · {signed(p.plus_minus, 0)} on the floor{" · starter" if p.starter else ""}'
 
 
+def _matchup_banner(opp_id: int, opp: str, won: bool, pts: int, opp_pts: int) -> str:
+    """A played game's banner: the Clippers on their blue, the opponent on their own color, the result between."""
+    ctx = current()
+    names_ = dict(zip(ctx.data.league_periods["team_id"].astype(int), ctx.data.league_periods["team_name"]))
+    top, deep, ink = D.card_colors(D.team_color(opp_id))
+    return (f'<div class="matchup" style="--tc:{top};--td:{deep};--ink:{ink}">'
+            f'<div class="mu-side lac"><img src="{D.logo_url(ctx.settings.team_id)}" alt=""><span>LA Clippers</span></div>'
+            f'<div class="mu-res {"w" if won else "l"}">{"W" if won else "L"} {pts}-{opp_pts}</div>'
+            f'<div class="mu-side opp"><span>{names_.get(opp_id, opp)}</span>'
+            f'<img src="{D.logo_url(opp_id, dark=ink == D.CARD_LIGHT_INK)}" alt=""></div></div>')
+
+
 def _pair_card(kicker: str, player_id: int | None, name: str, line: str, body: str) -> str:
     """One of the two side-by-side cards: a label, the headshot in a banner, the name and line, then the body."""
     photo = (f'<img src="{D.headshot_url(player_id, small=False)}" alt="">' if player_id is not None else "")
-    return (f'<div class="pair-card"><div class="pc-kicker">{kicker}</div><div class="pair-photo">{photo}</div>'
+    tone = "best" if kicker == "Player of the night" else "mip"
+    return (f'<div class="pair-card"><div class="pc-kicker {tone}">{kicker}</div><div class="pair-photo">{photo}</div>'
             f'<div class="pair-body"><div class="hc-name">{name}</div>'
             + (f'<div class="hc-n">{line}</div>' if line else "") + f'{body}</div></div>')
 

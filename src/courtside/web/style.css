@@ -53,7 +53,7 @@ div[data-testid="stMetricValue"] {font-size: 1.9rem}
 .lineup .pm {font-size: 1.35rem; font-weight: 800; min-width: 4.5rem; text-align: right}
 .lineup .min {font-size: .82rem; opacity: .78; min-width: 3.5rem}  /* 4.5:1+ with the small-sample note inside */
 [class*="st-key-gcard_"] {padding: .55rem .6rem !important; gap: .25rem}
-.st-key-gcard_sel {border-color: #d95926 !important; background: #fbefe8}
+.st-key-gcard_sel {border-color: #1d428a !important; background: #e9eef7; box-shadow: 0 0 0 1px #1d428a}
 .gc {padding-bottom: .9rem}
 /* ---- matchup cards: Clippers navy and the opponent's color, split on a diagonal */
 .gm {position: relative; height: 62px; border-radius: 10px; overflow: hidden; margin: -.1rem 0 1rem 0;
@@ -73,6 +73,7 @@ div[data-testid="stMetricValue"] {font-size: 1.9rem}
 [class*="st-key-band_navy"] {border-image: linear-gradient(180deg, #f6f5f1 0, #e6ebf5 56px, #e6ebf5 calc(100% - 56px),
                                                        #f6f5f1 100%) fill 0 // 0 100vmax}
 h1, .hero {color: #13213f}
+.kicker {color: #a50d26; opacity: 1; font-weight: 700}  /* Clippers red, 7.2:1 on the page */
 [class*="st-key-band_light"] .kicker {opacity: .7}
 [class*="st-key-band_light"] .page-sub, [class*="st-key-band_light"] .lede {opacity: .85}
 
@@ -481,3 +482,56 @@ h1, .hero {font-weight: 800 !important}
 .hold-need {margin-top: .35rem; font-size: .9rem; color: #3d4352}
 /* Blown leads: where each part of the game sits in the ranking, under its heading */
 .rank-chip {margin: -.4rem 0 .6rem 0}
+
+/* ---- the Clippers' own colors frame the site: red and blue for the chrome (title bands, headings, selection), never for data. In charts and numbers blue still means better and orange worse. */
+/* each page's title sits in a full-width navy band with a faint drawn court */
+[class*="st-key-band_hero"] {padding: 1.7rem 0 1.9rem 0; overflow: visible;
+  border-image: linear-gradient(180deg, #13213f 0, #1a2f5e 100%) fill 0 // 0 100vmax}
+[data-testid="stLayoutWrapper"]:has(> [class*="st-key-band_hero"]) + [data-testid="stLayoutWrapper"] {margin-top: 0 !important}
+[data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] .band-court) {position: absolute; inset: 0;
+  pointer-events: none; overflow: hidden}
+.band-court svg {position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 620px; opacity: .07}
+[class*="st-key-band_hero"] :is(h1, .hero, .page-sub, .lede, .kicker, p, b) {color: #f0efec !important}
+[class*="st-key-band_hero"] .kicker {opacity: .78; font-weight: 600}
+[class*="st-key-band_hero"] :is(.page-sub, .lede) {color: #d3d9e6 !important; opacity: 1}  /* 10:1 on the navy */
+[class*="st-key-band_hero"] :is([data-testid="stHeadingWithActionElements"] h1, .hero)::after {
+  background: linear-gradient(90deg, #c8102e 0 50%, #f0efec 50% 100%)}
+[class*="st-key-band_hero"] [data-testid="stPopover"] button {background: transparent; color: #f0efec;
+  border-color: rgba(240, 239, 236, .45)}
+[class*="st-key-band_hero"] [data-testid="stPopover"] button:hover {border-color: #f0efec; color: #ffffff}
+[class*="st-key-band_hero"] [data-testid="stHeaderActionElements"] {display: none}
+/* section headings: a red-and-blue rule under each, in place of Streamlit's gray one */
+[data-testid="stHeadingDivider"] {background: linear-gradient(90deg, #c8102e 0 56px, #1d428a 56px 112px, #dedbd2 112px)
+  !important; height: 3px !important}
+nav.toc a.on {background: #1d428a; border-color: #1d428a}
+/* ---- wins and losses: a filled badge (blue win, orange loss, the letter says it too) */
+.gc-status {display: inline-block; padding: .08rem .5rem; border-radius: 999px; margin-top: .15rem;
+  font-variant-numeric: tabular-nums}
+.gc-status.w {background: #2e6cb7; color: #ffffff}
+.gc-status.l {background: #b64b20; color: #ffffff}
+.gc-status.up {color: #13213f; box-shadow: inset 0 0 0 1px #c9ccd4}
+.form {display: flex; align-items: center; gap: 3px; margin: .35rem 0 .5rem 0}
+.form .fm-lbl {font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: #c4cbdb !important;
+  margin-right: .35rem}
+.form .fm {display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 4px;
+  font-size: .7rem; font-weight: 800; color: #ffffff !important}
+.form .fm.w {background: #3987e5} .form .fm.l {background: #d95926}
+/* ---- a played game's banner: the Clippers on their blue, the opponent on their color, split on a diagonal */
+.matchup {position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 92px;
+  border-radius: 16px; overflow: hidden; margin: .3rem 0 .8rem 0; box-shadow: 0 6px 18px rgba(19,33,63,.14);
+  background: linear-gradient(110deg, #1d428a 0 calc(50% - 6px), #f0efec calc(50% - 6px) calc(50% + 6px),
+                              var(--tc) calc(50% + 6px), var(--td) 100%)}
+.mu-side {display: flex; align-items: center; gap: .9rem; padding: 0 1.4rem; font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800; font-size: 1.9rem; line-height: 1}
+.mu-side img {width: 60px; height: 60px; object-fit: contain; filter: drop-shadow(0 1px 3px rgba(0,0,0,.35))}
+.mu-side.lac {color: #f0efec}
+.mu-side.opp {justify-content: flex-end; color: var(--ink)}
+.mu-res {position: relative; z-index: 1; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.7rem;
+  padding: .3rem 1rem; border-radius: 12px; background: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,.22);
+  font-variant-numeric: tabular-nums}
+.mu-res.w {color: #2e6cb7} .mu-res.l {color: #b64b20}
+/* ---- players of the night: the best in Clippers red, the most improved in blue */
+.pc-kicker.best {background: #c8102e}
+.pc-kicker.mip {background: #1d428a; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.85)}
+.pair-photo {background: radial-gradient(90% 120% at 50% 110%, rgba(200,16,46,.55) 0%, transparent 60%),
+  linear-gradient(160deg, #1d428a 0%, #13213f 100%)}
