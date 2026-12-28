@@ -259,17 +259,21 @@ def page_replay() -> None:
     settings = ctx.settings
     full_intro = not st.session_state.get("intro_hidden") and (
         not st.session_state.get("intro_seen") or bool(st.session_state.get("intro_full")))
+    folded = not full_intro and not st.session_state.get("intro_hidden")
+    if full_intro:
+        intro()  # the welcome, with the title in the navy band
+    else:  # once you're exploring, the page keeps its navy title band, and the welcome folds to one line under it
+        page_top("Games", "Every game this season: the report for games played, the game plan for games coming "
+                 "up. Updates after each game.")
+        if folded:
+            _intro_line()
     if not st.session_state.get("intro_hidden"):
-        if st.session_state.get("intro_seen") and not st.session_state.get("intro_full"):
-            _intro_line()  # once you're exploring, the welcome shrinks to one line
-        else:
-            intro()
         st.session_state["intro_seen"] = True
         st.markdown('<div id="games-list"></div>', unsafe_allow_html=True)
     banner = st.container()
-    hidden = bool(st.session_state.get("intro_hidden"))
-    page_top("Games", "Every game this season: the report for games played, the game plan for games coming up. "
-             "Updates after each game.", show_kicker=hidden, band=hidden)
+    if full_intro:
+        page_top("Games", "Every game this season: the report for games played, the game plan for games coming up. "
+                 "Updates after each game.", show_kicker=False, band=False)
     leads = data.game_leads.set_index("game_id")
     g_all = data.games.set_index("game_id")
     season = st.session_state.get("game_season", data.seasons[0])

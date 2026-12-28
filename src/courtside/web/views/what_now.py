@@ -159,20 +159,27 @@ def _bullets(stats: list[tuple[H.Stat, str]]) -> None:
                        steps=[dict(range=[(s.target - s.swing) * k, (s.target + s.swing) * k], color="#e3e0d8")],
                        threshold=dict(line=dict(color=INK_MARK, width=4), thickness=0.85, value=s.target * k))))
     show(fig, 120 + 95 * n, margin=dict(l=8, r=40, t=20, b=8))
-    st.caption("Bar = after halftime now · dark line = target · pale band = its normal swing.")
 
 
-def area_graphic(a: H.Area, q: pd.DataFrame) -> None:
-    """A different picture for each area of the game, drawn from its own numbers."""
+def _panel(svg: str, max_width: str) -> None:
+    """A drawing on a white card that fills its column (so every fix's picture lines up at the same edges); the
+    drawing itself stays at most ``max_width`` wide, centered in the card."""
+    picture(svg.replace("<svg viewBox", f'<svg style="max-width:{max_width};display:block;margin:0 auto" viewBox', 1))
+
+
+def area_graphic(a: H.Area, q: pd.DataFrame) -> list[str]:
+    """A different picture for each area of the game, drawn from its own numbers. Returns the notes that go with
+    it (its key and any orange it shows), for the text column beside it."""
+    notes: list[str] = []
     if a.key == "defense":
         paint, fast, three = _stat(a, "opp_paint"), _stat(a, "opp_fast"), _stat(a, "opp_fg3")
-        picture(G.paint_points(paint.h1, paint.h2, fast.h1, fast.h2, three.h1, three.h2,
-                               alarm_paint=_alarm(paint), alarm_fast=_alarm(fast), alarm_three=_alarm(three)),
-                max_width="660px")
+        _panel(G.paint_points(paint.h1, paint.h2, fast.h1, fast.h2, three.h1, three.h2,
+                              alarm_paint=_alarm(paint), alarm_fast=_alarm(fast), alarm_three=_alarm(three)), "450px")
     elif a.key == "turnovers":
         cost = _stat(a, "pts_per_tov")
-        picture(G.points_per_ten(cost.h1, cost.h2, alarm=_alarm(cost)), max_width="680px")
+        _panel(G.points_per_ten(cost.h1, cost.h2, alarm=_alarm(cost)), "680px")
     elif a.key == "dreb":
+        notes.append("Bar = after halftime now · dark line = target · pale band = its normal swing.")
         _bullets([(a.stat, "Defensive rebounds<br><span style='font-size:12px'>share of their misses</span>"),
                   (_stat(a, "opp_2nd"), "Second-chance points<br><span style='font-size:12px'>allowed a game</span>")])
     elif a.key == "oreb" and len(q):
@@ -192,9 +199,9 @@ def area_graphic(a: H.Area, q: pd.DataFrame) -> None:
         show(fig, 330)
     elif a.key == "shooting":
         fg3, ft = _stat(a, "fg3"), _stat(a, "ft")
-        picture(G.makes_of_ten([("Threes, before halftime", fg3.h1, False), ("Threes, after", fg3.h2, _alarm(fg3)),
-                                ("Free throws, before", ft.h1, False), ("Free throws, after", ft.h2, _alarm(ft))]),
-                max_width="700px")
+        _panel(G.makes_of_ten([("Threes, before halftime", fg3.h1, False), ("Threes, after", fg3.h2, _alarm(fg3)),
+                               ("Free throws, before", ft.h1, False), ("Free throws, after", ft.h2, _alarm(ft))]),
+               "700px")
     elif a.key == "fouls" and len(q):
         fig = go.Figure(go.Bar(
             x=[f"{x} quarter" for x in QTR], y=q["opp_fta100"], marker_color=[H1C, H1C, INK_MARK, INK_MARK],
@@ -202,16 +209,17 @@ def area_graphic(a: H.Area, q: pd.DataFrame) -> None:
             hovertemplate="%{x}: opponents shoot %{y:.0f} free throws per 100 shots<extra></extra>"))
         fig.update_yaxes(range=[0, float(q["opp_fta100"].max()) * 1.3], title="Opponents' free throws per 100 shots")
         show(fig, 320, showlegend=False)
-        st.caption("Gray = first half, dark = second half. Free throws rise for every team late in games, once "
-                   "the bonus starts; the target allows for that.")
+        notes.append("Gray = first half, dark = second half. Free throws rise for every team late in games, once "
+                     "the bonus starts; the target allows for that.")
     # a piece of the picture can be beyond its own swing while the area's main number isn't yet: say so
     drawn = {"defense": ("opp_paint", "opp_fast", "opp_fg3"), "turnovers": ("pts_per_tov",), "shooting": ("fg3", "ft")}
     alarmed = [s for k in drawn.get(a.key, ()) if (s := _stat(a, k)) is not None and _alarm(s) and s is not a.stat]
     if alarmed and a.stat.better is None:
         names = " and ".join(s.label.split(",")[0].lower() for s in alarmed)
-        st.caption(f"Orange marks {names}: worse after halftime beyond {'their' if len(alarmed) > 1 else 'its'} own "
-                   f"normal swing. The area's main number, {a.stat.label.split(' (')[0].lower()}, isn't there yet "
-                   f"({a.status.lower()}).")
+        notes.append(f"Orange marks {names}: worse after halftime beyond {'their' if len(alarmed) > 1 else 'its'} "
+                     f"own normal swing. The area's main number, {a.stat.label.split(' (')[0].lower()}, isn't there "
+                     f"yet ({a.status.lower()}).")
+    return notes
 
 
 def worth_line(a: H.Area) -> str:
@@ -297,14 +305,15 @@ def page_whatnow() -> None:
     for i, a in enumerate(fix, 1):
         st.markdown(f'<div class="fix-head" id="fix-{a.key}"><span class="fix-n">{i}</span>'
                     f'<h3 class="fix-name">{a.name}</h3>{status_pill(a)}</div>', unsafe_allow_html=True)
-        text_first = i % 2 == 1  # the picture swaps sides from one area to the next
+        # every fix reads the same way: the words and numbers on the left, its picture on the right, so the
+        # pictures line up down the page instead of zigzagging
         with st.container(key=f"fixblock_{a.key}"):
-            cols = st.columns([1, 1.15] if text_first else [1.15, 1], gap="large", vertical_alignment="top")
-            words, pic = (cols[0], cols[1]) if text_first else (cols[1], cols[0])
-            words.markdown(f'<div class="takeaway">{a.need}</div><div class="fix-worth">{worth_line(a)}</div>'
-                           + target_panel([a.stat]), unsafe_allow_html=True)
+            words, pic = st.columns([1, 1.15], gap="large", vertical_alignment="center")
             with pic:
-                area_graphic(a, q)
+                notes = area_graphic(a, q)
+            words.markdown(f'<div class="takeaway">{a.need}</div><div class="fix-worth">{worth_line(a)}</div>'
+                           + target_panel([a.stat])
+                           + "".join(f'<div class="fix-note">{n}</div>' for n in notes), unsafe_allow_html=True)
     hold = [a for a in areas if not a.fixable]
     if hold:  # at or better than target: one short card each, no fix to draw
         st.markdown('<h3 class="hold-head">Holding up after halftime</h3>', unsafe_allow_html=True)
