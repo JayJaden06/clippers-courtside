@@ -68,3 +68,17 @@ def test_record_path_and_longest_runs():
     runs = T.longest_runs(p)
     assert (runs[False].length, runs[False].first_game, runs[False].last_game) == (3, 2, 4)
     assert runs[True].length == 2 and runs[True].first_game == 5
+
+
+def test_remaining_games_and_the_chase():
+    left = T.remaining(_schedule(), "2026-27", LAC)
+    assert list(left["opp"]) == ["LAL"] and not left["home"].iloc[0]  # the unplayed game, at the Lakers
+    rows = [{"rank": i + 1, "team_id": 1000 + i, "w": 20 - i, "l": 10 + i} for i in range(15)]
+    t = pd.DataFrame(rows)
+    assert T.chase(t, 1013) == 10 and T.chase(t, 1007) == 6 and T.chase(t, 1002) is None
+
+
+def test_pace_need():
+    assert T.pace_need(6, 24, 15 / 31) == (34, 18)  # 40 wins at .484 over 82
+    w, l_ = T.pace_need(2, 40, 0.9)  # 74 wins needed, 40 games left: out of reach
+    assert w > 82 - 42 and l_ == 0

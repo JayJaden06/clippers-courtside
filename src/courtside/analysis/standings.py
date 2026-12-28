@@ -118,6 +118,35 @@ def place_line(t: pd.DataFrame, team_id: int, name: str = "The Clippers") -> str
             else f"{place}, level with 10th (the last play-in spot) but behind on the order used here.")
 
 
+SEASON_GAMES = 82
+
+
+def remaining(schedule: pd.DataFrame, season: str, team_id: int) -> pd.DataFrame:
+    """A team's regular-season games still to play, soonest first: date, opp_id, opp, home."""
+    s = schedule[(schedule["season"] == season) & schedule["game_id"].astype(str).str.startswith("002")
+                 & (schedule["status"] != 3) & ((schedule["home_id"] == team_id) | (schedule["away_id"] == team_id))]
+    s = s.sort_values("tipoff_utc")
+    home = s["home_id"] == team_id
+    return pd.DataFrame({"date": s["tipoff_utc"], "opp_id": s["away_id"].where(home, s["home_id"]).astype(int),
+                         "opp": s["away"].where(home, s["home"]), "home": home}).reset_index(drop=True)
+
+
+def chase(t: pd.DataFrame, team_id: int) -> int | None:
+    """The place a team is chasing: 10th from outside the play-in, 6th from inside it, None in the top 6."""
+    if team_id not in set(t["team_id"]):
+        return None
+    rank = int(t.loc[t["team_id"] == team_id, "rank"].iloc[0])
+    return PLAY_IN_LAST if rank > PLAY_IN_LAST else PLAYOFF_SPOTS if rank > PLAYOFF_SPOTS else None
+
+
+def pace_need(w: int, l: int, pct: float, games: int = SEASON_GAMES) -> tuple[int, int]:
+    """Wins and losses still needed to finish at ``pct`` over the season (wins rounded up); the wins can be more
+    than the games left, which means it's out of reach at that pace."""
+    left = games - w - l
+    need_w = max(0, -(-round(pct * games * 1000) // 1000) - w)  # ceil without float fuzz
+    return need_w, max(0, left - need_w)
+
+
 @dataclass
 class Run:
     won: bool

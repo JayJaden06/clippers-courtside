@@ -74,13 +74,62 @@ def _standings(season: str) -> None:
     if west.empty:
         return
     section("Standings", "standings", T.place_line(west, ctx.settings.team_id))
-    st.markdown(_standings_table(west, ctx.settings.team_id), unsafe_allow_html=True)
+    left, right = st.columns([1.75, 1], gap="medium")
+    left.markdown(_standings_table(west, ctx.settings.team_id), unsafe_allow_html=True)
+    right.markdown(_race_panel(west, season), unsafe_allow_html=True)
     st.caption("Top 6 go to the playoffs (solid line); 7th to 10th play in for the last two spots (dashed line). "
                "Behind = games behind 1st. Ties are ordered by win percentage, then wins: the NBA's tiebreak rules "
                "aren't applied.")
     with st.expander("The Eastern Conference"):
         st.markdown(_standings_table(T.table(ctx.data.schedule, season, west=False), ctx.settings.team_id),
                     unsafe_allow_html=True)
+
+
+UP_NEXT = 5
+
+
+def _race_panel(west: pd.DataFrame, season: str) -> str:
+    """Beside the table: the spot they're chasing, what it would take, and who's next (with their records)."""
+    ctx = current()
+    tid = ctx.settings.team_id
+    me = west[west["team_id"] == tid]
+    if me.empty:
+        return ""
+    w, l_ = int(me["w"].iloc[0]), int(me["l"].iloc[0])
+    left = T.SEASON_GAMES - w - l_
+    goal = T.chase(west, tid)
+    out = ['<div class="cmp race"><div class="cmp-title">'
+           + (f"The race for {ordinal(goal)}" if goal else "Holding a top-6 spot") + "</div>"]
+    rows = [("Games left", str(left))]
+    if goal:
+        ref = west.iloc[goal - 1]
+        back = T.games_back(w, l_, int(ref["w"]), int(ref["l"]))
+        rows.append((f"Behind {ordinal(goal)}", f"{back:g} game{'' if back == 1 else 's'}"))
+    else:
+        ref = west.iloc[T.PLAYOFF_SPOTS]  # 7th: the team behind them
+        ahead = T.games_back(int(ref["w"]), int(ref["l"]), w, l_)
+        rows.append(("Ahead of 7th", f"{ahead:g} game{'' if ahead == 1 else 's'}"))
+    out += [f'<div class="race-row"><span>{k}</span><b>{v}</b></div>' for k, v in rows]
+    if goal and left:
+        need_w, need_l = T.pace_need(w, l_, float(ref["pct"]))
+        at = f"{ordinal(goal)} place's pace right now ({f'{ref.pct:.3f}'.removeprefix('0')})"
+        out.append('<div class="race-need">' + (
+            f"To finish at {at}, they'd need to go <b>{need_w}-{need_l}</b> the rest of the way "
+            f"({f'{need_w / left:.3f}'.removeprefix('0')})." if need_w <= left else
+            f"Even winning every game left wouldn't reach {at}.") + " That pace will move as the season goes.</div>")
+    nxt = T.remaining(ctx.data.schedule, season, tid).head(UP_NEXT)
+    if len(nxt):
+        res = T.results(ctx.data.schedule, season)
+        rec = res.groupby("team_id")["won"].agg(["sum", "count"])
+        out.append('<div class="race-sub">Up next</div>')
+        for g in nxt.itertuples():
+            d = g.date.tz_convert("America/Los_Angeles")
+            r_ = (f"{int(rec.loc[g.opp_id, 'sum'])}-{int(rec.loc[g.opp_id, 'count'] - rec.loc[g.opp_id, 'sum'])}"
+                  if g.opp_id in rec.index else "0-0")
+            out.append(f'<div class="race-game"><span class="d">{d:%b} {d.day}</span><span class="o">'
+                       f'{"vs" if g.home else "@"} <img src="{D.logo_url(g.opp_id, dark=False)}" alt="">{g.opp}'
+                       f'</span><span class="r">{r_}</span></div>')
+    return "".join(out) + "</div>"
 
 
 def _run_text(run: T.Run) -> str:

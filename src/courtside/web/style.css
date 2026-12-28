@@ -456,10 +456,10 @@ h1, .hero {font-weight: 800 !important}
 /* the strip's selected game: its disabled 'Showing' label stays readable */
 .st-key-gcard_sel button:disabled {color: #13213f !important; opacity: 1 !important; font-weight: 650}
 /* captions keep a reading measure too (a footnote ran to ~196 characters a line) */
-[data-testid="stCaptionContainer"] {max-width: 56ch}
+[data-testid="stCaptionContainer"] {max-width: none}
 [data-testid="stCaptionContainer"] p {text-wrap: pretty}  /* no caption ends on one stranded word */  /* "ch" is a digit's width: 64ch is about 75 characters */
 /* reading measure for takeaways and the text inside expanders (detector: ~100 characters a line) */
-.takeaway, [data-testid="stExpanderDetails"] [data-testid="stMarkdownContainer"] p {max-width: 62ch}
+.takeaway, [data-testid="stExpanderDetails"] [data-testid="stMarkdownContainer"] p {max-width: 120ch}
 /* section badges: a hairline edge so the gray ones ("Too early", "Close call") read as verdicts, not captions */
 [data-testid="stMarkdownBadge"], .stMarkdownBadge {box-shadow: inset 0 0 0 1px rgba(104, 98, 85, .35)}
 
@@ -537,7 +537,7 @@ nav.toc a.on {background: #1d428a; border-color: #1d428a}
   linear-gradient(160deg, #1d428a 0%, #13213f 100%)}
 
 /* ---- Vs. the league: the conference standings, the Clippers' row tinted, playoff and play-in lines */
-table.stand {width: 100%; max-width: 64rem; border-collapse: collapse; background: #ffffff; border-radius: 14px; overflow: hidden;
+table.stand {width: 100%; border-collapse: collapse; background: #ffffff; border-radius: 14px; overflow: hidden;
   box-shadow: 0 4px 16px rgba(19,33,63,.07); font-size: .95rem; font-variant-numeric: tabular-nums; margin: .3rem 0 .6rem 0}
 table.stand th, table.stand td {border: none !important; padding: .42rem .9rem; text-align: right; color: #1b2333}
 table.stand thead th {background: #1d428a !important; color: #ffffff; font-size: .74rem; font-weight: 700;
@@ -551,3 +551,22 @@ table.stand td.rk {width: 2.5rem; color: #575c68; text-align: center}
 table.stand tr.cut-po td {border-top: 2px solid #1d428a !important}
 table.stand tr.cut-pi td {border-top: 2px dashed #7f7d77 !important}
 table.stand tr.mine td {background: #e6ecf7 !important; font-weight: 800; color: #13213f}
+
+/* captions run the width of the graphic they sit under (two lines, not five) */
+/* What now?'s fix blocks: the notes for each picture sit under the numbers, beside the picture */
+.fix-note {font-size: .85rem; line-height: 1.45; color: #575c68; margin-top: .7rem}
+[class*="st-key-fixblock_"] .takeaway {max-width: none}
+/* the race panel beside the standings */
+.race {margin-top: .3rem}
+.race-row {display: flex; justify-content: space-between; align-items: baseline; padding: .5rem 0;
+  border-top: 1px solid #f0ede6; font-size: .95rem}
+.race-row b {font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 800; color: #13213f}
+.race-need {font-size: .92rem; line-height: 1.45; color: #2b2f3a; padding: .6rem 0 .8rem 0; border-top: 1px solid #f0ede6}
+.race-sub {font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #575c68;
+  padding: .7rem 0 .2rem 0; border-top: 1px solid #f0ede6}
+.race-game {display: grid; grid-template-columns: 4rem 1fr auto; align-items: center; padding: .38rem 0;
+  font-size: .95rem; font-variant-numeric: tabular-nums}
+.race-game .d {color: #575c68; font-size: .85rem}
+.race-game .o {font-weight: 650}
+.race-game img {width: 22px; height: 22px; object-fit: contain; vertical-align: middle; margin: 0 .4rem 0 .3rem}
+.race-game .r {color: #575c68}
