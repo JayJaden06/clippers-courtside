@@ -1,5 +1,5 @@
 team_name,value
-Houston Rockets,-18.2748
+Houston Rockets,-17.412
 LA Clippers,-15.7352
 Boston Celtics,-14.2316
 Miami Heat,-9.1963
@@ -8,13 +8,13 @@ Los Angeles Lakers,-6.4424
 Cleveland Cavaliers,-5.8772
 San Antonio Spurs,-3.1721
 Brooklyn Nets,-3.1333
-Phoenix Suns,-2.4901
+Phoenix Suns,-1.6636
 Charlotte Hornets,-1.5414
 Toronto Raptors,-1.3193
 Denver Nuggets,-0.9942
-Philadelphia 76ers,0.0037
+Philadelphia 76ers,-0.7178
+New York Knicks,0.3522
 Oklahoma City Thunder,1.0797
-New York Knicks,1.4145
 Chicago Bulls,1.6106
 Detroit Pistons,1.8982
 Minnesota Timberwolves,2.7582
@@ -24,8 +24,8 @@ Portland Trail Blazers,4.3127
 Washington Wizards,6.0841
 Atlanta Hawks,6.2585
 Dallas Mavericks,7.1383
-Golden State Warriors,7.8172
+Golden State Warriors,7.2993
 Milwaukee Bucks,7.8374
-Utah Jazz,10.498
+Utah Jazz,11.1457
 Indiana Pacers,11.5022
 Sacramento Kings,14.2766
