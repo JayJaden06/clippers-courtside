@@ -5,7 +5,7 @@
     "games": 34,
     "focus_player": "Darius Garland",
     "team": "LAC",
-    "analyzed_on": "2027-01-01",
+    "analyzed_on": "2027-01-02",
     "lead_threshold": 8
   },
   "results": [
@@ -19,7 +19,7 @@
         "net_h2": -16.6414,
         "net_change": -15.8305,
         "net_change_rank": 30,
-        "league_mean_change": 0.0177,
+        "league_mean_change": 0.0153,
         "boot_lo": -26.2587,
         "boot_hi": -6.6921,
         "games_worse": 22,
