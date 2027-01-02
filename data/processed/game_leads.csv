@@ -114,3 +114,4 @@ season,game_id,game_date,opponent_abbreviation,is_home,result,overtime_periods,m
 2026-27,0022600456,2026-12-27,PHI,True,L,0,11,530.0,11,9,-3,False,-4,-2,12.81,31.94,8,blown_lead,blown_lead,never_led_big,blown_lead
 2026-27,0022600464,2026-12-29,IND,False,L,0,23,1480.0,23,8,19,True,17,-2,35.32,11.43,10,blown_lead,blown_lead,blown_lead,blown_lead
 2026-27,0022600479,2026-12-31,CLE,False,L,0,1,928.0,1,22,-2,False,-16,-12,1.17,44.48,13,never_led_big,never_led_big,never_led_big,never_led_big
+2026-27,0022600488,2027-01-01,TOR,False,L,0,1,42.0,1,41,-13,False,-16,-35,1.62,45.47,17,never_led_big,never_led_big,never_led_big,never_led_big

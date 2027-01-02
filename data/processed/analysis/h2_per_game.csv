@@ -30,5 +30,6 @@ game_id,opponent_abbreviation,tov_h1,tov_h2,opp_pts_off_tov_h1,opp_pts_off_tov_h
 0022600456,PHI,8.0,3.0,10.0,6.0,-3.0,1.0,blown_lead,False
 0022600464,IND,8.0,7.0,12.0,11.0,19.0,-21.0,blown_lead,True
 0022600479,CLE,4.0,9.0,7.0,12.0,-2.0,-10.0,never_led_big,False
+0022600488,TOR,12.0,8.0,19.0,12.0,-13.0,-22.0,never_led_big,False
 0022601209,MIN,10.0,14.0,9.0,22.0,-6.0,5.0,never_led_big,False
 0022601226,HOU,4.0,9.0,8.0,14.0,-15.0,1.0,never_led_big,False
